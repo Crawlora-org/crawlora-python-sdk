@@ -50817,6 +50817,32 @@ ModelItchioSale = TypedDict('ModelItchioSale', {
     'url': NotRequired[str],
 }, total=False)
 
+ModelItchioSaleEvent = TypedDict('ModelItchioSaleEvent', {
+    'dates': NotRequired[str],
+    'ends_text': NotRequired[str],
+    'num_pages': NotRequired[int],
+    'page': NotRequired[int],
+    'stats': NotRequired[str],
+    'title': NotRequired[str],
+}, total=False)
+
+ModelItchioSaleGame = TypedDict('ModelItchioSaleGame', {
+    'creator': NotRequired[str],
+    'creator_url': NotRequired[str],
+    'description': NotRequired[str],
+    'discount': NotRequired[str],
+    'genre': NotRequired[str],
+    'id': NotRequired[str],
+    'image_url': NotRequired[str],
+    'platforms': NotRequired[list[str]],
+    'price': NotRequired[str],
+    'rating': NotRequired[str],
+    'sale_path': NotRequired[str],
+    'sale_url': NotRequired[str],
+    'title': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelItchioSaleGoal = TypedDict('ModelItchioSaleGoal', {
     'progress_width': NotRequired[str],
     'stats': NotRequired[list[ModelItchioSaleStat]],
@@ -50856,8 +50882,11 @@ ModelItchioSaleStat = TypedDict('ModelItchioSaleStat', {
 
 ModelItchioSalesListing = TypedDict('ModelItchioSalesListing', {
     'editors_picks': NotRequired[list[dict[str, Any]]],
+    'event': NotRequired[ModelItchioSaleEvent],
+    'games': NotRequired[list[ModelItchioSaleGame]],
     'heading': NotRequired[str],
     'items': NotRequired[list[ModelItchioSaleRow]],
+    'num_games': NotRequired[int],
     'num_items': NotRequired[int],
     'path': NotRequired[str],
 }, total=False)
