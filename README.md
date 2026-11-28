@@ -1,9 +1,9 @@
 # Crawlora Python SDK
 
-Python client for the public Crawlora API. Use it to call Crawlora scraping,
-search, social, developer, marketplace, datasets, reviews, travel, media, books,
-maps, retail, ticketing, baseball, jobs, news publishers, sports, finance, prediction-market, brand, and usage endpoints
-with generated type stubs for editor and type-checker support.
+Python client for the public Crawlora API. Use it to call structured search,
+social, news, marketplaces, travel, automotive, recipes, sports, racing, golf, tennis, games, finance,
+and other public data endpoints with generated type stubs for editor and
+type-checker support.
 
 - Runtime: Python 3.10+
 - Auth: `x-api-key`
@@ -20,7 +20,7 @@ pip install crawlora
 For a reproducible source install, use the matching release tag:
 
 ```sh
-pip install "git+https://github.com/Crawlora-org/crawlora-python-sdk.git@v1.52.0"
+pip install "git+https://github.com/Crawlora-org/crawlora-python-sdk.git@v1.53.0"
 ```
 
 ## API Key

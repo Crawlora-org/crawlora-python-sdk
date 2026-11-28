@@ -328,3 +328,20 @@ track = crawlora.request("soundcloud-track", {"url": "https://soundcloud.com/art
 news = crawlora.al_com.alcom_news()
 sports = crawlora.sportskeeda.news()
 ```
+
+## Recipe Search in v1.53.0
+
+Search AllRecipes through the generated client; the full endpoint contract is in [`operations.md`](operations.md).
+
+```python
+recipes = crawlora.request("allrecipes-search", {"q": "vegetarian pasta"})
+```
+
+## Racing, Golf, and Tennis in v1.53.0
+
+The current contract includes NASCAR race schedules, PGA Tour player records, MotoGP riders, and WTA player and tournament data. See [`operations.md`](operations.md) for every operation.
+
+```python
+tracks = crawlora.request("nascar-tracks", {})
+players = crawlora.request("wta-player-search", {"q": "Iga Swiatek"})
+```
