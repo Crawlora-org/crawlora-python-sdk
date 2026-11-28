@@ -62780,6 +62780,17 @@ ModelNbaBoxTeam = TypedDict('ModelNbaBoxTeam', {
     'team_tricode': NotRequired[str],
 }, total=False)
 
+ModelNbaCupStandingsResponse = TypedDict('ModelNbaCupStandingsResponse', {
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'league_id': NotRequired[str],
+    'season_year': NotRequired[str],
+    'source_url': NotRequired[str],
+    'teams': NotRequired[list[ModelNbaRow]],
+    'time_stamp_utc': NotRequired[str],
+    'unix_time_stamp': NotRequired[ModelNbaFlexInt],
+}, total=False)
+
 ModelNbaDetailTeam = TypedDict('ModelNbaDetailTeam', {
     'periods': NotRequired[list[ModelNbaPeriodScore]],
     'score': NotRequired[ModelNbaFlexInt],
@@ -62788,11 +62799,23 @@ ModelNbaDetailTeam = TypedDict('ModelNbaDetailTeam', {
 
 ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
     'ahead_behinds': NotRequired[list[str]],
+    'all_time_leaders_per_modes': NotRequired[list[str]],
     'blocked': NotRequired[list[str]],
     'clutch_times': NotRequired[list[str]],
     'defense_categories': NotRequired[list[str]],
     'game_date_format': NotRequired[str],
+    'game_finder_conferences': NotRequired[list[str]],
+    'game_finder_divisions': NotRequired[list[str]],
+    'game_finder_outcomes': NotRequired[list[str]],
+    'game_finder_player_or_team': NotRequired[list[str]],
+    'game_finder_season_types': NotRequired[list[str]],
+    'game_finder_threshold_stats': NotRequired[list[str]],
     'league_ids': NotRequired[list[str]],
+    'league_leaders_active_flags': NotRequired[list[str]],
+    'league_leaders_per_modes': NotRequired[list[str]],
+    'league_leaders_scopes': NotRequired[list[str]],
+    'league_leaders_season_types': NotRequired[list[str]],
+    'league_leaders_stat_categories': NotRequired[list[str]],
     'measure_types': NotRequired[list[str]],
     'notes': NotRequired[list[str]],
     'per_modes': NotRequired[list[str]],
@@ -62874,6 +62897,48 @@ ModelNbaGamesResponse = TypedDict('ModelNbaGamesResponse', {
     'fetched_at': NotRequired[str],
     'games': NotRequired[list[ModelNbaGame]],
     'source_url': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupDetail = TypedDict('ModelNbaMatchupDetail', {
+    'family_name': NotRequired[str],
+    'first_name': NotRequired[str],
+    'jersey_num': NotRequired[str],
+    'name_initial': NotRequired[str],
+    'person_id': NotRequired[ModelNbaFlexInt],
+    'player_slug': NotRequired[str],
+    'statistics': NotRequired[dict[str, Any]],
+}, total=False)
+
+ModelNbaMatchupsPlayer = TypedDict('ModelNbaMatchupsPlayer', {
+    'comment': NotRequired[str],
+    'family_name': NotRequired[str],
+    'first_name': NotRequired[str],
+    'jersey_num': NotRequired[str],
+    'matchups': NotRequired[list[ModelNbaMatchupDetail]],
+    'name_initial': NotRequired[str],
+    'person_id': NotRequired[ModelNbaFlexInt],
+    'player_slug': NotRequired[str],
+    'position': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupsResponse = TypedDict('ModelNbaMatchupsResponse', {
+    'away_team': NotRequired[ModelNbaMatchupsTeam],
+    'away_team_id': NotRequired[ModelNbaFlexInt],
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'game_id': NotRequired[str],
+    'home_team': NotRequired[ModelNbaMatchupsTeam],
+    'home_team_id': NotRequired[ModelNbaFlexInt],
+    'source_url': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupsTeam = TypedDict('ModelNbaMatchupsTeam', {
+    'players': NotRequired[list[ModelNbaMatchupsPlayer]],
+    'team_city': NotRequired[str],
+    'team_id': NotRequired[ModelNbaFlexInt],
+    'team_name': NotRequired[str],
+    'team_slug': NotRequired[str],
+    'team_tricode': NotRequired[str],
 }, total=False)
 
 ModelNbaNewsResponse = TypedDict('ModelNbaNewsResponse', {
@@ -141773,6 +141838,17 @@ NationalPostNationalpostSectionsParams = TypedDict('NationalPostNationalpostSect
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+NbaAllTimeLeadersResponse = Any
+NbaAllTimeLeadersParams = TypedDict('NbaAllTimeLeadersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
+    'top_x': NotRequired[int],
+}, total=False)
+
 NbaBoxScoreResponse = Any
 NbaBoxScoreParams = TypedDict('NbaBoxScoreParams', {
     '_response_type': NotRequired[ResponseType],
@@ -141812,6 +141888,14 @@ NbaBoxScoreFourFactorsParams = TypedDict('NbaBoxScoreFourFactorsParams', {
     'league_id': NotRequired[Literal['00']],
     'start_period': NotRequired[int],
     'end_period': NotRequired[int],
+}, total=False)
+
+NbaBoxScoreMatchupsResponse = Any
+NbaBoxScoreMatchupsParams = TypedDict('NbaBoxScoreMatchupsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'game_id': Required[str],
 }, total=False)
 
 NbaBoxScoreMiscResponse = Any
@@ -141873,6 +141957,15 @@ NbaCommonAllPlayersParams = TypedDict('NbaCommonAllPlayersParams', {
     'is_only_current_season': NotRequired[bool],
 }, total=False)
 
+NbaCupStandingsResponse = Any
+NbaCupStandingsParams = TypedDict('NbaCupStandingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+}, total=False)
+
 NbaDraftCombineAnthroResponse = Any
 NbaDraftCombineAnthroParams = TypedDict('NbaDraftCombineAnthroParams', {
     '_response_type': NotRequired[ResponseType],
@@ -141880,6 +141973,39 @@ NbaDraftCombineAnthroParams = TypedDict('NbaDraftCombineAnthroParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'season_year': Required[str],
     'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineDrillsResponse = Any
+NbaDraftCombineDrillsParams = TypedDict('NbaDraftCombineDrillsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineSpotShootingResponse = Any
+NbaDraftCombineSpotShootingParams = TypedDict('NbaDraftCombineSpotShootingParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftHistoryResponse = Any
+NbaDraftHistoryParams = TypedDict('NbaDraftHistoryParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'team_id': NotRequired[int],
+    'round_num': NotRequired[int],
+    'round_pick': NotRequired[int],
+    'overall_pick': NotRequired[int],
+    'top_x': NotRequired[int],
+    'college': NotRequired[str],
 }, total=False)
 
 NbaEnumsResponse = Any
@@ -141904,6 +142030,102 @@ NbaGameDetailParams = TypedDict('NbaGameDetailParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'game_id': Required[str],
+}, total=False)
+
+NbaGameFinderResponse = Any
+NbaGameFinderParams = TypedDict('NbaGameFinderParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn']],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'team_id': NotRequired[int],
+    'vs_team_id': NotRequired[int],
+    'player_id': NotRequired[int],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'draft_year': NotRequired[str],
+    'draft_round': NotRequired[int],
+    'draft_number': NotRequired[int],
+    'gt_pts': NotRequired[float],
+    'lt_pts': NotRequired[float],
+    'eq_pts': NotRequired[float],
+    'gt_ast': NotRequired[float],
+    'lt_ast': NotRequired[float],
+    'eq_ast': NotRequired[float],
+    'gt_reb': NotRequired[float],
+    'lt_reb': NotRequired[float],
+    'eq_reb': NotRequired[float],
+    'gt_oreb': NotRequired[float],
+    'lt_oreb': NotRequired[float],
+    'eq_oreb': NotRequired[float],
+    'gt_dreb': NotRequired[float],
+    'lt_dreb': NotRequired[float],
+    'eq_dreb': NotRequired[float],
+    'gt_stl': NotRequired[float],
+    'lt_stl': NotRequired[float],
+    'eq_stl': NotRequired[float],
+    'gt_blk': NotRequired[float],
+    'lt_blk': NotRequired[float],
+    'eq_blk': NotRequired[float],
+    'gt_tov': NotRequired[float],
+    'lt_tov': NotRequired[float],
+    'eq_tov': NotRequired[float],
+    'gt_pf': NotRequired[float],
+    'lt_pf': NotRequired[float],
+    'eq_pf': NotRequired[float],
+    'gt_minutes': NotRequired[float],
+    'lt_minutes': NotRequired[float],
+    'eq_minutes': NotRequired[float],
+    'gt_fgm': NotRequired[float],
+    'lt_fgm': NotRequired[float],
+    'eq_fgm': NotRequired[float],
+    'gt_fga': NotRequired[float],
+    'lt_fga': NotRequired[float],
+    'eq_fga': NotRequired[float],
+    'gt_fg3m': NotRequired[float],
+    'lt_fg3m': NotRequired[float],
+    'eq_fg3m': NotRequired[float],
+    'gt_fg3a': NotRequired[float],
+    'lt_fg3a': NotRequired[float],
+    'eq_fg3a': NotRequired[float],
+    'gt_ftm': NotRequired[float],
+    'lt_ftm': NotRequired[float],
+    'eq_ftm': NotRequired[float],
+    'gt_fta': NotRequired[float],
+    'lt_fta': NotRequired[float],
+    'eq_fta': NotRequired[float],
+    'gt_dd': NotRequired[float],
+    'lt_dd': NotRequired[float],
+    'eq_dd': NotRequired[float],
+    'gt_td': NotRequired[float],
+    'lt_td': NotRequired[float],
+    'eq_td': NotRequired[float],
+    'gt_fg_pct': NotRequired[float],
+    'lt_fg_pct': NotRequired[float],
+    'eq_fg_pct': NotRequired[float],
+    'gt_fg3_pct': NotRequired[float],
+    'lt_fg3_pct': NotRequired[float],
+    'eq_fg3_pct': NotRequired[float],
+    'gt_ft_pct': NotRequired[float],
+    'lt_ft_pct': NotRequired[float],
+    'eq_ft_pct': NotRequired[float],
+}, total=False)
+
+NbaGameRotationResponse = Any
+NbaGameRotationParams = TypedDict('NbaGameRotationParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'game_id': Required[str],
+    'league_id': NotRequired[Literal['00']],
 }, total=False)
 
 NbaGamesResponse = Any
@@ -141980,6 +142202,20 @@ NbaLeagueGameLogParams = TypedDict('NbaLeagueGameLogParams', {
     'direction': NotRequired[Literal['DESC']],
     'player_or_team': NotRequired[Literal['T']],
     'sorter': NotRequired[Literal['DATE']],
+}, total=False)
+
+NbaLeagueLeadersResponse = Any
+NbaLeagueLeadersParams = TypedDict('NbaLeagueLeadersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'stat_category': NotRequired[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['Totals', 'PerGame', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
+    'active_flag': NotRequired[Literal['Yes', 'No']],
 }, total=False)
 
 NbaLineupShotChartResponse = Any
@@ -168303,20 +168539,28 @@ class NationalPostGroup:
     def nationalpost_sections(self, **params: Unpack[NationalPostNationalpostSectionsParams]) -> NationalPostNationalpostSectionsResponse: ...
 
 class NbaGroup:
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersParams]) -> NbaAllTimeLeadersResponse: ...
     def box_score(self, **params: Unpack[NbaBoxScoreParams]) -> NbaBoxScoreResponse: ...
     def box_score_advanced(self, **params: Unpack[NbaBoxScoreAdvancedParams]) -> NbaBoxScoreAdvancedResponse: ...
     def box_score_defensive(self, **params: Unpack[NbaBoxScoreDefensiveParams]) -> NbaBoxScoreDefensiveResponse: ...
     def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsParams]) -> NbaBoxScoreFourFactorsResponse: ...
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsParams]) -> NbaBoxScoreMatchupsResponse: ...
     def box_score_misc(self, **params: Unpack[NbaBoxScoreMiscParams]) -> NbaBoxScoreMiscResponse: ...
     def box_score_player_track(self, **params: Unpack[NbaBoxScorePlayerTrackParams]) -> NbaBoxScorePlayerTrackResponse: ...
     def box_score_scoring(self, **params: Unpack[NbaBoxScoreScoringParams]) -> NbaBoxScoreScoringResponse: ...
     def box_score_summary(self, **params: Unpack[NbaBoxScoreSummaryParams]) -> NbaBoxScoreSummaryResponse: ...
     def box_score_usage(self, **params: Unpack[NbaBoxScoreUsageParams]) -> NbaBoxScoreUsageResponse: ...
     def common_all_players(self, **params: Unpack[NbaCommonAllPlayersParams]) -> NbaCommonAllPlayersResponse: ...
+    def cup_standings(self, **params: Unpack[NbaCupStandingsParams]) -> NbaCupStandingsResponse: ...
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroParams]) -> NbaDraftCombineAnthroResponse: ...
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsParams]) -> NbaDraftCombineDrillsResponse: ...
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingParams]) -> NbaDraftCombineSpotShootingResponse: ...
+    def draft_history(self, **params: Unpack[NbaDraftHistoryParams]) -> NbaDraftHistoryResponse: ...
     def enums(self, **params: Unpack[NbaEnumsParams]) -> NbaEnumsResponse: ...
     def franchise_history(self, **params: Unpack[NbaFranchiseHistoryParams]) -> NbaFranchiseHistoryResponse: ...
     def game_detail(self, **params: Unpack[NbaGameDetailParams]) -> NbaGameDetailResponse: ...
+    def game_finder(self, **params: Unpack[NbaGameFinderParams]) -> NbaGameFinderResponse: ...
+    def game_rotation(self, **params: Unpack[NbaGameRotationParams]) -> NbaGameRotationResponse: ...
     def games(self, **params: Unpack[NbaGamesParams]) -> NbaGamesResponse: ...
     def homepage_leaders(self, **params: Unpack[NbaHomepageLeadersParams]) -> NbaHomepageLeadersResponse: ...
     def homepage_v2(self, **params: Unpack[NbaHomepageV2Params]) -> NbaHomepageV2Response: ...
@@ -168324,6 +168568,7 @@ class NbaGroup:
     def hustle_stats(self, **params: Unpack[NbaHustleStatsParams]) -> NbaHustleStatsResponse: ...
     def hustle_team(self, **params: Unpack[NbaHustleTeamParams]) -> NbaHustleTeamResponse: ...
     def league_game_log(self, **params: Unpack[NbaLeagueGameLogParams]) -> NbaLeagueGameLogResponse: ...
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersParams]) -> NbaLeagueLeadersResponse: ...
     def lineup_shot_chart(self, **params: Unpack[NbaLineupShotChartParams]) -> NbaLineupShotChartResponse: ...
     def lineups(self, **params: Unpack[NbaLineupsParams]) -> NbaLineupsResponse: ...
     def news(self, **params: Unpack[NbaNewsParams]) -> NbaNewsResponse: ...
@@ -174273,20 +174518,28 @@ OperationId = Literal[
     'nationalpost-headlines',
     'nationalpost-news',
     'nationalpost-sections',
+    'nba-all-time-leaders',
     'nba-box-score',
     'nba-box-score-advanced',
     'nba-box-score-defensive',
     'nba-box-score-four-factors',
+    'nba-box-score-matchups',
     'nba-box-score-misc',
     'nba-box-score-player-track',
     'nba-box-score-scoring',
     'nba-box-score-summary',
     'nba-box-score-usage',
     'nba-common-all-players',
+    'nba-cup-standings',
     'nba-draft-combine-anthro',
+    'nba-draft-combine-drills',
+    'nba-draft-combine-spot-shooting',
+    'nba-draft-history',
     'nba-enums',
     'nba-franchise-history',
     'nba-game-detail',
+    'nba-game-finder',
+    'nba-game-rotation',
     'nba-games',
     'nba-homepage-leaders',
     'nba-homepage-v2',
@@ -174294,6 +174547,7 @@ OperationId = Literal[
     'nba-hustle-stats',
     'nba-hustle-team',
     'nba-league-game-log',
+    'nba-league-leaders',
     'nba-lineup-shot-chart',
     'nba-lineups',
     'nba-news',
@@ -213159,6 +213413,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nba-all-time-leaders'],
+        params: NbaAllTimeLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaAllTimeLeadersResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nba-box-score'],
         params: NbaBoxScoreParams,
         *,
@@ -213204,6 +213470,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-box-score-matchups'],
+        params: NbaBoxScoreMatchupsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def operation(
         self,
@@ -213279,6 +213557,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nba-cup-standings'],
+        params: NbaCupStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaCupStandingsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nba-draft-combine-anthro'],
         params: NbaDraftCombineAnthroParams,
         *,
@@ -213288,6 +213578,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-combine-drills'],
+        params: NbaDraftCombineDrillsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-combine-spot-shooting'],
+        params: NbaDraftCombineSpotShootingParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-history'],
+        params: NbaDraftHistoryParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftHistoryResponse: ...
     @overload
     def operation(
         self,
@@ -213324,6 +213650,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaGameDetailResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-game-finder'],
+        params: NbaGameFinderParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameFinderResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-game-rotation'],
+        params: NbaGameRotationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameRotationResponse: ...
     @overload
     def operation(
         self,
@@ -213408,6 +213758,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-league-leaders'],
+        params: NbaLeagueLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaLeagueLeadersResponse: ...
     @overload
     def operation(
         self,
@@ -278583,6 +278945,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nba-all-time-leaders'],
+        params: NbaAllTimeLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaAllTimeLeadersResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nba-box-score'],
         params: NbaBoxScoreParams,
         *,
@@ -278628,6 +279002,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-box-score-matchups'],
+        params: NbaBoxScoreMatchupsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def request(
         self,
@@ -278703,6 +279089,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nba-cup-standings'],
+        params: NbaCupStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaCupStandingsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nba-draft-combine-anthro'],
         params: NbaDraftCombineAnthroParams,
         *,
@@ -278712,6 +279110,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-combine-drills'],
+        params: NbaDraftCombineDrillsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-combine-spot-shooting'],
+        params: NbaDraftCombineSpotShootingParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-history'],
+        params: NbaDraftHistoryParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftHistoryResponse: ...
     @overload
     def request(
         self,
@@ -278748,6 +279182,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaGameDetailResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-game-finder'],
+        params: NbaGameFinderParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameFinderResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-game-rotation'],
+        params: NbaGameRotationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameRotationResponse: ...
     @overload
     def request(
         self,
@@ -278832,6 +279290,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-league-leaders'],
+        params: NbaLeagueLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaLeagueLeadersResponse: ...
     @overload
     def request(
         self,
