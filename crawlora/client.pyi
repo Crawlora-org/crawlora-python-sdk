@@ -37853,6 +37853,7 @@ ModelFlashscoreTournamentStandingsViewsResponseDoc = TypedDict('ModelFlashscoreT
 }, total=False)
 
 ModelFlickreelsCategory = TypedDict('ModelFlickreelsCategory', {
+    'extras': NotRequired[dict[str, Any]],
     'name': NotRequired[str],
     'slug': NotRequired[str],
     'tag_id': NotRequired[int],
@@ -37861,6 +37862,7 @@ ModelFlickreelsCategory = TypedDict('ModelFlickreelsCategory', {
 
 ModelFlickreelsClassifyResponse = TypedDict('ModelFlickreelsClassifyResponse', {
     'empty': NotRequired[bool],
+    'extras': NotRequired[dict[str, Any]],
     'has_next_page': NotRequired[bool],
     'name': NotRequired[str],
     'page': NotRequired[int],
@@ -37873,6 +37875,7 @@ ModelFlickreelsClassifyResponse = TypedDict('ModelFlickreelsClassifyResponse', {
 
 ModelFlickreelsEpisode = TypedDict('ModelFlickreelsEpisode', {
     'duration_seconds': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'locked': NotRequired[bool],
     'number': NotRequired[int],
@@ -37881,17 +37884,20 @@ ModelFlickreelsEpisode = TypedDict('ModelFlickreelsEpisode', {
 
 ModelFlickreelsGenresResponse = TypedDict('ModelFlickreelsGenresResponse', {
     'categories': NotRequired[list[ModelFlickreelsCategory]],
+    'extras': NotRequired[dict[str, Any]],
     'language': NotRequired[str],
     'languages': NotRequired[list[ModelFlickreelsLanguage]],
 }, total=False)
 
 ModelFlickreelsHomeResponse = TypedDict('ModelFlickreelsHomeResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'language': NotRequired[str],
     'shelves': NotRequired[list[ModelFlickreelsShelf]],
 }, total=False)
 
 ModelFlickreelsLanguage = TypedDict('ModelFlickreelsLanguage', {
     'code': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'name': NotRequired[str],
     'name_zh': NotRequired[str],
@@ -37901,6 +37907,7 @@ ModelFlickreelsMovieResponse = TypedDict('ModelFlickreelsMovieResponse', {
     'cover': NotRequired[str],
     'episode_count': NotRequired[int],
     'episodes': NotRequired[list[ModelFlickreelsEpisode]],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'labels': NotRequired[list[str]],
     'published_at': NotRequired[str],
@@ -37912,6 +37919,7 @@ ModelFlickreelsMovieResponse = TypedDict('ModelFlickreelsMovieResponse', {
 }, total=False)
 
 ModelFlickreelsShelf = TypedDict('ModelFlickreelsShelf', {
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'slug': NotRequired[str],
     'title': NotRequired[str],
@@ -37921,6 +37929,7 @@ ModelFlickreelsShelf = TypedDict('ModelFlickreelsShelf', {
 
 ModelFlickreelsShelfResponse = TypedDict('ModelFlickreelsShelfResponse', {
     'empty': NotRequired[bool],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'page': NotRequired[int],
     'slug': NotRequired[str],
@@ -37932,6 +37941,7 @@ ModelFlickreelsShelfResponse = TypedDict('ModelFlickreelsShelfResponse', {
 ModelFlickreelsTitle = TypedDict('ModelFlickreelsTitle', {
     'cover': NotRequired[str],
     'episode_count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'slug': NotRequired[str],
     'tags': NotRequired[list[str]],
@@ -59413,6 +59423,32 @@ ModelMaxprepsContextEnum = TypedDict('ModelMaxprepsContextEnum', {
     'value': NotRequired[str],
 }, total=False)
 
+ModelMaxprepsGameStatCell = TypedDict('ModelMaxprepsGameStatCell', {
+    'caption': NotRequired[Any],
+    'href': NotRequired[str],
+    'schoolNameAcronym': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
+ModelMaxprepsGameStatColumn = TypedDict('ModelMaxprepsGameStatColumn', {
+    'columnType': NotRequired[int],
+    'displayName': NotRequired[str],
+    'header': NotRequired[str],
+    'isSortedColumn': NotRequired[bool],
+    'name': NotRequired[str],
+    'overallValue': NotRequired[str],
+    'sortDirection': NotRequired[int],
+}, total=False)
+
+ModelMaxprepsGameStatRow = TypedDict('ModelMaxprepsGameStatRow', {
+    'columns': NotRequired[list[ModelMaxprepsGameStatCell]],
+}, total=False)
+
+ModelMaxprepsGameStatTable = TypedDict('ModelMaxprepsGameStatTable', {
+    'columns': NotRequired[list[ModelMaxprepsGameStatColumn]],
+    'rows': NotRequired[list[ModelMaxprepsGameStatRow]],
+}, total=False)
+
 ModelMaxprepsGenderSportGroup = TypedDict('ModelMaxprepsGenderSportGroup', {
     'gender': NotRequired[str],
     'sports': NotRequired[list[ModelMaxprepsSportEntry]],
@@ -59579,6 +59615,7 @@ ModelMaxprepsRankingsGroupingsResponse = TypedDict('ModelMaxprepsRankingsGroupin
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsRequestEnumsData = TypedDict('ModelMaxprepsRequestEnumsData', {
@@ -59602,6 +59639,7 @@ ModelMaxprepsRequestEnumsResponse = TypedDict('ModelMaxprepsRequestEnumsResponse
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsScheduleEntry = TypedDict('ModelMaxprepsScheduleEntry', {
@@ -59699,6 +59737,7 @@ ModelMaxprepsSchoolContestsResponse = TypedDict('ModelMaxprepsSchoolContestsResp
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSchoolDetail = TypedDict('ModelMaxprepsSchoolDetail', {
@@ -59763,6 +59802,7 @@ ModelMaxprepsSchoolProximalResponse = TypedDict('ModelMaxprepsSchoolProximalResp
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSchoolResponse = TypedDict('ModelMaxprepsSchoolResponse', {
@@ -59774,6 +59814,7 @@ ModelMaxprepsSchoolResponse = TypedDict('ModelMaxprepsSchoolResponse', {
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSchoolSearchResponse = TypedDict('ModelMaxprepsSchoolSearchResponse', {
@@ -59785,6 +59826,7 @@ ModelMaxprepsSchoolSearchResponse = TypedDict('ModelMaxprepsSchoolSearchResponse
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSchoolSeason = TypedDict('ModelMaxprepsSchoolSeason', {
@@ -59821,6 +59863,7 @@ ModelMaxprepsSchoolSeasonsResponse = TypedDict('ModelMaxprepsSchoolSeasonsRespon
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSchoolTeamRef = TypedDict('ModelMaxprepsSchoolTeamRef', {
@@ -59842,6 +59885,7 @@ ModelMaxprepsSchoolZipSearchResponse = TypedDict('ModelMaxprepsSchoolZipSearchRe
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsScoreboardData = TypedDict('ModelMaxprepsScoreboardData', {
@@ -59860,6 +59904,66 @@ ModelMaxprepsScoreboardResponse = TypedDict('ModelMaxprepsScoreboardResponse', {
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsSeasonBracket = TypedDict('ModelMaxprepsSeasonBracket', {
+    'autoAdvanceMatchupSeeding': NotRequired[bool],
+    'bracketLevel': NotRequired[str],
+    'canonicalUrl': NotRequired[str],
+    'championshipText': NotRequired[str],
+    'city': NotRequired[str],
+    'finalFourText': NotRequired[str],
+    'gamesInMatchup': NotRequired[int],
+    'guaranteedGameCount': NotRequired[int],
+    'hasLogo': NotRequired[bool],
+    'hideGameNumbers': NotRequired[bool],
+    'hideLogo': NotRequired[bool],
+    'index': NotRequired[int],
+    'isPublished': NotRequired[bool],
+    'lastModifiedOn': NotRequired[str],
+    'lockGameDetails': NotRequired[bool],
+    'logoClickUrl': NotRequired[str],
+    'logoHeight': NotRequired[int],
+    'logoWidth': NotRequired[int],
+    'losersBracketMustWinTwice': NotRequired[bool],
+    'losersPlayBackIn': NotRequired[bool],
+    'name': NotRequired[str],
+    'notes': NotRequired[str],
+    'pdfDate': NotRequired[str],
+    'pdfFileName': NotRequired[str],
+    'publishedOn': NotRequired[Any],
+    'quadName1': NotRequired[str],
+    'quadName2': NotRequired[str],
+    'quadName3': NotRequired[str],
+    'quadName4': NotRequired[str],
+    'sortOrder': NotRequired[int],
+    'sportSeasonId': NotRequired[str],
+    'teamCount': NotRequired[int],
+    'timeZone': NotRequired[Any],
+    'tournamentBracketId': NotRequired[str],
+    'tournamentId': NotRequired[str],
+    'tournamentOrganizationId': NotRequired[str],
+    'type': NotRequired[str],
+    'victoryPlacement': NotRequired[Any],
+    'victoryPlacementCount': NotRequired[int],
+}, total=False)
+
+ModelMaxprepsSeasonBracketsData = TypedDict('ModelMaxprepsSeasonBracketsData', {
+    'brackets': NotRequired[list[ModelMaxprepsSeasonBracket]],
+    'tournaments': NotRequired[list[ModelMaxprepsSeasonTournament]],
+}, total=False)
+
+ModelMaxprepsSeasonBracketsResponse = TypedDict('ModelMaxprepsSeasonBracketsResponse', {
+    'cacheResult': NotRequired[str],
+    'count': NotRequired[int],
+    'data': NotRequired[ModelMaxprepsSeasonBracketsData],
+    'extras': NotRequired[dict[str, Any]],
+    'fetched_at': NotRequired[str],
+    'message': NotRequired[str],
+    'source_url': NotRequired[str],
+    'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsSeasonNavigationData = TypedDict('ModelMaxprepsSeasonNavigationData', {
@@ -59877,6 +59981,30 @@ ModelMaxprepsSeasonNavigationResponse = TypedDict('ModelMaxprepsSeasonNavigation
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsSeasonTournament = TypedDict('ModelMaxprepsSeasonTournament', {
+    'allowReportedScores': NotRequired[bool],
+    'city': NotRequired[str],
+    'defaultGameTime': NotRequired[str],
+    'endsOn': NotRequired[str],
+    'hasLogo': NotRequired[bool],
+    'hideLogo': NotRequired[bool],
+    'isDeleted': NotRequired[bool],
+    'isPlayOff': NotRequired[bool],
+    'lastModifiedOn': NotRequired[str],
+    'logoClickUrl': NotRequired[str],
+    'logoHeight': NotRequired[int],
+    'logoWidth': NotRequired[int],
+    'name': NotRequired[str],
+    'notes': NotRequired[str],
+    'splitBrackets': NotRequired[bool],
+    'sportSeasonId': NotRequired[str],
+    'startsOn': NotRequired[str],
+    'state': NotRequired[str],
+    'tournamentId': NotRequired[str],
+    'tournamentOrganizationId': NotRequired[str],
 }, total=False)
 
 ModelMaxprepsSportEntry = TypedDict('ModelMaxprepsSportEntry', {
@@ -59922,6 +60050,7 @@ ModelMaxprepsSportsResponse = TypedDict('ModelMaxprepsSportsResponse', {
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsStandingsBlock = TypedDict('ModelMaxprepsStandingsBlock', {
@@ -59974,6 +60103,15 @@ ModelMaxprepsStatesResponse = TypedDict('ModelMaxprepsStatesResponse', {
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsStatsLastUpdated = TypedDict('ModelMaxprepsStatsLastUpdated', {
+    'personId': NotRequired[Any],
+    'stdOn': NotRequired[Any],
+    'timeStamp': NotRequired[str],
+    'userName': NotRequired[Any],
+    'userPosition': NotRequired[Any],
 }, total=False)
 
 ModelMaxprepsSupportingMaterial = TypedDict('ModelMaxprepsSupportingMaterial', {
@@ -60072,6 +60210,7 @@ ModelMaxprepsTeamContextResponse = TypedDict('ModelMaxprepsTeamContextResponse',
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTeamDataAvailability = TypedDict('ModelMaxprepsTeamDataAvailability', {
@@ -60117,6 +60256,7 @@ ModelMaxprepsTeamNextContestResponse = TypedDict('ModelMaxprepsTeamNextContestRe
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTeamRankingSummary = TypedDict('ModelMaxprepsTeamRankingSummary', {
@@ -60142,6 +60282,7 @@ ModelMaxprepsTeamRankingsResponse = TypedDict('ModelMaxprepsTeamRankingsResponse
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTeamResponse = TypedDict('ModelMaxprepsTeamResponse', {
@@ -60153,6 +60294,7 @@ ModelMaxprepsTeamResponse = TypedDict('ModelMaxprepsTeamResponse', {
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTeamRosterSummaryData = TypedDict('ModelMaxprepsTeamRosterSummaryData', {
@@ -60172,6 +60314,7 @@ ModelMaxprepsTeamRosterSummaryResponse = TypedDict('ModelMaxprepsTeamRosterSumma
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTeamScheduleResponse = TypedDict('ModelMaxprepsTeamScheduleResponse', {
@@ -60183,6 +60326,77 @@ ModelMaxprepsTeamScheduleResponse = TypedDict('ModelMaxprepsTeamScheduleResponse
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsTeamSeasonGameStatsData = TypedDict('ModelMaxprepsTeamSeasonGameStatsData', {
+    'groups': NotRequired[list[ModelMaxprepsTeamSeasonGameStatsGroup]],
+    'lastUpdated': NotRequired[ModelMaxprepsStatsLastUpdated],
+    'sportSeasonId': NotRequired[str],
+    'statSupplier': NotRequired[Any],
+    'teamId': NotRequired[str],
+}, total=False)
+
+ModelMaxprepsTeamSeasonGameStatsGroup = TypedDict('ModelMaxprepsTeamSeasonGameStatsGroup', {
+    'name': NotRequired[str],
+    'subgroups': NotRequired[list[ModelMaxprepsTeamSeasonGameStatsSubgroup]],
+}, total=False)
+
+ModelMaxprepsTeamSeasonGameStatsResponse = TypedDict('ModelMaxprepsTeamSeasonGameStatsResponse', {
+    'cacheResult': NotRequired[str],
+    'count': NotRequired[int],
+    'data': NotRequired[ModelMaxprepsTeamSeasonGameStatsData],
+    'extras': NotRequired[dict[str, Any]],
+    'fetched_at': NotRequired[str],
+    'message': NotRequired[str],
+    'source_url': NotRequired[str],
+    'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsTeamSeasonGameStatsSubgroup = TypedDict('ModelMaxprepsTeamSeasonGameStatsSubgroup', {
+    'name': NotRequired[str],
+    'stats': NotRequired[ModelMaxprepsGameStatTable],
+}, total=False)
+
+ModelMaxprepsTeamSeasonStat = TypedDict('ModelMaxprepsTeamSeasonStat', {
+    'displayName': NotRequired[str],
+    'header': NotRequired[str],
+    'isSortedColumn': NotRequired[bool],
+    'name': NotRequired[str],
+    'nationalValue': NotRequired[str],
+    'sortDirection': NotRequired[int],
+    'teamLeagueValue': NotRequired[Any],
+    'teamOverallValue': NotRequired[str],
+}, total=False)
+
+ModelMaxprepsTeamSeasonStatsData = TypedDict('ModelMaxprepsTeamSeasonStatsData', {
+    'groups': NotRequired[list[ModelMaxprepsTeamSeasonStatsGroup]],
+    'lastUpdated': NotRequired[ModelMaxprepsStatsLastUpdated],
+    'sportSeasonId': NotRequired[str],
+    'teamId': NotRequired[str],
+}, total=False)
+
+ModelMaxprepsTeamSeasonStatsGroup = TypedDict('ModelMaxprepsTeamSeasonStatsGroup', {
+    'name': NotRequired[str],
+    'subgroups': NotRequired[list[ModelMaxprepsTeamSeasonStatsSubgroup]],
+}, total=False)
+
+ModelMaxprepsTeamSeasonStatsResponse = TypedDict('ModelMaxprepsTeamSeasonStatsResponse', {
+    'cacheResult': NotRequired[str],
+    'count': NotRequired[int],
+    'data': NotRequired[ModelMaxprepsTeamSeasonStatsData],
+    'extras': NotRequired[dict[str, Any]],
+    'fetched_at': NotRequired[str],
+    'message': NotRequired[str],
+    'source_url': NotRequired[str],
+    'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
+}, total=False)
+
+ModelMaxprepsTeamSeasonStatsSubgroup = TypedDict('ModelMaxprepsTeamSeasonStatsSubgroup', {
+    'name': NotRequired[str],
+    'stats': NotRequired[list[ModelMaxprepsTeamSeasonStat]],
 }, total=False)
 
 ModelMaxprepsTeamStatLeadersData = TypedDict('ModelMaxprepsTeamStatLeadersData', {
@@ -60202,6 +60416,7 @@ ModelMaxprepsTeamStatLeadersResponse = TypedDict('ModelMaxprepsTeamStatLeadersRe
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMaxprepsTournamentSport = TypedDict('ModelMaxprepsTournamentSport', {
@@ -60222,6 +60437,7 @@ ModelMaxprepsTournamentSportsResponse = TypedDict('ModelMaxprepsTournamentSports
     'message': NotRequired[str],
     'source_url': NotRequired[str],
     'status': NotRequired[int],
+    'warnings': NotRequired[list[str]],
 }, total=False)
 
 ModelMcdonaldsCategoriesResponse = TypedDict('ModelMcdonaldsCategoriesResponse', {
@@ -65288,6 +65504,7 @@ ModelNewyorkerHeadlineItem = TypedDict('ModelNewyorkerHeadlineItem', {
 ModelNfhsActivitiesResponse = TypedDict('ModelNfhsActivitiesResponse', {
     'activities': NotRequired[list[ModelNfhsActivity]],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
 }, total=False)
@@ -65342,6 +65559,7 @@ ModelNfhsAffiliate = TypedDict('ModelNfhsAffiliate', {
 ModelNfhsAffiliateResponse = TypedDict('ModelNfhsAffiliateResponse', {
     'affiliate': NotRequired[ModelNfhsAffiliate],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
 }, total=False)
@@ -65349,6 +65567,7 @@ ModelNfhsAffiliateResponse = TypedDict('ModelNfhsAffiliateResponse', {
 ModelNfhsAffiliatesResponse = TypedDict('ModelNfhsAffiliatesResponse', {
     'affiliates': NotRequired[list[ModelNfhsAffiliate]],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'next_cursor': NotRequired[str],
     'size': NotRequired[int],
@@ -65392,6 +65611,7 @@ ModelNfhsAssociation = TypedDict('ModelNfhsAssociation', {
 ModelNfhsAssociationResponse = TypedDict('ModelNfhsAssociationResponse', {
     'association': NotRequired[ModelNfhsAssociation],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
 }, total=False)
@@ -65399,6 +65619,7 @@ ModelNfhsAssociationResponse = TypedDict('ModelNfhsAssociationResponse', {
 ModelNfhsAssociationsResponse = TypedDict('ModelNfhsAssociationsResponse', {
     'associations': NotRequired[list[ModelNfhsAssociation]],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'next_cursor': NotRequired[str],
     'size': NotRequired[int],
@@ -65477,6 +65698,7 @@ ModelNfhsEventExtension = TypedDict('ModelNfhsEventExtension', {
 ModelNfhsEventResponse = TypedDict('ModelNfhsEventResponse', {
     'count': NotRequired[int],
     'event': NotRequired[ModelNfhsEvent],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
 }, total=False)
@@ -65484,6 +65706,7 @@ ModelNfhsEventResponse = TypedDict('ModelNfhsEventResponse', {
 ModelNfhsEventsResponse = TypedDict('ModelNfhsEventsResponse', {
     'count': NotRequired[int],
     'events': NotRequired[list[ModelNfhsEvent]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'next_cursor': NotRequired[str],
     'size': NotRequired[int],
@@ -65505,6 +65728,7 @@ ModelNfhsFilterValues = TypedDict('ModelNfhsFilterValues', {
 
 ModelNfhsFiltersResponse = TypedDict('ModelNfhsFiltersResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'filters': NotRequired[ModelNfhsFilterValues],
     'source_url': NotRequired[str],
@@ -65552,6 +65776,7 @@ ModelNfhsHighlightBadge = TypedDict('ModelNfhsHighlightBadge', {
 
 ModelNfhsHighlightsResponse = TypedDict('ModelNfhsHighlightsResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'highlights': NotRequired[list[ModelNfhsHighlight]],
     'next_cursor': NotRequired[str],
@@ -65592,6 +65817,7 @@ ModelNfhsProducerProfile = TypedDict('ModelNfhsProducerProfile', {
 
 ModelNfhsProducerResponse = TypedDict('ModelNfhsProducerResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'producer': NotRequired[ModelNfhsProducerProfile],
     'source_url': NotRequired[str],
@@ -65666,6 +65892,7 @@ ModelNfhsPublisherProfile = TypedDict('ModelNfhsPublisherProfile', {
 
 ModelNfhsPublisherResponse = TypedDict('ModelNfhsPublisherResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'publisher': NotRequired[ModelNfhsPublisherProfile],
     'source_url': NotRequired[str],
@@ -65751,6 +65978,7 @@ ModelNfhsSchool = TypedDict('ModelNfhsSchool', {
 
 ModelNfhsSchoolResponse = TypedDict('ModelNfhsSchoolResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'school': NotRequired[ModelNfhsSchool],
     'source_url': NotRequired[str],
@@ -65758,6 +65986,7 @@ ModelNfhsSchoolResponse = TypedDict('ModelNfhsSchoolResponse', {
 
 ModelNfhsSchoolsResponse = TypedDict('ModelNfhsSchoolsResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'next_cursor': NotRequired[str],
     'schools': NotRequired[list[ModelNfhsSchool]],
@@ -65800,6 +66029,7 @@ ModelNfhsSearchItem = TypedDict('ModelNfhsSearchItem', {
 
 ModelNfhsSearchResponse = TypedDict('ModelNfhsSearchResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'items': NotRequired[list[ModelNfhsSearchItem]],
     'next_cursor': NotRequired[str],
@@ -65816,6 +66046,7 @@ ModelNfhsSportFlags = TypedDict('ModelNfhsSportFlags', {
 
 ModelNfhsSportsResponse = TypedDict('ModelNfhsSportsResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
     'sports': NotRequired[dict[str, ModelNfhsSportFlags]],
@@ -65835,6 +66066,7 @@ ModelNfhsStateRef = TypedDict('ModelNfhsStateRef', {
 
 ModelNfhsStatesResponse = TypedDict('ModelNfhsStatesResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
     'states': NotRequired[list[ModelNfhsState]],
@@ -65842,6 +66074,7 @@ ModelNfhsStatesResponse = TypedDict('ModelNfhsStatesResponse', {
 
 ModelNfhsSuggestResponse = TypedDict('ModelNfhsSuggestResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'items': NotRequired[list[ModelNfhsSchool]],
     'next_cursor': NotRequired[str],
@@ -68834,6 +69067,7 @@ ModelPandaexpressAvailability = TypedDict('ModelPandaexpressAvailability', {
 }, total=False)
 
 ModelPandaexpressCalendar = TypedDict('ModelPandaexpressCalendar', {
+    'extras': NotRequired[dict[str, Any]],
     'label': NotRequired[str],
     'ranges': NotRequired[list[ModelPandaexpressCalendarRange]],
     'type': NotRequired[str],
@@ -68852,6 +69086,7 @@ ModelPandaexpressCategoriesResponse = TypedDict('ModelPandaexpressCategoriesResp
 
 ModelPandaexpressCategory = TypedDict('ModelPandaexpressCategory', {
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'image_url': NotRequired[str],
     'name': NotRequired[str],
@@ -68883,6 +69118,7 @@ ModelPandaexpressItemResponse = TypedDict('ModelPandaexpressItemResponse', {
 
 ModelPandaexpressMenuCategory = TypedDict('ModelPandaexpressMenuCategory', {
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'image_url': NotRequired[str],
     'name': NotRequired[str],
@@ -68906,6 +69142,7 @@ ModelPandaexpressOption = TypedDict('ModelPandaexpressOption', {
     'adjusts_parent_price': NotRequired[bool],
     'base_calories': NotRequired[float],
     'chain_option_id': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'is_default': NotRequired[bool],
     'name': NotRequired[str],
@@ -68916,6 +69153,7 @@ ModelPandaexpressOption = TypedDict('ModelPandaexpressOption', {
 ModelPandaexpressOptionGroup = TypedDict('ModelPandaexpressOptionGroup', {
     'chain_modifier_id': NotRequired[int],
     'explanation': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'mandatory': NotRequired[bool],
     'max_selects': NotRequired[int],
@@ -68930,6 +69168,7 @@ ModelPandaexpressProduct = TypedDict('ModelPandaexpressProduct', {
     'category_id': NotRequired[int],
     'chain_product_id': NotRequired[int],
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[int],
     'image_url': NotRequired[str],
     'labels': NotRequired[list[str]],
@@ -68958,6 +69197,7 @@ ModelPandaexpressStore = TypedDict('ModelPandaexpressStore', {
     'customer_message': NotRequired[str],
     'delivery_fee': NotRequired[float],
     'distance_miles': NotRequired[float],
+    'extras': NotRequired[dict[str, Any]],
     'handoff_modes': NotRequired[dict[str, str]],
     'id': NotRequired[int],
     'is_available': NotRequired[bool],
@@ -70474,6 +70714,7 @@ ModelPartifulCityFacetsResponse = TypedDict('ModelPartifulCityFacetsResponse', {
     'available_category_facets': NotRequired[list[str]],
     'available_date_facets': NotRequired[list[str]],
     'date_range_label': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'facet': NotRequired[str],
     'facet_label': NotRequired[str],
     'facet_value': NotRequired[str],
@@ -70486,6 +70727,7 @@ ModelPartifulCityFacetsResponse = TypedDict('ModelPartifulCityFacetsResponse', {
 
 ModelPartifulCityFeedResponse = TypedDict('ModelPartifulCityFeedResponse', {
     'active_category_facets': NotRequired[list[str]],
+    'extras': NotRequired[dict[str, Any]],
     'feed_items': NotRequired[list[ModelPartifulEventSummary]],
     'region': NotRequired[str],
     'region_label': NotRequired[str],
@@ -70495,12 +70737,14 @@ ModelPartifulCityFeedResponse = TypedDict('ModelPartifulCityFeedResponse', {
 
 ModelPartifulCityRef = TypedDict('ModelPartifulCityRef', {
     'code': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'label': NotRequired[str],
 }, total=False)
 
 ModelPartifulEventResponse = TypedDict('ModelPartifulEventResponse', {
     'description': NotRequired[str],
     'end_date': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'hosts': NotRequired[list[str]],
     'id': NotRequired[str],
     'image_url': NotRequired[str],
@@ -70517,6 +70761,7 @@ ModelPartifulEventResponse = TypedDict('ModelPartifulEventResponse', {
 
 ModelPartifulEventSummary = TypedDict('ModelPartifulEventSummary', {
     'end_date': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'image_url': NotRequired[str],
     'start_date': NotRequired[str],
@@ -70528,11 +70773,13 @@ ModelPartifulEventSummary = TypedDict('ModelPartifulEventSummary', {
 }, total=False)
 
 ModelPartifulExploreCitiesResponse = TypedDict('ModelPartifulExploreCitiesResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'regions': NotRequired[list[ModelPartifulHubRegion]],
 }, total=False)
 
 ModelPartifulHubRegion = TypedDict('ModelPartifulHubRegion', {
     'events': NotRequired[list[ModelPartifulEventSummary]],
+    'extras': NotRequired[dict[str, Any]],
     'icon': NotRequired[str],
     'region': NotRequired[str],
     'region_label': NotRequired[str],
@@ -70543,11 +70790,13 @@ ModelPartifulHubRegion = TypedDict('ModelPartifulHubRegion', {
 ModelPartifulOffer = TypedDict('ModelPartifulOffer', {
     'availability': NotRequired[str],
     'currency': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'price': NotRequired[float],
 }, total=False)
 
 ModelPartifulSection = TypedDict('ModelPartifulSection', {
     'events': NotRequired[list[ModelPartifulEventSummary]],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'region': NotRequired[str],
     'subtitle': NotRequired[str],
@@ -71567,6 +71816,7 @@ ModelPinedramaBanner = TypedDict('ModelPinedramaBanner', {
 ModelPinedramaBrowseResponse = TypedDict('ModelPinedramaBrowseResponse', {
     'collections': NotRequired[list[ModelPinedramaCollection]],
     'cursor': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'has_more': NotRequired[bool],
 }, total=False)
 
@@ -71574,6 +71824,7 @@ ModelPinedramaCollection = TypedDict('ModelPinedramaCollection', {
     'categories': NotRequired[str],
     'cover': NotRequired[ModelPinedramaCover],
     'episode_count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'label_hot': NotRequired[bool],
     'label_new': NotRequired[bool],
@@ -71596,10 +71847,12 @@ ModelPinedramaDramaResponse = TypedDict('ModelPinedramaDramaResponse', {
     'creator_uid': NotRequired[str],
     'episode_count': NotRequired[int],
     'episodes': NotRequired[list[ModelPinedramaEpisode]],
+    'extras': NotRequired[dict[str, Any]],
     'short_cut_num': NotRequired[int],
 }, total=False)
 
 ModelPinedramaEpisode = TypedDict('ModelPinedramaEpisode', {
+    'extras': NotRequired[dict[str, Any]],
     'has_purchased': NotRequired[bool],
     'is_intro': NotRequired[bool],
     'is_paid': NotRequired[bool],
@@ -71628,6 +71881,7 @@ ModelPinedramaHomeResponse = TypedDict('ModelPinedramaHomeResponse', {
     'banner': NotRequired[ModelPinedramaBanner],
     'collections': NotRequired[list[ModelPinedramaCollection]],
     'cursor': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'has_more': NotRequired[bool],
     'pagination_note': NotRequired[str],
     'scene': NotRequired[int],
@@ -71646,6 +71900,7 @@ ModelPinedramaTag = TypedDict('ModelPinedramaTag', {
 }, total=False)
 
 ModelPinedramaTaxonomyResponse = TypedDict('ModelPinedramaTaxonomyResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'filtering_note': NotRequired[str],
     'groups': NotRequired[list[ModelPinedramaFilterGroup]],
     'total_values': NotRequired[int],
@@ -84028,6 +84283,7 @@ ModelSevenbrewDirectoryEntry = TypedDict('ModelSevenbrewDirectoryEntry', {
 ModelSevenbrewDirectoryResponse = TypedDict('ModelSevenbrewDirectoryResponse', {
     'city': NotRequired[str],
     'entries': NotRequired[list[ModelSevenbrewDirectoryEntry]],
+    'extras': NotRequired[dict[str, Any]],
     'level': NotRequired[str],
     'name': NotRequired[str],
     'state': NotRequired[str],
@@ -84121,6 +84377,7 @@ ModelSevenbrewNameCount = TypedDict('ModelSevenbrewNameCount', {
 }, total=False)
 
 ModelSevenbrewNearbyResponse = TypedDict('ModelSevenbrewNearbyResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'has_more': NotRequired[bool],
     'limit': NotRequired[int],
     'mode': NotRequired[str],
@@ -84198,6 +84455,7 @@ ModelSevenbrewStore = TypedDict('ModelSevenbrewStore', {
 }, total=False)
 
 ModelSevenbrewStoreResponse = TypedDict('ModelSevenbrewStoreResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'store': NotRequired[ModelSevenbrewStore],
 }, total=False)
 
@@ -86994,6 +87252,7 @@ ModelSkyscannerFlightBoardFlight = TypedDict('ModelSkyscannerFlightBoardFlight',
     'departure_airport_name': NotRequired[str],
     'estimated_departure_time': NotRequired[str],
     'estimated_time': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'flight_number': NotRequired[str],
     'flight_tracker_url': NotRequired[str],
     'gate': NotRequired[str],
@@ -87023,6 +87282,7 @@ ModelSkyscannerFlightBoardPlace = TypedDict('ModelSkyscannerFlightBoardPlace', {
 ModelSkyscannerFlightBoardResponse = TypedDict('ModelSkyscannerFlightBoardResponse', {
     'airport': NotRequired[ModelSkyscannerFlightBoardAirport],
     'direction': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'flights': NotRequired[list[ModelSkyscannerFlightBoardFlight]],
     'include_flight_tracker_urls': NotRequired[bool],
@@ -87569,6 +87829,7 @@ ModelSkyscannerPlace = TypedDict('ModelSkyscannerPlace', {
 
 ModelSkyscannerPlaceEntitiesResponse = TypedDict('ModelSkyscannerPlaceEntitiesResponse', {
     'entities': NotRequired[list[ModelSkyscannerPlaceEntity]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'locale': NotRequired[str],
     'total': NotRequired[int],
@@ -87577,6 +87838,7 @@ ModelSkyscannerPlaceEntitiesResponse = TypedDict('ModelSkyscannerPlaceEntitiesRe
 ModelSkyscannerPlaceEntity = TypedDict('ModelSkyscannerPlaceEntity', {
     'country_code': NotRequired[str],
     'entity_id': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'literals': NotRequired[ModelSkyscannerPlaceLiterals],
     'type': NotRequired[str],
 }, total=False)
@@ -97731,6 +97993,7 @@ ModelSunoAlbumRef = TypedDict('ModelSunoAlbumRef', {
 
 ModelSunoAlbumSummary = TypedDict('ModelSunoAlbumSummary', {
     'album_type': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'feed_id': NotRequired[str],
     'id': NotRequired[str],
     'image_url': NotRequired[str],
@@ -97748,6 +98011,7 @@ ModelSunoContest = TypedDict('ModelSunoContest', {
     'category': NotRequired[str],
     'description': NotRequired[str],
     'end_time': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'judging_end': NotRequired[str],
     'judging_start': NotRequired[str],
@@ -97764,10 +98028,12 @@ ModelSunoContest = TypedDict('ModelSunoContest', {
 ModelSunoContestResponse = TypedDict('ModelSunoContestResponse', {
     'contest': NotRequired[ModelSunoContest],
     'contest_song': NotRequired[ModelSunoSong],
+    'extras': NotRequired[dict[str, Any]],
 }, total=False)
 
 ModelSunoContestsResponse = TypedDict('ModelSunoContestsResponse', {
     'contests': NotRequired[list[ModelSunoContest]],
+    'extras': NotRequired[dict[str, Any]],
 }, total=False)
 
 ModelSunoCreator = TypedDict('ModelSunoCreator', {
@@ -97781,12 +98047,14 @@ ModelSunoCreator = TypedDict('ModelSunoCreator', {
 
 ModelSunoExploreResponse = TypedDict('ModelSunoExploreResponse', {
     'collection': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'has_more': NotRequired[bool],
     'next_cursor': NotRequired[str],
     'shelves': NotRequired[list[ModelSunoShelf]],
 }, total=False)
 
 ModelSunoFeedResponse = TypedDict('ModelSunoFeedResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'has_more': NotRequired[bool],
     'shelf': NotRequired[ModelSunoShelf],
 }, total=False)
@@ -97797,6 +98065,7 @@ ModelSunoGenresResponse = TypedDict('ModelSunoGenresResponse', {
 
 ModelSunoPlaylist = TypedDict('ModelSunoPlaylist', {
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'image_url': NotRequired[str],
     'name': NotRequired[str],
@@ -97810,6 +98079,7 @@ ModelSunoPlaylist = TypedDict('ModelSunoPlaylist', {
 }, total=False)
 
 ModelSunoPlaylistRef = TypedDict('ModelSunoPlaylistRef', {
+    'extras': NotRequired[dict[str, Any]],
     'image_url': NotRequired[str],
     'name': NotRequired[str],
     'owner_display_name': NotRequired[str],
@@ -97825,6 +98095,7 @@ ModelSunoPlaylistResponse = TypedDict('ModelSunoPlaylistResponse', {
 
 ModelSunoPlaylistSummary = TypedDict('ModelSunoPlaylistSummary', {
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'image_url': NotRequired[str],
     'name': NotRequired[str],
@@ -97836,6 +98107,7 @@ ModelSunoPlaylistSummary = TypedDict('ModelSunoPlaylistSummary', {
 
 ModelSunoPlaylistTrack = TypedDict('ModelSunoPlaylistTrack', {
     'added_at': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'position': NotRequired[int],
     'song': NotRequired[ModelSunoSong],
 }, total=False)
@@ -97845,6 +98117,7 @@ ModelSunoProfile = TypedDict('ModelSunoProfile', {
     'clips_sort_by': NotRequired[str],
     'description': NotRequired[str],
     'display_name': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'handle': NotRequired[str],
     'has_more': NotRequired[bool],
     'is_verified': NotRequired[bool],
@@ -97872,6 +98145,7 @@ ModelSunoShelf = TypedDict('ModelSunoShelf', {
     'container_id': NotRequired[str],
     'container_type': NotRequired[str],
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'feed_id': NotRequired[str],
     'image_url': NotRequired[str],
     'item_count': NotRequired[int],
@@ -97888,6 +98162,7 @@ ModelSunoShelfItem = TypedDict('ModelSunoShelfItem', {
     'content_id': NotRequired[str],
     'content_type': NotRequired[str],
     'contest': NotRequired[ModelSunoContest],
+    'extras': NotRequired[dict[str, Any]],
     'playlist': NotRequired[ModelSunoPlaylistRef],
     'shelf': NotRequired[ModelSunoShelf],
     'song': NotRequired[ModelSunoSong],
@@ -97901,6 +98176,7 @@ ModelSunoSong = TypedDict('ModelSunoSong', {
     'display_tags': NotRequired[str],
     'duration_seconds': NotRequired[float],
     'explicit': NotRequired[bool],
+    'extras': NotRequired[dict[str, Any]],
     'has_vocal': NotRequired[bool],
     'id': NotRequired[str],
     'image_large_url': NotRequired[str],
@@ -142108,6 +142384,15 @@ MaxPrepsMaxprepsScoreboardParams = TypedDict('MaxPrepsMaxprepsScoreboardParams',
     'nationalTeamCount': NotRequired[int],
 }, total=False)
 
+MaxPrepsMaxprepsSeasonBracketsResponse = Any
+MaxPrepsMaxprepsSeasonBracketsParams = TypedDict('MaxPrepsMaxprepsSeasonBracketsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'stateCode': Required[Literal['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'DC', 'WV', 'WI', 'WY', 'NN', 'PS']],
+    'sportSeasonId': Required[str],
+}, total=False)
+
 MaxPrepsMaxprepsSeasonNavigationResponse = Any
 MaxPrepsMaxprepsSeasonNavigationParams = TypedDict('MaxPrepsMaxprepsSeasonNavigationParams', {
     '_response_type': NotRequired[ResponseType],
@@ -142184,6 +142469,24 @@ MaxPrepsMaxprepsTeamRosterSummaryParams = TypedDict('MaxPrepsMaxprepsTeamRosterS
 
 MaxPrepsMaxprepsTeamScheduleResponse = Any
 MaxPrepsMaxprepsTeamScheduleParams = TypedDict('MaxPrepsMaxprepsTeamScheduleParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'teamId': Required[str],
+    'sportSeasonId': Required[str],
+}, total=False)
+
+MaxPrepsMaxprepsTeamSeasonGameStatsResponse = Any
+MaxPrepsMaxprepsTeamSeasonGameStatsParams = TypedDict('MaxPrepsMaxprepsTeamSeasonGameStatsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'teamId': Required[str],
+    'sportSeasonId': Required[str],
+}, total=False)
+
+MaxPrepsMaxprepsTeamSeasonStatsResponse = Any
+MaxPrepsMaxprepsTeamSeasonStatsParams = TypedDict('MaxPrepsMaxprepsTeamSeasonStatsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -172149,6 +172452,7 @@ class MaxPrepsGroup:
     def maxpreps_school_seasons(self, **params: Unpack[MaxPrepsMaxprepsSchoolSeasonsParams]) -> MaxPrepsMaxprepsSchoolSeasonsResponse: ...
     def maxpreps_school_zip_search(self, **params: Unpack[MaxPrepsMaxprepsSchoolZipSearchParams]) -> MaxPrepsMaxprepsSchoolZipSearchResponse: ...
     def maxpreps_scoreboard(self, **params: Unpack[MaxPrepsMaxprepsScoreboardParams]) -> MaxPrepsMaxprepsScoreboardResponse: ...
+    def maxpreps_season_brackets(self, **params: Unpack[MaxPrepsMaxprepsSeasonBracketsParams]) -> MaxPrepsMaxprepsSeasonBracketsResponse: ...
     def maxpreps_season_navigation(self, **params: Unpack[MaxPrepsMaxprepsSeasonNavigationParams]) -> MaxPrepsMaxprepsSeasonNavigationResponse: ...
     def maxpreps_sports(self, **params: Unpack[MaxPrepsMaxprepsSportsParams]) -> MaxPrepsMaxprepsSportsResponse: ...
     def maxpreps_states(self, **params: Unpack[MaxPrepsMaxprepsStatesParams]) -> MaxPrepsMaxprepsStatesResponse: ...
@@ -172158,6 +172462,8 @@ class MaxPrepsGroup:
     def maxpreps_team_rankings(self, **params: Unpack[MaxPrepsMaxprepsTeamRankingsParams]) -> MaxPrepsMaxprepsTeamRankingsResponse: ...
     def maxpreps_team_roster_summary(self, **params: Unpack[MaxPrepsMaxprepsTeamRosterSummaryParams]) -> MaxPrepsMaxprepsTeamRosterSummaryResponse: ...
     def maxpreps_team_schedule(self, **params: Unpack[MaxPrepsMaxprepsTeamScheduleParams]) -> MaxPrepsMaxprepsTeamScheduleResponse: ...
+    def maxpreps_team_season_game_stats(self, **params: Unpack[MaxPrepsMaxprepsTeamSeasonGameStatsParams]) -> MaxPrepsMaxprepsTeamSeasonGameStatsResponse: ...
+    def maxpreps_team_season_stats(self, **params: Unpack[MaxPrepsMaxprepsTeamSeasonStatsParams]) -> MaxPrepsMaxprepsTeamSeasonStatsResponse: ...
     def maxpreps_team_stat_leaders(self, **params: Unpack[MaxPrepsMaxprepsTeamStatLeadersParams]) -> MaxPrepsMaxprepsTeamStatLeadersResponse: ...
     def maxpreps_tournament_sports(self, **params: Unpack[MaxPrepsMaxprepsTournamentSportsParams]) -> MaxPrepsMaxprepsTournamentSportsResponse: ...
 
@@ -178330,6 +178636,7 @@ OperationId = Literal[
     'maxpreps-school-seasons',
     'maxpreps-school-zip-search',
     'maxpreps-scoreboard',
+    'maxpreps-season-brackets',
     'maxpreps-season-navigation',
     'maxpreps-sports',
     'maxpreps-states',
@@ -178339,6 +178646,8 @@ OperationId = Literal[
     'maxpreps-team-rankings',
     'maxpreps-team-roster-summary',
     'maxpreps-team-schedule',
+    'maxpreps-team-season-game-stats',
+    'maxpreps-team-season-stats',
     'maxpreps-team-stat-leaders',
     'maxpreps-tournament-sports',
     'mcdonalds-categories',
@@ -215284,6 +215593,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['maxpreps-season-brackets'],
+        params: MaxPrepsMaxprepsSeasonBracketsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsSeasonBracketsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['maxpreps-season-navigation'],
         params: MaxPrepsMaxprepsSeasonNavigationParams,
         *,
@@ -215389,6 +215710,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> MaxPrepsMaxprepsTeamScheduleResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['maxpreps-team-season-game-stats'],
+        params: MaxPrepsMaxprepsTeamSeasonGameStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsTeamSeasonGameStatsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['maxpreps-team-season-stats'],
+        params: MaxPrepsMaxprepsTeamSeasonStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsTeamSeasonStatsResponse: ...
     @overload
     def operation(
         self,
@@ -282592,6 +282937,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['maxpreps-season-brackets'],
+        params: MaxPrepsMaxprepsSeasonBracketsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsSeasonBracketsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['maxpreps-season-navigation'],
         params: MaxPrepsMaxprepsSeasonNavigationParams,
         *,
@@ -282697,6 +283054,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> MaxPrepsMaxprepsTeamScheduleResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['maxpreps-team-season-game-stats'],
+        params: MaxPrepsMaxprepsTeamSeasonGameStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsTeamSeasonGameStatsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['maxpreps-team-season-stats'],
+        params: MaxPrepsMaxprepsTeamSeasonStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MaxPrepsMaxprepsTeamSeasonStatsResponse: ...
     @overload
     def request(
         self,
