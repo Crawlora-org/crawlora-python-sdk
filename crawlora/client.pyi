@@ -10389,6 +10389,7 @@ ModelBooksyBusinessDetail = TypedDict('ModelBooksyBusinessDetail', {
     'booking_mode': NotRequired[str],
     'booking_policy': NotRequired[str],
     'categories': NotRequired[list[ModelBooksyBusinessCategory]],
+    'contact_name': NotRequired[str],
     'credit_cards': NotRequired[str],
     'description': NotRequired[str],
     'facebook_link': NotRequired[str],
@@ -10418,6 +10419,8 @@ ModelBooksyBusinessDetail = TypedDict('ModelBooksyBusinessDetail', {
     'score': NotRequired[float],
     'service_categories': NotRequired[list[ModelBooksyServiceCategory]],
     'slug': NotRequired[str],
+    'staff': NotRequired[dict[str, Any]],
+    'staffers': NotRequired[dict[str, Any]],
     'subdomain': NotRequired[str],
     'thumbnail_photo': NotRequired[str],
     'top_services': NotRequired[list[ModelBooksyBusinessService]],
@@ -10504,6 +10507,7 @@ ModelBooksyBusinessSummary = TypedDict('ModelBooksyBusinessSummary', {
     'accept_booksy_gift_cards': NotRequired[bool],
     'accept_booksy_pay': NotRequired[bool],
     'best_of_booksy_badge': NotRequired[str],
+    'contact_name': NotRequired[str],
     'cover_image': NotRequired[str],
     'distance': NotRequired[float],
     'has_online_services': NotRequired[bool],
@@ -10521,6 +10525,8 @@ ModelBooksyBusinessSummary = TypedDict('ModelBooksyBusinessSummary', {
     'reviews_rank': NotRequired[float],
     'reviews_stars': NotRequired[int],
     'score': NotRequired[float],
+    'staff': NotRequired[dict[str, Any]],
+    'staffers': NotRequired[dict[str, Any]],
 }, total=False)
 
 ModelBooksyBusinessesResponse = TypedDict('ModelBooksyBusinessesResponse', {
@@ -34529,6 +34535,7 @@ ModelFeverCity = TypedDict('ModelFeverCity', {
     'is_top_city': NotRequired[bool],
     'language': NotRequired[str],
     'latitude': NotRequired[float],
+    'location_id': NotRequired[dict[str, Any]],
     'longitude': NotRequired[float],
     'region_abbreviation': NotRequired[str],
     'slug': NotRequired[str],
@@ -34569,6 +34576,8 @@ ModelFeverFilterValue = TypedDict('ModelFeverFilterValue', {
     'category_url': NotRequired[str],
     'disallow_indexing': NotRequired[bool],
     'id': NotRequired[str],
+    'photo': NotRequired[str],
+    'related_filter': NotRequired[dict[str, Any]],
     'slug': NotRequired[str],
     'title': NotRequired[str],
 }, total=False)
@@ -34628,26 +34637,51 @@ ModelFeverPlanPlacesResponse = TypedDict('ModelFeverPlanPlacesResponse', {
 }, total=False)
 
 ModelFeverPlanResponse = TypedDict('ModelFeverPlanResponse', {
+    'available_locales': NotRequired[list[str]],
+    'base_locale': NotRequired[str],
+    'cancellation_policy': NotRequired[dict[str, Any]],
     'categories': NotRequired[list[str]],
+    'category': NotRequired[str],
+    'city_available_locales': NotRequired[list[str]],
     'city_code': NotRequired[str],
+    'city_country_iso_code': NotRequired[str],
     'city_slug': NotRequired[str],
+    'city_slug_lang': NotRequired[str],
+    'city_standard_id': NotRequired[int],
+    'custom_labels': NotRequired[dict[str, Any]],
     'description': NotRequired[str],
+    'exchange_policy': NotRequired[dict[str, Any]],
     'first_active_session_date': NotRequired[str],
     'first_session_date': NotRequired[str],
     'gallery': NotRequired[list[str]],
+    'gallery_layout': NotRequired[str],
     'has_multiple_sessions': NotRequired[bool],
+    'has_seasons': NotRequired[bool],
     'id': NotRequired[int],
+    'immersive': NotRequired[dict[str, Any]],
+    'immersive_url': NotRequired[str],
     'is_timeless': NotRequired[bool],
+    'is_urgent': NotRequired[bool],
     'last_active_session_date': NotRequired[str],
     'last_session_date': NotRequired[str],
+    'link_out_info': NotRequired[dict[str, Any]],
+    'logo_url': NotRequired[str],
+    'media_gallery': NotRequired[dict[str, Any]],
+    'meta': NotRequired[dict[str, Any]],
     'name': NotRequired[str],
     'places': NotRequired[list[ModelFeverVenue]],
+    'plan_metadata': NotRequired[dict[str, Any]],
+    'presentation_settings': NotRequired[dict[str, Any]],
     'price': NotRequired[ModelFeverPriceInfo],
     'rating': NotRequired[float],
     'rating_count': NotRequired[int],
+    'season_pass_plan_id': NotRequired[int],
+    'taxonomy_term_ids': NotRequired[list[int]],
+    'timeless_validity_message': NotRequired[str],
     'translation_languages': NotRequired[list[str]],
     'type': NotRequired[str],
     'url': NotRequired[str],
+    'youtube_id': NotRequired[str],
 }, total=False)
 
 ModelFeverPlanSimilarResponse = TypedDict('ModelFeverPlanSimilarResponse', {
@@ -34677,7 +34711,10 @@ ModelFeverPlansResponse = TypedDict('ModelFeverPlansResponse', {
 ModelFeverPriceInfo = TypedDict('ModelFeverPriceInfo', {
     'amount': NotRequired[float],
     'currency': NotRequired[str],
+    'hidden': NotRequired[bool],
     'max_amount': NotRequired[float],
+    'strikethrough_amount': NotRequired[float],
+    'strikethrough_discount': NotRequired[float],
     'type': NotRequired[str],
 }, total=False)
 
@@ -34723,9 +34760,16 @@ ModelFeverTopCitiesResponse = TypedDict('ModelFeverTopCitiesResponse', {
 
 ModelFeverVenue = TypedDict('ModelFeverVenue', {
     'address': NotRequired[str],
+    'displayed_venue_id': NotRequired[int],
+    'has_place_page': NotRequired[bool],
+    'id': NotRequired[int],
+    'is_hidden': NotRequired[bool],
     'latitude': NotRequired[float],
+    'locale': NotRequired[str],
     'longitude': NotRequired[float],
+    'metro_stations': NotRequired[dict[str, Any]],
     'name': NotRequired[str],
+    'signed_map_url': NotRequired[str],
     'slug': NotRequired[str],
 }, total=False)
 
@@ -39122,6 +39166,54 @@ ModelFreemalaysiatodaySectionsResponseDoc = TypedDict('ModelFreemalaysiatodaySec
     'msg': NotRequired[str],
 }, total=False)
 
+ModelFreshaLandingBreadcrumb = TypedDict('ModelFreshaLandingBreadcrumb', {
+    'name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelFreshaLandingLink = TypedDict('ModelFreshaLandingLink', {
+    'business_type': NotRequired[str],
+    'city': NotRequired[str],
+    'country': NotRequired[str],
+    'district': NotRequired[str],
+    'treatment_type': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelFreshaLandingPage = TypedDict('ModelFreshaLandingPage', {
+    'business_type': NotRequired[str],
+    'city': NotRequired[str],
+    'country': NotRequired[str],
+    'last_modified': NotRequired[str],
+    'treatment_type': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelFreshaLandingPagesResponse = TypedDict('ModelFreshaLandingPagesResponse', {
+    'count': NotRequired[int],
+    'country': NotRequired[str],
+    'kind': NotRequired[str],
+    'limit': NotRequired[int],
+    'offset': NotRequired[int],
+    'pages': NotRequired[list[ModelFreshaLandingPage]],
+    'sitemaps': NotRequired[list[str]],
+    'total': NotRequired[int],
+}, total=False)
+
+ModelFreshaLandingProfessional = TypedDict('ModelFreshaLandingProfessional', {
+    'image_url': NotRequired[str],
+    'job_title': NotRequired[str],
+    'name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelFreshaLandingReview = TypedDict('ModelFreshaLandingReview', {
+    'author_name': NotRequired[str],
+    'body': NotRequired[str],
+    'date_published': NotRequired[str],
+    'rating': NotRequired[float],
+}, total=False)
+
 ModelFreshaLandingVenue = TypedDict('ModelFreshaLandingVenue', {
     'business_types': NotRequired[list[str]],
     'city': NotRequired[str],
@@ -39134,16 +39226,26 @@ ModelFreshaLandingVenue = TypedDict('ModelFreshaLandingVenue', {
     'price_range': NotRequired[str],
     'rating': NotRequired[float],
     'region': NotRequired[str],
+    'reviews': NotRequired[list[ModelFreshaLandingReview]],
     'reviews_count': NotRequired[int],
+    'same_as': NotRequired[list[str]],
     'street': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelFreshaLandingVenuesResponse = TypedDict('ModelFreshaLandingVenuesResponse', {
+    'breadcrumbs': NotRequired[list[ModelFreshaLandingBreadcrumb]],
     'business_type': NotRequired[str],
     'city': NotRequired[str],
     'count': NotRequired[int],
+    'country': NotRequired[str],
+    'date_modified': NotRequired[str],
     'declared_count': NotRequired[int],
+    'declared_professionals': NotRequired[int],
+    'district': NotRequired[str],
+    'headline': NotRequired[str],
+    'professionals': NotRequired[list[ModelFreshaLandingProfessional]],
+    'related_pages': NotRequired[list[ModelFreshaLandingLink]],
     'treatment_type': NotRequired[str],
     'url': NotRequired[str],
     'venues': NotRequired[list[ModelFreshaLandingVenue]],
@@ -39438,6 +39540,12 @@ ModelFreshaWorkingHoursStatus = TypedDict('ModelFreshaWorkingHoursStatus', {
     'details': NotRequired[str],
     'name': NotRequired[str],
     'state': NotRequired[str],
+}, total=False)
+
+ModelFreshaLandingPagesResponseDoc = TypedDict('ModelFreshaLandingPagesResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelFreshaLandingPagesResponse],
+    'msg': NotRequired[str],
 }, total=False)
 
 ModelFreshaLandingVenuesResponseDoc = TypedDict('ModelFreshaLandingVenuesResponseDoc', {
@@ -47430,10 +47538,14 @@ ModelHltvEvent = TypedDict('ModelHltvEvent', {
     'end_date': NotRequired[str],
     'id': NotRequired[int],
     'location': NotRequired[str],
+    'logo_url': NotRequired[str],
+    'month': NotRequired[str],
     'name': NotRequired[str],
+    'place': NotRequired[str],
     'prize_pool': NotRequired[str],
     'start_date': NotRequired[str],
     'status': NotRequired[str],
+    'team_count': NotRequired[int],
     'teams': NotRequired[list[ModelHltvTeamRef]],
     'type': NotRequired[str],
     'url': NotRequired[str],
@@ -47471,6 +47583,15 @@ ModelHltvEventTeam = TypedDict('ModelHltvEventTeam', {
     'name': NotRequired[str],
     'vrs_rank': NotRequired[str],
     'world_rank': NotRequired[str],
+}, total=False)
+
+ModelHltvEventsArchiveResponse = TypedDict('ModelHltvEventsArchiveResponse', {
+    'count': NotRequired[int],
+    'events': NotRequired[list[ModelHltvEvent]],
+    'next_offset': NotRequired[int],
+    'offset': NotRequired[int],
+    'per_page': NotRequired[int],
+    'total': NotRequired[int],
 }, total=False)
 
 ModelHltvEventsResponse = TypedDict('ModelHltvEventsResponse', {
@@ -47779,15 +47900,20 @@ ModelHltvResult = TypedDict('ModelHltvResult', {
 }, total=False)
 
 ModelHltvResultsResponse = TypedDict('ModelHltvResultsResponse', {
+    'best_of': NotRequired[int],
     'map': NotRequired[str],
     'maps': NotRequired[list[str]],
     'next_offset': NotRequired[int],
     'offset': NotRequired[int],
+    'opponent': NotRequired[int],
     'per_page': NotRequired[int],
+    'player': NotRequired[int],
+    'playoff_match_type': NotRequired[str],
     'results': NotRequired[list[ModelHltvResult]],
     'stars': NotRequired[int],
     'team': NotRequired[int],
     'total': NotRequired[int],
+    'valve_ranked': NotRequired[str],
 }, total=False)
 
 ModelHltvRosterMember = TypedDict('ModelHltvRosterMember', {
@@ -47948,6 +48074,12 @@ ModelHltvCoachResponseDoc = TypedDict('ModelHltvCoachResponseDoc', {
 ModelHltvEventResponseDoc = TypedDict('ModelHltvEventResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelHltvEventResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelHltvEventsArchiveResponseDoc = TypedDict('ModelHltvEventsArchiveResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelHltvEventsArchiveResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -55285,15 +55417,30 @@ ModelLevelsfyiCommunityComment = TypedDict('ModelLevelsfyiCommunityComment', {
     'by_mentor': NotRequired[bool],
     'can_edit': NotRequired[bool],
     'comments': NotRequired[list[ModelLevelsfyiCommunityComment]],
+    'complaint': NotRequired[bool],
+    'complaints': NotRequired[dict[str, Any]],
     'created_at': NotRequired[str],
     'edited_at': NotRequired[str],
     'id': NotRequired[int],
     'identity': NotRequired[ModelLevelsfyiCommunityIdentity],
     'is_author': NotRequired[bool],
     'is_deleted': NotRequired[bool],
+    'is_my': NotRequired[bool],
     'parent_comment_id': NotRequired[int],
+    'reaction': NotRequired[dict[str, Any]],
     'reactions': NotRequired[int],
+    'reactions_items': NotRequired[dict[str, Any]],
     'replies_count': NotRequired[int],
+    'user_id': NotRequired[int],
+}, total=False)
+
+ModelLevelsfyiCommunityCommentsResponse = TypedDict('ModelLevelsfyiCommunityCommentsResponse', {
+    'comments': NotRequired[list[ModelLevelsfyiCommunityComment]],
+    'comments_count': NotRequired[int],
+    'count': NotRequired[int],
+    'limit': NotRequired[int],
+    'order': NotRequired[Literal['DESC', 'ASC']],
+    'thread_id': NotRequired[int],
 }, total=False)
 
 ModelLevelsfyiCommunityFeedResponse = TypedDict('ModelLevelsfyiCommunityFeedResponse', {
@@ -55302,6 +55449,7 @@ ModelLevelsfyiCommunityFeedResponse = TypedDict('ModelLevelsfyiCommunityFeedResp
     'page': NotRequired[int],
     'page_count': NotRequired[int],
     'search': NotRequired[str],
+    'skip_thread_ids': NotRequired[list[int]],
     'threads': NotRequired[list[ModelLevelsfyiCommunityThread]],
     'total': NotRequired[int],
     'type': NotRequired[str],
@@ -55310,6 +55458,7 @@ ModelLevelsfyiCommunityFeedResponse = TypedDict('ModelLevelsfyiCommunityFeedResp
 ModelLevelsfyiCommunityIdentity = TypedDict('ModelLevelsfyiCommunityIdentity', {
     'company': NotRequired[str],
     'company_icon_url': NotRequired[str],
+    'is_verified': NotRequired[bool],
     'job_family': NotRequired[str],
     'major': NotRequired[str],
     'name': NotRequired[str],
@@ -55544,6 +55693,34 @@ ModelLevelsfyiLocationsResponse = TypedDict('ModelLevelsfyiLocationsResponse', {
     'locations': NotRequired[list[ModelLevelsfyiLocation]],
 }, total=False)
 
+ModelLevelsfyiNewsStoriesResponse = TypedDict('ModelLevelsfyiNewsStoriesResponse', {
+    'count': NotRequired[int],
+    'limit': NotRequired[int],
+    'offset': NotRequired[int],
+    'page': NotRequired[int],
+    'page_count': NotRequired[int],
+    'stories': NotRequired[list[ModelLevelsfyiNewsStory]],
+    'total': NotRequired[int],
+}, total=False)
+
+ModelLevelsfyiNewsStory = TypedDict('ModelLevelsfyiNewsStory', {
+    'alias': NotRequired[str],
+    'comments_and_replies_count': NotRequired[int],
+    'created_at': NotRequired[str],
+    'description': NotRequired[str],
+    'hash': NotRequired[str],
+    'id': NotRequired[int],
+    'image_url': NotRequired[str],
+    'link_preview': NotRequired[dict[str, Any]],
+    'post_url': NotRequired[str],
+    'posted_at': NotRequired[str],
+    'reactions': NotRequired[dict[str, Any]],
+    'reactions_total': NotRequired[int],
+    'thread': NotRequired[dict[str, Any]],
+    'thread_id': NotRequired[int],
+    'title': NotRequired[str],
+}, total=False)
+
 ModelLevelsfyiRelatedCompany = TypedDict('ModelLevelsfyiRelatedCompany', {
     'icon': NotRequired[str],
     'name': NotRequired[str],
@@ -55639,6 +55816,12 @@ ModelLevelsfyiCommunitiesResponseDoc = TypedDict('ModelLevelsfyiCommunitiesRespo
     'msg': NotRequired[Any],
 }, total=False)
 
+ModelLevelsfyiCommunityCommentsResponseDoc = TypedDict('ModelLevelsfyiCommunityCommentsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLevelsfyiCommunityCommentsResponse],
+    'msg': NotRequired[Any],
+}, total=False)
+
 ModelLevelsfyiCommunityFeedResponseDoc = TypedDict('ModelLevelsfyiCommunityFeedResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLevelsfyiCommunityFeedResponse],
@@ -55708,6 +55891,12 @@ ModelLevelsfyiJobTitlesResponseDoc = TypedDict('ModelLevelsfyiJobTitlesResponseD
 ModelLevelsfyiLocationsResponseDoc = TypedDict('ModelLevelsfyiLocationsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLevelsfyiLocationsResponse],
+    'msg': NotRequired[Any],
+}, total=False)
+
+ModelLevelsfyiNewsStoriesResponseDoc = TypedDict('ModelLevelsfyiNewsStoriesResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLevelsfyiNewsStoriesResponse],
     'msg': NotRequired[Any],
 }, total=False)
 
@@ -57621,12 +57810,17 @@ ModelLululemonStoresResponseDoc = TypedDict('ModelLululemonStoresResponseDoc', {
 }, total=False)
 
 ModelLumaCalendarDetailResponse = TypedDict('ModelLumaCalendarDetailResponse', {
-    'calendar': NotRequired[ModelLumaCalendarSummary],
+    'avatar_palette': NotRequired[dict[str, Any]],
+    'calendar': NotRequired[ModelLumaPublicCalendar],
+    'categories': NotRequired[dict[str, Any]],
+    'cover_image': NotRequired[dict[str, Any]],
     'event_start_ats': NotRequired[list[str]],
     'featured_items': NotRequired[list[ModelLumaEventEntry]],
+    'follower_count': NotRequired[int],
     'has_upcoming_events': NotRequired[bool],
     'tags': NotRequired[list[ModelLumaCalendarTag]],
     'upcoming': NotRequired[ModelLumaPlaceEventsResponse],
+    'upcoming_event_count': NotRequired[int],
 }, total=False)
 
 ModelLumaCalendarLocation = TypedDict('ModelLumaCalendarLocation', {
@@ -57635,18 +57829,6 @@ ModelLumaCalendarLocation = TypedDict('ModelLumaCalendarLocation', {
     'country_code': NotRequired[str],
     'place_id': NotRequired[str],
     'region': NotRequired[str],
-    'timezone': NotRequired[str],
-}, total=False)
-
-ModelLumaCalendarSummary = TypedDict('ModelLumaCalendarSummary', {
-    'api_id': NotRequired[str],
-    'avatar_url': NotRequired[str],
-    'cover_image_url': NotRequired[str],
-    'description_short': NotRequired[str],
-    'is_verified': NotRequired[bool],
-    'name': NotRequired[str],
-    'slug': NotRequired[str],
-    'social_image_url': NotRequired[str],
     'timezone': NotRequired[str],
 }, total=False)
 
@@ -57665,6 +57847,7 @@ ModelLumaCategoriesResponse = TypedDict('ModelLumaCategoriesResponse', {
 
 ModelLumaCategory = TypedDict('ModelLumaCategory', {
     'api_id': NotRequired[str],
+    'created_at': NotRequired[str],
     'description': NotRequired[str],
     'event_count': NotRequired[int],
     'hero_image_desktop_url': NotRequired[str],
@@ -57675,28 +57858,40 @@ ModelLumaCategory = TypedDict('ModelLumaCategory', {
     'simple_icon_url': NotRequired[str],
     'slug': NotRequired[str],
     'social_image_url': NotRequired[str],
+    'subscriber_count': NotRequired[int],
     'tint_color': NotRequired[str],
 }, total=False)
 
 ModelLumaCategoryDetailResponse = TypedDict('ModelLumaCategoryDetailResponse', {
     'category': NotRequired[ModelLumaCategory],
-    'featured_calendars': NotRequired[list[ModelLumaCalendarSummary]],
+    'featured_calendars': NotRequired[list[ModelLumaDiscoverCalendar]],
     'num_upcoming_events': NotRequired[int],
-    'timeline_calendars': NotRequired[list[ModelLumaCalendarSummary]],
+    'subscriber_count': NotRequired[int],
+    'timeline_calendars': NotRequired[list[ModelLumaDiscoverCalendar]],
 }, total=False)
 
 ModelLumaCategoryEntry = TypedDict('ModelLumaCategoryEntry', {
     'api_id': NotRequired[str],
     'category': NotRequired[ModelLumaCategory],
+    'created_at': NotRequired[str],
     'event_count': NotRequired[int],
     'num_upcoming_events': NotRequired[int],
+    'subscriber_count': NotRequired[int],
+}, total=False)
+
+ModelLumaCoordinate = TypedDict('ModelLumaCoordinate', {
+    'latitude': NotRequired[float],
+    'longitude': NotRequired[float],
 }, total=False)
 
 ModelLumaDiscoverCalendar = TypedDict('ModelLumaDiscoverCalendar', {
+    'api_id': NotRequired[str],
     'calendar': NotRequired[ModelLumaPublicCalendar],
     'end_date': NotRequired[str],
+    'event_count': NotRequired[int],
     'follower_count': NotRequired[int],
     'start_date': NotRequired[str],
+    'subscriber_count': NotRequired[int],
     'upcoming_event_count': NotRequired[int],
 }, total=False)
 
@@ -57726,29 +57921,65 @@ ModelLumaDiscoverResponse = TypedDict('ModelLumaDiscoverResponse', {
 }, total=False)
 
 ModelLumaEventDetailResponse = TypedDict('ModelLumaEventDetailResponse', {
+    'accepts_usdc_for_usd': NotRequired[bool],
     'api_id': NotRequired[str],
-    'calendar': NotRequired[ModelLumaCalendarSummary],
+    'calendar': NotRequired[ModelLumaPublicCalendar],
+    'can_register_for_multiple_tickets': NotRequired[bool],
     'categories': NotRequired[list[ModelLumaCategory]],
+    'collaborating_calendars': NotRequired[list[ModelLumaPublicCalendar]],
+    'contact_host_via_chat': NotRequired[bool],
+    'cover_image': NotRequired[dict[str, Any]],
+    'cover_video': NotRequired[dict[str, Any]],
     'description': NotRequired[str],
+    'eth_address_requirement': NotRequired[str],
     'event': NotRequired[ModelLumaPublicEvent],
+    'faqs': NotRequired[dict[str, Any]],
+    'featured_city': NotRequired[ModelLumaFeaturedCity],
+    'featured_guests': NotRequired[list[ModelLumaPublicHost]],
+    'featured_infos': NotRequired[dict[str, Any]],
+    'font_title': NotRequired[str],
     'guest_count': NotRequired[int],
+    'has_available_ticket_types': NotRequired[bool],
+    'has_multiple_ticket_types': NotRequired[bool],
     'hosts': NotRequired[list[ModelLumaPublicHost]],
+    'locale': NotRequired[str],
     'name': NotRequired[str],
+    'name_requirement': NotRequired[str],
+    'payment_methods': NotRequired[dict[str, Any]],
+    'phone_number_requirement': NotRequired[str],
+    'refund_policy': NotRequired[str],
     'registration_availability': NotRequired[str],
+    'registration_questions': NotRequired[dict[str, Any]],
+    'sessions': NotRequired[dict[str, Any]],
+    'show_unlock_code_option': NotRequired[bool],
+    'social_image': NotRequired[dict[str, Any]],
+    'social_video': NotRequired[dict[str, Any]],
+    'solana_address_requirement': NotRequired[str],
+    'sold_out': NotRequired[bool],
+    'theme_meta': NotRequired[dict[str, Any]],
+    'ticket_count': NotRequired[int],
     'ticket_info': NotRequired[ModelLumaTicketInfo],
+    'ticket_times': NotRequired[dict[str, Any]],
+    'ticket_transfer_enabled': NotRequired[bool],
     'ticket_types': NotRequired[list[ModelLumaTicketType]],
+    'tint_color': NotRequired[str],
     'waitlist_active': NotRequired[bool],
 }, total=False)
 
 ModelLumaEventEntry = TypedDict('ModelLumaEventEntry', {
     'api_id': NotRequired[str],
-    'calendar': NotRequired[ModelLumaCalendarSummary],
+    'calendar': NotRequired[ModelLumaPublicCalendar],
+    'cover_image': NotRequired[dict[str, Any]],
     'event': NotRequired[ModelLumaPublicEvent],
     'featured_city': NotRequired[ModelLumaFeaturedCity],
+    'featured_guests': NotRequired[list[ModelLumaPublicHost]],
     'guest_count': NotRequired[int],
     'hosts': NotRequired[list[ModelLumaPublicHost]],
+    'platform': NotRequired[str],
     'registration_availability': NotRequired[str],
     'start_at': NotRequired[str],
+    'status': NotRequired[str],
+    'submitted_by_user_api_id': NotRequired[str],
     'tags': NotRequired[list[ModelLumaCalendarTag]],
     'ticket_count': NotRequired[int],
     'ticket_info': NotRequired[ModelLumaTicketInfo],
@@ -57785,7 +58016,7 @@ ModelLumaPlace = TypedDict('ModelLumaPlace', {
 }, total=False)
 
 ModelLumaPlaceCalendarsResponse = TypedDict('ModelLumaPlaceCalendarsResponse', {
-    'calendars': NotRequired[list[ModelLumaCalendarSummary]],
+    'calendars': NotRequired[list[ModelLumaPublicCalendar]],
 }, total=False)
 
 ModelLumaPlaceEntry = TypedDict('ModelLumaPlaceEntry', {
@@ -57840,36 +58071,65 @@ ModelLumaPublicCalendar = TypedDict('ModelLumaPublicCalendar', {
 
 ModelLumaPublicEvent = TypedDict('ModelLumaPublicEvent', {
     'api_id': NotRequired[str],
+    'calendar_api_id': NotRequired[str],
+    'coordinate': NotRequired[ModelLumaCoordinate],
     'cover_url': NotRequired[str],
     'end_at': NotRequired[str],
     'event_type': NotRequired[str],
     'geo_address_info': NotRequired[ModelLumaPublicLocation],
     'geo_address_visibility': NotRequired[str],
+    'hide_rsvp': NotRequired[bool],
     'location_type': NotRequired[str],
     'name': NotRequired[str],
+    'one_to_one': NotRequired[bool],
+    'recurrence_id': NotRequired[str],
+    'show_guest_list': NotRequired[bool],
     'social_image_url': NotRequired[str],
     'start_at': NotRequired[str],
     'timezone': NotRequired[str],
     'url': NotRequired[str],
+    'user_api_id': NotRequired[str],
     'visibility': NotRequired[str],
     'waitlist_enabled': NotRequired[bool],
     'waitlist_status': NotRequired[str],
 }, total=False)
 
 ModelLumaPublicHost = TypedDict('ModelLumaPublicHost', {
+    'api_id': NotRequired[str],
     'avatar_url': NotRequired[str],
+    'bio_short': NotRequired[str],
+    'first_name': NotRequired[str],
+    'instagram_handle': NotRequired[str],
     'is_verified': NotRequired[bool],
+    'last_name': NotRequired[str],
+    'linkedin_handle': NotRequired[str],
     'name': NotRequired[str],
+    'tiktok_handle': NotRequired[str],
+    'timezone': NotRequired[str],
+    'twitter_handle': NotRequired[str],
+    'username': NotRequired[str],
+    'website': NotRequired[str],
+    'youtube_handle': NotRequired[str],
 }, total=False)
 
 ModelLumaPublicLocation = TypedDict('ModelLumaPublicLocation', {
+    'address': NotRequired[str],
+    'apple_maps_place_id': NotRequired[str],
     'city': NotRequired[str],
     'city_state': NotRequired[str],
     'country': NotRequired[str],
     'country_code': NotRequired[str],
+    'description': NotRequired[str],
+    'full_address': NotRequired[str],
+    'localized': NotRequired[dict[str, Any]],
+    'mode': NotRequired[str],
+    'place_coordinate': NotRequired[ModelLumaCoordinate],
+    'place_id': NotRequired[str],
     'region': NotRequired[str],
     'region_short': NotRequired[str],
+    'short_address': NotRequired[str],
     'sublocality': NotRequired[str],
+    'type': NotRequired[str],
 }, total=False)
 
 ModelLumaTicketInfo = TypedDict('ModelLumaTicketInfo', {
@@ -57886,21 +58146,54 @@ ModelLumaTicketPrice = TypedDict('ModelLumaTicketPrice', {
     'cents': NotRequired[int],
     'currency': NotRequired[str],
     'is_flexible': NotRequired[bool],
+    'min_cents': NotRequired[int],
 }, total=False)
 
 ModelLumaTicketType = TypedDict('ModelLumaTicketType', {
+    'api_id': NotRequired[str],
     'cents': NotRequired[int],
     'currency': NotRequired[str],
     'description': NotRequired[str],
+    'end_at': NotRequired[str],
+    'ethereum_token_requirements': NotRequired[dict[str, Any]],
+    'event_api_id': NotRequired[str],
     'is_disabled': NotRequired[bool],
+    'is_flexible': NotRequired[bool],
     'is_hidden': NotRequired[bool],
     'max_capacity': NotRequired[int],
+    'max_per_guest': NotRequired[int],
+    'membership_restriction': NotRequired[dict[str, Any]],
+    'min_cents': NotRequired[int],
     'name': NotRequired[str],
+    'num_guests': NotRequired[int],
+    'num_tickets_registered': NotRequired[int],
+    'position': NotRequired[str],
     'require_approval': NotRequired[bool],
     'spots_remaining': NotRequired[int],
+    'start_at': NotRequired[str],
+    'time_window_name_format': NotRequired[str],
+    'timezone': NotRequired[str],
+    'tint_color': NotRequired[str],
     'type': NotRequired[str],
     'valid_end_at': NotRequired[str],
     'valid_start_at': NotRequired[str],
+}, total=False)
+
+ModelLumaUserEventsResponse = TypedDict('ModelLumaUserEventsResponse', {
+    'entries': NotRequired[list[ModelLumaEventEntry]],
+    'has_more': NotRequired[bool],
+    'next_cursor': NotRequired[str],
+    'period': NotRequired[Literal['future', 'past']],
+    'user_api_id': NotRequired[str],
+}, total=False)
+
+ModelLumaUserResponse = TypedDict('ModelLumaUserResponse', {
+    'block_robots': NotRequired[bool],
+    'event_attended_count': NotRequired[int],
+    'event_hosted_count': NotRequired[int],
+    'joined_at': NotRequired[str],
+    'profile_url': NotRequired[str],
+    'user': NotRequired[ModelLumaPublicHost],
 }, total=False)
 
 ModelMacrumorsAuthorArticle = TypedDict('ModelMacrumorsAuthorArticle', {
@@ -63238,7 +63531,12 @@ ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
     'all_time_leaders_per_modes': NotRequired[list[str]],
     'blocked': NotRequired[list[str]],
     'clutch_times': NotRequired[list[str]],
+    'dashboard_filters': NotRequired[dict[str, list[str]]],
+    'dashboard_league_ids': NotRequired[list[str]],
+    'dashboard_per_modes': NotRequired[list[str]],
+    'dashboard_season_types': NotRequired[list[str]],
     'defense_categories': NotRequired[list[str]],
+    'distance_ranges': NotRequired[list[str]],
     'game_date_format': NotRequired[str],
     'game_finder_conferences': NotRequired[list[str]],
     'game_finder_divisions': NotRequired[list[str]],
@@ -63246,6 +63544,12 @@ ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
     'game_finder_player_or_team': NotRequired[list[str]],
     'game_finder_season_types': NotRequired[list[str]],
     'game_finder_threshold_stats': NotRequired[list[str]],
+    'group_quantities': NotRequired[list[str]],
+    'homepage_game_scopes': NotRequired[list[str]],
+    'homepage_player_or_teams': NotRequired[list[str]],
+    'homepage_player_scopes': NotRequired[list[str]],
+    'homepage_stat_categories': NotRequired[list[str]],
+    'homepage_v2_player_or_teams': NotRequired[list[str]],
     'league_ids': NotRequired[list[str]],
     'league_leaders_active_flags': NotRequired[list[str]],
     'league_leaders_per_modes': NotRequired[list[str]],
@@ -63255,11 +63559,20 @@ ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
     'measure_types': NotRequired[list[str]],
     'notes': NotRequired[list[str]],
     'per_modes': NotRequired[list[str]],
+    'player_stats_measure_types': NotRequired[list[str]],
+    'point_diff_max': NotRequired[int],
+    'pt_measure_types': NotRequired[list[str]],
+    'pt_player_or_teams': NotRequired[list[str]],
     'scopes': NotRequired[list[str]],
     'season_format': NotRequired[str],
     'season_types': NotRequired[list[str]],
+    'shot_chart_context_measures': NotRequired[list[str]],
     'stat_categories': NotRequired[list[str]],
     'stat_types': NotRequired[list[str]],
+    'synergy_play_types': NotRequired[list[str]],
+    'synergy_player_or_teams': NotRequired[list[str]],
+    'synergy_type_groupings': NotRequired[list[str]],
+    'team_stats_measure_types': NotRequired[list[str]],
     'verified_on': NotRequired[str],
 }, total=False)
 
@@ -64668,6 +64981,12 @@ ModelNhlObjectResponse = dict[str, Any]
 ModelNhlScheduleResponse = dict[str, Any]
 
 ModelNhlStandingsResponse = dict[str, Any]
+
+ModelNhlArrayResponseDoc = TypedDict('ModelNhlArrayResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[list[dict[str, Any]]],
+    'msg': NotRequired[str],
+}, total=False)
 
 ModelNhlGamecenterResponseDoc = TypedDict('ModelNhlGamecenterResponseDoc', {
     'code': NotRequired[int],
@@ -117283,6 +117602,10 @@ BooksyBusinessesParams = TypedDict('BooksyBusinessesParams', {
     'gender': NotRequired[Literal['M', 'F', 'R']],
     'open_now': NotRequired[bool],
     'has_special_offers': NotRequired[bool],
+    'has_online_services': NotRequired[bool],
+    'accept_booksy_pay': NotRequired[bool],
+    'accept_booksy_gift_cards': NotRequired[bool],
+    'has_traveling_services': NotRequired[bool],
     'business_ids': NotRequired[str],
 }, total=False)
 
@@ -130150,14 +130473,30 @@ FreeMalaysiaTodayFreemalaysiatodaySectionsParams = TypedDict('FreeMalaysiaTodayF
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+FreshaLandingPagesResponse = ModelFreshaLandingPagesResponseDoc
+FreshaLandingPagesParams = TypedDict('FreshaLandingPagesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'kind': Required[Literal['city', 'business_type_city', 'treatment_type_city', 'business_type_country', 'global_business_type', 'global_treatment_type']],
+    'country': NotRequired[str],
+    'city': NotRequired[str],
+    'business_type': NotRequired[str],
+    'treatment_type': NotRequired[str],
+    'limit': NotRequired[int],
+    'offset': NotRequired[int],
+}, total=False)
+
 FreshaLandingVenuesResponse = ModelFreshaLandingVenuesResponseDoc
 FreshaLandingVenuesParams = TypedDict('FreshaLandingVenuesParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'city': Required[str],
+    'city': NotRequired[str],
     'business_type': NotRequired[str],
     'treatment_type': NotRequired[str],
+    'district': NotRequired[str],
+    'country': NotRequired[str],
 }, total=False)
 
 FreshaSearchCountResponse = ModelFreshaSearchCountResponseDoc
@@ -134501,6 +134840,25 @@ HltvEventsParams = TypedDict('HltvEventsParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+HltvEventsArchiveResponse = ModelHltvEventsArchiveResponseDoc
+HltvEventsArchiveParams = TypedDict('HltvEventsArchiveParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'start_date': NotRequired[str],
+    'end_date': NotRequired[str],
+    'event_type': NotRequired[list[Literal['MAJOR', 'INTLLAN', 'REGIONALLAN', 'LOCALLAN', 'ONLINE', 'OTHER']]],
+    'game_type': NotRequired[Literal['CS16']],
+    'valve_ranked': NotRequired[Literal['RANKED', 'UNRANKED']],
+    'prize_min': NotRequired[int],
+    'prize_max': NotRequired[int],
+    'team': NotRequired[list[int]],
+    'require_all_teams': NotRequired[bool],
+    'player': NotRequired[list[int]],
+    'require_all_players': NotRequired[bool],
+    'offset': NotRequired[int],
+}, total=False)
+
 HltvMatchResponse = ModelHltvMatchResponseDoc
 HltvMatchParams = TypedDict('HltvMatchParams', {
     '_response_type': NotRequired[ResponseType],
@@ -134559,6 +134917,11 @@ HltvResultsParams = TypedDict('HltvResultsParams', {
     'offset': NotRequired[int],
     'event': NotRequired[int],
     'team': NotRequired[int],
+    'player': NotRequired[int],
+    'opponent': NotRequired[int],
+    'best_of': NotRequired[Literal['1', '3', '5']],
+    'playoff_match_type': NotRequired[Literal['GRAND_FINAL', 'PLAYOFFS', 'PRE_PLAYOFF']],
+    'valve_ranked': NotRequired[Literal['RANKED', 'UNRANKED']],
     'map': NotRequired[str],
     'stars': NotRequired[Literal['1', '2', '3', '4', '5']],
 }, total=False)
@@ -138155,15 +138518,26 @@ LevelsFyiLevelsfyiCommunitiesParams = TypedDict('LevelsFyiLevelsfyiCommunitiesPa
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+LevelsFyiLevelsfyiCommunityCommentsResponse = ModelLevelsfyiCommunityCommentsResponseDoc
+LevelsFyiLevelsfyiCommunityCommentsParams = TypedDict('LevelsFyiLevelsfyiCommunityCommentsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'thread_id': Required[int],
+    'order': NotRequired[Literal['DESC', 'ASC']],
+    'limit': NotRequired[int],
+}, total=False)
+
 LevelsFyiLevelsfyiCommunityFeedResponse = ModelLevelsfyiCommunityFeedResponseDoc
 LevelsFyiLevelsfyiCommunityFeedParams = TypedDict('LevelsFyiLevelsfyiCommunityFeedParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'type': Required[Literal['trending', 'new']],
+    'type': Required[Literal['trending', 'new', 'relevance', 'topOfLastMonth']],
     'community_id': NotRequired[int],
     'search': NotRequired[str],
     'limit': NotRequired[int],
+    'skip_thread_ids': NotRequired[list[int]],
 }, total=False)
 
 LevelsFyiLevelsfyiCommunityThreadResponse = ModelLevelsfyiCommunityThreadResponseDoc
@@ -138249,6 +138623,15 @@ LevelsFyiLevelsfyiLocationsParams = TypedDict('LevelsFyiLevelsfyiLocationsParams
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'slugs': Required[str],
+}, total=False)
+
+LevelsFyiLevelsfyiNewsStoriesResponse = ModelLevelsfyiNewsStoriesResponseDoc
+LevelsFyiLevelsfyiNewsStoriesParams = TypedDict('LevelsFyiLevelsfyiNewsStoriesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'limit': NotRequired[int],
+    'offset': NotRequired[int],
 }, total=False)
 
 LevelsFyiLevelsfyiSalariesResponse = ModelLevelsfyiSalarySearchResponseDoc
@@ -139968,6 +140351,25 @@ LumaPlacesParams = TypedDict('LumaPlacesParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'latitude': NotRequired[float],
     'longitude': NotRequired[float],
+}, total=False)
+
+LumaUserResponse = ModelLumaUserResponse
+LumaUserParams = TypedDict('LumaUserParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'user': Required[str],
+}, total=False)
+
+LumaUserEventsResponse = ModelLumaUserEventsResponse
+LumaUserEventsParams = TypedDict('LumaUserEventsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'user': Required[str],
+    'period': NotRequired[Literal['future', 'past']],
+    'pagination_limit': NotRequired[int],
+    'pagination_cursor': NotRequired[str],
 }, total=False)
 
 MacRumorsMacrumorsArticleResponse = ModelPublicnewsArticleResponseDoc
@@ -142983,12 +143385,20 @@ MotoGpMotogpTeamsParams = TypedDict('MotoGpMotogpTeamsParams', {
     'category_uuid': Required[str],
 }, total=False)
 
+MotoGpMotogpTeamResponse = ModelMotogpObjectResponseDoc
+MotoGpMotogpTeamParams = TypedDict('MotoGpMotogpTeamParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
 MotoGpMotogpWorldStandingsResponse = ModelMotogpWorldStandingsResponseDoc
 MotoGpMotogpWorldStandingsParams = TypedDict('MotoGpMotogpWorldStandingsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'type': Required[Literal['team', 'constructor']],
+    'type': Required[Literal['team', 'constructor', 'rider']],
     'season_uuid': Required[str],
     'category_uuid': Required[str],
 }, total=False)
@@ -143280,6 +143690,15 @@ NascarDriverStandingsParams = TypedDict('NascarDriverStandingsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+    'series': Required[int],
+}, total=False)
+
+NascarFinalDriverStandingsResponse = ModelNascarResponseDoc
+NascarFinalDriverStandingsParams = TypedDict('NascarFinalDriverStandingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'season': Required[int],
     'series': Required[int],
 }, total=False)
 
@@ -143738,10 +144157,10 @@ NbaHomepageLeadersParams = TypedDict('NbaHomepageLeadersParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'league_id': NotRequired[Literal['00']],
-    'stat_category': NotRequired[Literal['Points', 'Rebounds']],
-    'player_or_team': NotRequired[Literal['Team']],
-    'player_scope': NotRequired[str],
-    'game_scope': NotRequired[Literal['Season']],
+    'stat_category': NotRequired[Literal['Points', 'Rebounds', 'Assists', 'Defense', 'Clutch', 'Efficiency', 'Fast Break', 'Scoring Breakdown']],
+    'player_or_team': NotRequired[Literal['Team', 'Player']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
 }, total=False)
 
 NbaHomepageV2Response = Any
@@ -143752,10 +144171,10 @@ NbaHomepageV2Params = TypedDict('NbaHomepageV2Params', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'game_scope': NotRequired[Literal['Season']],
-    'player_scope': NotRequired[str],
-    'player_or_team': NotRequired[Literal['Player']],
-    'stat_type': NotRequired[Literal['Traditional']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
+    'stat_type': NotRequired[Literal['Traditional', 'Advanced', 'Tracking']],
 }, total=False)
 
 NbaHustlePlayerResponse = Any
@@ -143839,7 +144258,7 @@ NbaLineupsParams = TypedDict('NbaLineupsParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal['2', '3', '4', '5']],
 }, total=False)
 
 NbaNewsResponse = Any
@@ -143909,9 +144328,9 @@ NbaPlayerClutchParams = TypedDict('NbaPlayerClutchParams', {
     'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
     'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'clutch_time': NotRequired[Literal['Last 5 Minutes']],
-    'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal['5']],
+    'clutch_time': NotRequired[Literal['Last 5 Minutes', 'Last 4 Minutes', 'Last 3 Minutes', 'Last 2 Minutes', 'Last 1 Minute', 'Last 30 Seconds', 'Last 10 Seconds']],
+    'ahead_behind': NotRequired[Literal['Ahead or Behind', 'Behind or Tied', 'Ahead or Tied']],
+    'point_diff': NotRequired[int],
 }, total=False)
 
 NbaPlayerCompareResponse = Any
@@ -144061,11 +144480,36 @@ NbaPlayerStatsParams = TypedDict('NbaPlayerStatsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Usage']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
+    'college': NotRequired[str],
+    'country': NotRequired[str],
+    'draft_year': NotRequired[str],
+    'draft_pick': NotRequired[Literal['1st Round', '2nd Round', '1st Pick', 'Lottery Pick', 'Undrafted']],
 }, total=False)
 
 NbaPlayerStreakFinderResponse = Any
@@ -144118,7 +144562,7 @@ NbaPtDefendParams = TypedDict('NbaPtDefendParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'defense_category': NotRequired[Literal['Overall', '3 Pointers']],
+    'defense_category': NotRequired[Literal['Overall', '3 Pointers', '2 Pointers', 'Less Than 6Ft', 'Less Than 10Ft', 'Greater Than 15Ft']],
 }, total=False)
 
 NbaPtStatsResponse = Any
@@ -144130,7 +144574,8 @@ NbaPtStatsParams = TypedDict('NbaPtStatsParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'pt_measure_type': NotRequired[Literal['SpeedDistance']],
+    'pt_measure_type': NotRequired[Literal['SpeedDistance', 'Drives', 'Defense', 'CatchShoot', 'Passing', 'Possessions', 'PullUpShot', 'Rebounding', 'Efficiency', 'ElbowTouch', 'PostTouch', 'PaintTouch']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
 }, total=False)
 
 NbaScoreboardResponse = Any
@@ -144153,7 +144598,7 @@ NbaShotChartParams = TypedDict('NbaShotChartParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
+    'context_measure': NotRequired[Literal['FGA', 'FGM', 'FG3A', 'FG3M', 'FG_PCT', 'FG3_PCT', 'EFG_PCT', 'TS_PCT', 'PTS', 'PTS_FB', 'PTS_OFF_TOV', 'PTS_2ND_CHANCE']],
 }, total=False)
 
 NbaStandingsResponse = Any
@@ -144174,10 +144619,10 @@ NbaSynergyPlayTypesParams = TypedDict('NbaSynergyPlayTypesParams', {
     'league_id': NotRequired[Literal['00']],
     'season_year': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'play_type': NotRequired[Literal['Isolation']],
+    'play_type': NotRequired[Literal['Cut', 'Handoff', 'Isolation', 'Misc', 'OffScreen', 'Postup', 'PRBallHandler', 'PRRollMan', 'Spotup', 'Transition']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'player_or_team': NotRequired[Literal['T']],
-    'type_grouping': NotRequired[Literal['offensive']],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'type_grouping': NotRequired[Literal['offensive', 'defensive']],
 }, total=False)
 
 NbaTeamDashByClutchResponse = Any
@@ -144343,7 +144788,7 @@ NbaTeamShotLocationsParams = TypedDict('NbaTeamShotLocationsParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'distance_range': NotRequired[str],
+    'distance_range': NotRequired[Literal['By Zone', '5ft Range', '8ft Range']],
 }, total=False)
 
 NbaTeamStatsResponse = Any
@@ -144351,11 +144796,32 @@ NbaTeamStatsParams = TypedDict('NbaTeamStatsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent', 'Four Factors']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
 }, total=False)
 
 NbaTeamStatsLeadersResponse = Any
@@ -144363,12 +144829,12 @@ NbaTeamStatsLeadersParams = TypedDict('NbaTeamStatsLeadersParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'stat_category': Required[Literal['PTS', 'REB', 'AST', 'BLK', 'STL', 'TOV']],
+    'stat_category': Required[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
-    'scope': NotRequired[Literal['S']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
 }, total=False)
 
 NbaTeamYearsResponse = Any
@@ -145004,6 +145470,35 @@ NfhsSuggestParams = TypedDict('NfhsSuggestParams', {
     'size': NotRequired[int],
 }, total=False)
 
+NhlClubScheduleResponse = ModelNhlObjectResponseDoc
+NhlClubScheduleParams = TypedDict('NhlClubScheduleParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'team': Required[str],
+    'season': NotRequired[str],
+    'month': NotRequired[str],
+    'week': NotRequired[str],
+}, total=False)
+
+NhlClubStatsResponse = ModelNhlObjectResponseDoc
+NhlClubStatsParams = TypedDict('NhlClubStatsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'team': Required[str],
+    'season': NotRequired[str],
+    'game_type': NotRequired[Literal['2', '3']],
+}, total=False)
+
+NhlClubStatsSeasonsResponse = ModelNhlArrayResponseDoc
+NhlClubStatsSeasonsParams = TypedDict('NhlClubStatsSeasonsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'team': Required[str],
+}, total=False)
+
 NhlCountriesResponse = ModelNhlObjectResponseDoc
 NhlCountriesParams = TypedDict('NhlCountriesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -145037,6 +145532,7 @@ NhlEdgeGoalieParams = TypedDict('NhlEdgeGoalieParams', {
     'player_id': Required[str],
     'season': NotRequired[str],
     'game_type': NotRequired[Literal['2', '3']],
+    'section': NotRequired[Literal['detail', 'comparison', '5v5', 'shot-location', 'save-percentage']],
 }, total=False)
 
 NhlEdgeSkaterResponse = ModelNhlObjectResponseDoc
@@ -145047,6 +145543,7 @@ NhlEdgeSkaterParams = TypedDict('NhlEdgeSkaterParams', {
     'player_id': Required[str],
     'season': NotRequired[str],
     'game_type': NotRequired[Literal['2', '3']],
+    'section': NotRequired[Literal['detail', 'comparison', 'shot-speed', 'skating-speed', 'skating-distance', 'zone-time', 'shot-location']],
 }, total=False)
 
 NhlEdgeTeamResponse = ModelNhlObjectResponseDoc
@@ -145057,6 +145554,7 @@ NhlEdgeTeamParams = TypedDict('NhlEdgeTeamParams', {
     'team_id': Required[str],
     'season': NotRequired[str],
     'game_type': NotRequired[Literal['2', '3']],
+    'section': NotRequired[Literal['detail', 'comparison', 'zone-time', 'shot-speed', 'skating-speed', 'skating-distance', 'shot-location']],
 }, total=False)
 
 NhlGamecenterBoxscoreResponse = ModelNhlGamecenterResponseDoc
@@ -145093,6 +145591,14 @@ NhlGamecenterRightRailParams = TypedDict('NhlGamecenterRightRailParams', {
 
 NhlGamecenterShiftsResponse = ModelNhlObjectResponseDoc
 NhlGamecenterShiftsParams = TypedDict('NhlGamecenterShiftsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'game_id': Required[str],
+}, total=False)
+
+NhlGamecenterStoryResponse = ModelNhlObjectResponseDoc
+NhlGamecenterStoryParams = TypedDict('NhlGamecenterStoryParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -145139,12 +145645,30 @@ NhlPlayerGameLogParams = TypedDict('NhlPlayerGameLogParams', {
     'game_type': NotRequired[Literal['2', '3']],
 }, total=False)
 
+NhlPlayersSearchResponse = ModelNhlArrayResponseDoc
+NhlPlayersSearchParams = TypedDict('NhlPlayersSearchParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'q': Required[str],
+    'limit': NotRequired[int],
+    'active': NotRequired[Literal['true', 'false']],
+}, total=False)
+
 NhlPlayoffBracketResponse = ModelNhlObjectResponseDoc
 NhlPlayoffBracketParams = TypedDict('NhlPlayoffBracketParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'year': Required[str],
+}, total=False)
+
+NhlProspectsResponse = ModelNhlObjectResponseDoc
+NhlProspectsParams = TypedDict('NhlProspectsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'team': Required[str],
 }, total=False)
 
 NhlRosterResponse = ModelNhlObjectResponseDoc
@@ -145193,6 +145717,13 @@ NhlStandingsParams = TypedDict('NhlStandingsParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'date': NotRequired[str],
+}, total=False)
+
+NhlStandingsSeasonsResponse = ModelNhlObjectResponseDoc
+NhlStandingsSeasonsParams = TypedDict('NhlStandingsSeasonsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
 NhlStatsResponse = ModelNhlObjectResponseDoc
@@ -147898,6 +148429,15 @@ PgaTourPgatourCupOptionsParams = TypedDict('PgaTourPgatourCupOptionsParams', {
     'year': NotRequired[int],
 }, total=False)
 
+PgaTourPgatourHoleByHoleResponse = ModelPgatourResponseDoc
+PgaTourPgatourHoleByHoleParams = TypedDict('PgaTourPgatourHoleByHoleParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'tournament_id': Required[str],
+    'round': NotRequired[int],
+}, total=False)
+
 PgaTourPgatourLeaderboardResponse = ModelPgatourResponseDoc
 PgaTourPgatourLeaderboardParams = TypedDict('PgaTourPgatourLeaderboardParams', {
     '_response_type': NotRequired[ResponseType],
@@ -147953,6 +148493,30 @@ PgaTourPgatourPlayerStatsParams = TypedDict('PgaTourPgatourPlayerStatsParams', {
     'season': NotRequired[str],
 }, total=False)
 
+PgaTourPgatourPriorityRankingsResponse = ModelPgatourResponseDoc
+PgaTourPgatourPriorityRankingsParams = TypedDict('PgaTourPgatourPriorityRankingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'tour': NotRequired[Literal['R', 'S', 'H', 'Y']],
+    'year': NotRequired[int],
+}, total=False)
+
+PgaTourPgatourRecordsResponse = ModelPgatourResponseDoc
+PgaTourPgatourRecordsParams = TypedDict('PgaTourPgatourRecordsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+PgaTourPgatourRecordStatResponse = ModelPgatourResponseDoc
+PgaTourPgatourRecordStatParams = TypedDict('PgaTourPgatourRecordStatParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'record_id': Required[str],
+}, total=False)
+
 PgaTourPgatourScheduleResponse = ModelPgatourResponseDoc
 PgaTourPgatourScheduleParams = TypedDict('PgaTourPgatourScheduleParams', {
     '_response_type': NotRequired[ResponseType],
@@ -147998,6 +148562,13 @@ PgaTourPgatourShotDetailsParams = TypedDict('PgaTourPgatourShotDetailsParams', {
     'round': Required[int],
 }, total=False)
 
+PgaTourPgatourSignatureStandingsResponse = ModelPgatourResponseDoc
+PgaTourPgatourSignatureStandingsParams = TypedDict('PgaTourPgatourSignatureStandingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
 PgaTourPgatourStatsResponse = ModelPgatourResponseDoc
 PgaTourPgatourStatsParams = TypedDict('PgaTourPgatourStatsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -148026,6 +148597,14 @@ PgaTourPgatourStatOptionsParams = TypedDict('PgaTourPgatourStatOptionsParams', {
     'stat_id': Required[str],
     'tour': NotRequired[Literal['R', 'S', 'H', 'Y']],
     'year': NotRequired[int],
+}, total=False)
+
+PgaTourPgatourTournamentLeaderboardResponse = ModelPgatourResponseDoc
+PgaTourPgatourTournamentLeaderboardParams = TypedDict('PgaTourPgatourTournamentLeaderboardParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'tournament_id': Required[str],
 }, total=False)
 
 PgaTourPgatourTournamentLinksResponse = ModelPgatourTournamentLinksResponseDoc
@@ -156636,6 +157215,31 @@ SpeedrunComSpeedrunCategoriesParams = TypedDict('SpeedrunComSpeedrunCategoriesPa
     'embed': NotRequired[list[Literal['game', 'variables']]],
 }, total=False)
 
+SpeedrunComSpeedrunDerivedGamesResponse = ModelSpeedrunResponseDoc
+SpeedrunComSpeedrunDerivedGamesParams = TypedDict('SpeedrunComSpeedrunDerivedGamesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'name': NotRequired[str],
+    'abbreviation': NotRequired[str],
+    'released': NotRequired[int],
+    'platform': NotRequired[str],
+    'region': NotRequired[str],
+    'gametype': NotRequired[str],
+    'genre': NotRequired[str],
+    'engine': NotRequired[str],
+    'developer': NotRequired[str],
+    'publisher': NotRequired[str],
+    'orderby': NotRequired[Literal['name.int', 'name.jap', 'abbreviation', 'released', 'created', 'similarity']],
+    'direction': NotRequired[Literal['asc', 'desc']],
+    '_bulk': NotRequired[bool],
+    'romhack': NotRequired[bool],
+    'embed': NotRequired[list[Literal['categories', 'levels', 'variables', 'platforms', 'regions', 'gametypes', 'genres', 'engines', 'developers', 'publishers']]],
+    'max': NotRequired[int],
+    'offset': NotRequired[int],
+}, total=False)
+
 SpeedrunComSpeedrunLevelsResponse = ModelSpeedrunResponseDoc
 SpeedrunComSpeedrunLevelsParams = TypedDict('SpeedrunComSpeedrunLevelsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -164576,6 +165180,26 @@ WtaTournamentMatchesParams = TypedDict('WtaTournamentMatchesParams', {
     'states': NotRequired[str],
 }, total=False)
 
+WtaMatchPointByPointResponse = ModelWtaTournamentResourceResponseDoc
+WtaMatchPointByPointParams = TypedDict('WtaMatchPointByPointParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'group_id': Required[int],
+    'year': Required[int],
+    'match_id': Required[str],
+}, total=False)
+
+WtaMatchStatsResponse = ModelWtaTournamentResourceResponseDoc
+WtaMatchStatsParams = TypedDict('WtaMatchStatsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'group_id': Required[int],
+    'year': Required[int],
+    'match_id': Required[str],
+}, total=False)
+
 WtaTournamentOrderOfPlayResponse = ModelWtaTournamentResourceResponseDoc
 WtaTournamentOrderOfPlayParams = TypedDict('WtaTournamentOrderOfPlayParams', {
     '_response_type': NotRequired[ResponseType],
@@ -168722,6 +169346,7 @@ class FreeMalaysiaTodayGroup:
     def freemalaysiatoday_sections(self, **params: Unpack[FreeMalaysiaTodayFreemalaysiatodaySectionsParams]) -> FreeMalaysiaTodayFreemalaysiatodaySectionsResponse: ...
 
 class FreshaGroup:
+    def landing_pages(self, **params: Unpack[FreshaLandingPagesParams]) -> FreshaLandingPagesResponse: ...
     def landing_venues(self, **params: Unpack[FreshaLandingVenuesParams]) -> FreshaLandingVenuesResponse: ...
     def search_count(self, **params: Unpack[FreshaSearchCountParams]) -> FreshaSearchCountResponse: ...
     def search_venues(self, **params: Unpack[FreshaSearchVenuesParams]) -> FreshaSearchVenuesResponse: ...
@@ -169246,6 +169871,7 @@ class HltvGroup:
     def coach(self, **params: Unpack[HltvCoachParams]) -> HltvCoachResponse: ...
     def event(self, **params: Unpack[HltvEventParams]) -> HltvEventResponse: ...
     def events(self, **params: Unpack[HltvEventsParams]) -> HltvEventsResponse: ...
+    def events_archive(self, **params: Unpack[HltvEventsArchiveParams]) -> HltvEventsArchiveResponse: ...
     def match(self, **params: Unpack[HltvMatchParams]) -> HltvMatchResponse: ...
     def matches(self, **params: Unpack[HltvMatchesParams]) -> HltvMatchesResponse: ...
     def news(self, **params: Unpack[HltvNewsParams]) -> HltvNewsResponse: ...
@@ -169747,6 +170373,7 @@ class LetterboxdGroup:
 class LevelsFyiGroup:
     def levelsfyi_cities(self, **params: Unpack[LevelsFyiLevelsfyiCitiesParams]) -> LevelsFyiLevelsfyiCitiesResponse: ...
     def levelsfyi_communities(self, **params: Unpack[LevelsFyiLevelsfyiCommunitiesParams]) -> LevelsFyiLevelsfyiCommunitiesResponse: ...
+    def levelsfyi_community_comments(self, **params: Unpack[LevelsFyiLevelsfyiCommunityCommentsParams]) -> LevelsFyiLevelsfyiCommunityCommentsResponse: ...
     def levelsfyi_community_feed(self, **params: Unpack[LevelsFyiLevelsfyiCommunityFeedParams]) -> LevelsFyiLevelsfyiCommunityFeedResponse: ...
     def levelsfyi_community_thread(self, **params: Unpack[LevelsFyiLevelsfyiCommunityThreadParams]) -> LevelsFyiLevelsfyiCommunityThreadResponse: ...
     def levelsfyi_companies_by_level(self, **params: Unpack[LevelsFyiLevelsfyiCompaniesByLevelParams]) -> LevelsFyiLevelsfyiCompaniesByLevelResponse: ...
@@ -169759,6 +170386,7 @@ class LevelsFyiGroup:
     def levelsfyi_job_families(self, **params: Unpack[LevelsFyiLevelsfyiJobFamiliesParams]) -> LevelsFyiLevelsfyiJobFamiliesResponse: ...
     def levelsfyi_job_titles(self, **params: Unpack[LevelsFyiLevelsfyiJobTitlesParams]) -> LevelsFyiLevelsfyiJobTitlesResponse: ...
     def levelsfyi_locations(self, **params: Unpack[LevelsFyiLevelsfyiLocationsParams]) -> LevelsFyiLevelsfyiLocationsResponse: ...
+    def levelsfyi_news_stories(self, **params: Unpack[LevelsFyiLevelsfyiNewsStoriesParams]) -> LevelsFyiLevelsfyiNewsStoriesResponse: ...
     def levelsfyi_salaries(self, **params: Unpack[LevelsFyiLevelsfyiSalariesParams]) -> LevelsFyiLevelsfyiSalariesResponse: ...
     def levelsfyi_sitemap(self, **params: Unpack[LevelsFyiLevelsfyiSitemapParams]) -> LevelsFyiLevelsfyiSitemapResponse: ...
     def levelsfyi_top_companies(self, **params: Unpack[LevelsFyiLevelsfyiTopCompaniesParams]) -> LevelsFyiLevelsfyiTopCompaniesResponse: ...
@@ -169948,6 +170576,8 @@ class LumaGroup:
     def place_calendars(self, **params: Unpack[LumaPlaceCalendarsParams]) -> LumaPlaceCalendarsResponse: ...
     def place_events(self, **params: Unpack[LumaPlaceEventsParams]) -> LumaPlaceEventsResponse: ...
     def places(self, **params: Unpack[LumaPlacesParams]) -> LumaPlacesResponse: ...
+    def user(self, **params: Unpack[LumaUserParams]) -> LumaUserResponse: ...
+    def user_events(self, **params: Unpack[LumaUserEventsParams]) -> LumaUserEventsResponse: ...
 
 class MacRumorsGroup:
     def macrumors_article(self, **params: Unpack[MacRumorsMacrumorsArticleParams]) -> MacRumorsMacrumorsArticleResponse: ...
@@ -170283,6 +170913,7 @@ class MotoGpGroup:
     def motogp_standings_files(self, **params: Unpack[MotoGpMotogpStandingsFilesParams]) -> MotoGpMotogpStandingsFilesResponse: ...
     def motogp_starting_grid(self, **params: Unpack[MotoGpMotogpStartingGridParams]) -> MotoGpMotogpStartingGridResponse: ...
     def motogp_teams(self, **params: Unpack[MotoGpMotogpTeamsParams]) -> MotoGpMotogpTeamsResponse: ...
+    def motogp_team(self, **params: Unpack[MotoGpMotogpTeamParams]) -> MotoGpMotogpTeamResponse: ...
     def motogp_world_standings(self, **params: Unpack[MotoGpMotogpWorldStandingsParams]) -> MotoGpMotogpWorldStandingsResponse: ...
 
 class MtggoldfishGroup:
@@ -170319,6 +170950,7 @@ class NascarGroup:
     def schedule(self, **params: Unpack[NascarScheduleParams]) -> NascarScheduleResponse: ...
     def series(self, **params: Unpack[NascarSeriesParams]) -> NascarSeriesResponse: ...
     def driver_standings(self, **params: Unpack[NascarDriverStandingsParams]) -> NascarDriverStandingsResponse: ...
+    def final_driver_standings(self, **params: Unpack[NascarFinalDriverStandingsParams]) -> NascarFinalDriverStandingsResponse: ...
     def manufacturer_standings(self, **params: Unpack[NascarManufacturerStandingsParams]) -> NascarManufacturerStandingsResponse: ...
     def owner_standings(self, **params: Unpack[NascarOwnerStandingsParams]) -> NascarOwnerStandingsResponse: ...
     def tracks(self, **params: Unpack[NascarTracksParams]) -> NascarTracksResponse: ...
@@ -170520,6 +171152,9 @@ class NfhsGroup:
     def suggest(self, **params: Unpack[NfhsSuggestParams]) -> NfhsSuggestResponse: ...
 
 class NhlGroup:
+    def club_schedule(self, **params: Unpack[NhlClubScheduleParams]) -> NhlClubScheduleResponse: ...
+    def club_stats(self, **params: Unpack[NhlClubStatsParams]) -> NhlClubStatsResponse: ...
+    def club_stats_seasons(self, **params: Unpack[NhlClubStatsSeasonsParams]) -> NhlClubStatsSeasonsResponse: ...
     def countries(self, **params: Unpack[NhlCountriesParams]) -> NhlCountriesResponse: ...
     def draft_picks(self, **params: Unpack[NhlDraftPicksParams]) -> NhlDraftPicksResponse: ...
     def draft_rankings(self, **params: Unpack[NhlDraftRankingsParams]) -> NhlDraftRankingsResponse: ...
@@ -170531,17 +171166,21 @@ class NhlGroup:
     def gamecenter_play_by_play(self, **params: Unpack[NhlGamecenterPlayByPlayParams]) -> NhlGamecenterPlayByPlayResponse: ...
     def gamecenter_right_rail(self, **params: Unpack[NhlGamecenterRightRailParams]) -> NhlGamecenterRightRailResponse: ...
     def gamecenter_shifts(self, **params: Unpack[NhlGamecenterShiftsParams]) -> NhlGamecenterShiftsResponse: ...
+    def gamecenter_story(self, **params: Unpack[NhlGamecenterStoryParams]) -> NhlGamecenterStoryResponse: ...
     def leaders_goalies(self, **params: Unpack[NhlLeadersGoaliesParams]) -> NhlLeadersGoaliesResponse: ...
     def leaders_skaters(self, **params: Unpack[NhlLeadersSkatersParams]) -> NhlLeadersSkatersResponse: ...
     def player(self, **params: Unpack[NhlPlayerParams]) -> NhlPlayerResponse: ...
     def player_game_log(self, **params: Unpack[NhlPlayerGameLogParams]) -> NhlPlayerGameLogResponse: ...
+    def players_search(self, **params: Unpack[NhlPlayersSearchParams]) -> NhlPlayersSearchResponse: ...
     def playoff_bracket(self, **params: Unpack[NhlPlayoffBracketParams]) -> NhlPlayoffBracketResponse: ...
+    def prospects(self, **params: Unpack[NhlProspectsParams]) -> NhlProspectsResponse: ...
     def roster(self, **params: Unpack[NhlRosterParams]) -> NhlRosterResponse: ...
     def roster_seasons(self, **params: Unpack[NhlRosterSeasonsParams]) -> NhlRosterSeasonsResponse: ...
     def schedule(self, **params: Unpack[NhlScheduleParams]) -> NhlScheduleResponse: ...
     def scores(self, **params: Unpack[NhlScoresParams]) -> NhlScoresResponse: ...
     def seasons(self, **params: Unpack[NhlSeasonsParams]) -> NhlSeasonsResponse: ...
     def standings(self, **params: Unpack[NhlStandingsParams]) -> NhlStandingsResponse: ...
+    def standings_seasons(self, **params: Unpack[NhlStandingsSeasonsParams]) -> NhlStandingsSeasonsResponse: ...
     def stats(self, **params: Unpack[NhlStatsParams]) -> NhlStatsResponse: ...
     def stats_config(self, **params: Unpack[NhlStatsConfigParams]) -> NhlStatsConfigResponse: ...
     def teams(self, **params: Unpack[NhlTeamsParams]) -> NhlTeamsResponse: ...
@@ -170894,20 +171533,26 @@ class PgaTourGroup:
     def pgatour_cups(self, **params: Unpack[PgaTourPgatourCupsParams]) -> PgaTourPgatourCupsResponse: ...
     def pgatour_cup_standings(self, **params: Unpack[PgaTourPgatourCupStandingsParams]) -> PgaTourPgatourCupStandingsResponse: ...
     def pgatour_cup_options(self, **params: Unpack[PgaTourPgatourCupOptionsParams]) -> PgaTourPgatourCupOptionsResponse: ...
+    def pgatour_hole_by_hole(self, **params: Unpack[PgaTourPgatourHoleByHoleParams]) -> PgaTourPgatourHoleByHoleResponse: ...
     def pgatour_leaderboard(self, **params: Unpack[PgaTourPgatourLeaderboardParams]) -> PgaTourPgatourLeaderboardResponse: ...
     def pgatour_players(self, **params: Unpack[PgaTourPgatourPlayersParams]) -> PgaTourPgatourPlayersResponse: ...
     def pgatour_player(self, **params: Unpack[PgaTourPgatourPlayerParams]) -> PgaTourPgatourPlayerResponse: ...
     def pgatour_player_career(self, **params: Unpack[PgaTourPgatourPlayerCareerParams]) -> PgaTourPgatourPlayerCareerResponse: ...
     def pgatour_player_results(self, **params: Unpack[PgaTourPgatourPlayerResultsParams]) -> PgaTourPgatourPlayerResultsResponse: ...
     def pgatour_player_stats(self, **params: Unpack[PgaTourPgatourPlayerStatsParams]) -> PgaTourPgatourPlayerStatsResponse: ...
+    def pgatour_priority_rankings(self, **params: Unpack[PgaTourPgatourPriorityRankingsParams]) -> PgaTourPgatourPriorityRankingsResponse: ...
+    def pgatour_records(self, **params: Unpack[PgaTourPgatourRecordsParams]) -> PgaTourPgatourRecordsResponse: ...
+    def pgatour_record_stat(self, **params: Unpack[PgaTourPgatourRecordStatParams]) -> PgaTourPgatourRecordStatResponse: ...
     def pgatour_schedule(self, **params: Unpack[PgaTourPgatourScheduleParams]) -> PgaTourPgatourScheduleResponse: ...
     def pgatour_schedule_seasons(self, **params: Unpack[PgaTourPgatourScheduleSeasonsParams]) -> PgaTourPgatourScheduleSeasonsResponse: ...
     def pgatour_scorecard(self, **params: Unpack[PgaTourPgatourScorecardParams]) -> PgaTourPgatourScorecardResponse: ...
     def pgatour_scorecard_stats(self, **params: Unpack[PgaTourPgatourScorecardStatsParams]) -> PgaTourPgatourScorecardStatsResponse: ...
     def pgatour_shot_details(self, **params: Unpack[PgaTourPgatourShotDetailsParams]) -> PgaTourPgatourShotDetailsResponse: ...
+    def pgatour_signature_standings(self, **params: Unpack[PgaTourPgatourSignatureStandingsParams]) -> PgaTourPgatourSignatureStandingsResponse: ...
     def pgatour_stats(self, **params: Unpack[PgaTourPgatourStatsParams]) -> PgaTourPgatourStatsResponse: ...
     def pgatour_stat_detail(self, **params: Unpack[PgaTourPgatourStatDetailParams]) -> PgaTourPgatourStatDetailResponse: ...
     def pgatour_stat_options(self, **params: Unpack[PgaTourPgatourStatOptionsParams]) -> PgaTourPgatourStatOptionsResponse: ...
+    def pgatour_tournament_leaderboard(self, **params: Unpack[PgaTourPgatourTournamentLeaderboardParams]) -> PgaTourPgatourTournamentLeaderboardResponse: ...
     def pgatour_tournament_links(self, **params: Unpack[PgaTourPgatourTournamentLinksParams]) -> PgaTourPgatourTournamentLinksResponse: ...
     def pgatour_tournament_broadcast(self, **params: Unpack[PgaTourPgatourTournamentBroadcastParams]) -> PgaTourPgatourTournamentBroadcastResponse: ...
     def pgatour_tournament_course_stats(self, **params: Unpack[PgaTourPgatourTournamentCourseStatsParams]) -> PgaTourPgatourTournamentCourseStatsResponse: ...
@@ -172018,6 +172663,7 @@ class SpeedrunComGroup:
     def speedrun_games(self, **params: Unpack[SpeedrunComSpeedrunGamesParams]) -> SpeedrunComSpeedrunGamesResponse: ...
     def speedrun_game_detail(self, **params: Unpack[SpeedrunComSpeedrunGameDetailParams]) -> SpeedrunComSpeedrunGameDetailResponse: ...
     def speedrun_categories(self, **params: Unpack[SpeedrunComSpeedrunCategoriesParams]) -> SpeedrunComSpeedrunCategoriesResponse: ...
+    def speedrun_derived_games(self, **params: Unpack[SpeedrunComSpeedrunDerivedGamesParams]) -> SpeedrunComSpeedrunDerivedGamesResponse: ...
     def speedrun_levels(self, **params: Unpack[SpeedrunComSpeedrunLevelsParams]) -> SpeedrunComSpeedrunLevelsResponse: ...
     def speedrun_records(self, **params: Unpack[SpeedrunComSpeedrunRecordsParams]) -> SpeedrunComSpeedrunRecordsResponse: ...
     def speedrun_game_summary(self, **params: Unpack[SpeedrunComSpeedrunGameSummaryParams]) -> SpeedrunComSpeedrunGameSummaryResponse: ...
@@ -173075,6 +173721,8 @@ class WtaGroup:
     def tournament(self, **params: Unpack[WtaTournamentParams]) -> WtaTournamentResponse: ...
     def tournament_draws(self, **params: Unpack[WtaTournamentDrawsParams]) -> WtaTournamentDrawsResponse: ...
     def tournament_matches(self, **params: Unpack[WtaTournamentMatchesParams]) -> WtaTournamentMatchesResponse: ...
+    def match_point_by_point(self, **params: Unpack[WtaMatchPointByPointParams]) -> WtaMatchPointByPointResponse: ...
+    def match_stats(self, **params: Unpack[WtaMatchStatsParams]) -> WtaMatchStatsResponse: ...
     def tournament_order_of_play(self, **params: Unpack[WtaTournamentOrderOfPlayParams]) -> WtaTournamentOrderOfPlayResponse: ...
     def tournament_players(self, **params: Unpack[WtaTournamentPlayersParams]) -> WtaTournamentPlayersResponse: ...
     def tournament_standings(self, **params: Unpack[WtaTournamentStandingsParams]) -> WtaTournamentStandingsResponse: ...
@@ -175067,6 +175715,7 @@ OperationId = Literal[
     'france24-sections',
     'freemalaysiatoday-news',
     'freemalaysiatoday-sections',
+    'fresha-landing-pages',
     'fresha-landing-venues',
     'fresha-search-count',
     'fresha-search-venues',
@@ -175505,6 +176154,7 @@ OperationId = Literal[
     'hltv-coach',
     'hltv-event',
     'hltv-events',
+    'hltv-events-archive',
     'hltv-match',
     'hltv-matches',
     'hltv-news',
@@ -175906,6 +176556,7 @@ OperationId = Literal[
     'letterboxd-search',
     'levelsfyi-cities',
     'levelsfyi-communities',
+    'levelsfyi-community-comments',
     'levelsfyi-community-feed',
     'levelsfyi-community-thread',
     'levelsfyi-companies-by-level',
@@ -175918,6 +176569,7 @@ OperationId = Literal[
     'levelsfyi-job-families',
     'levelsfyi-job-titles',
     'levelsfyi-locations',
+    'levelsfyi-news-stories',
     'levelsfyi-salaries',
     'levelsfyi-sitemap',
     'levelsfyi-top-companies',
@@ -176085,6 +176737,8 @@ OperationId = Literal[
     'luma-place-calendars',
     'luma-place-events',
     'luma-places',
+    'luma-user',
+    'luma-user-events',
     'macrumors-article',
     'macrumors-author',
     'macrumors-headlines',
@@ -176364,6 +177018,7 @@ OperationId = Literal[
     'motogp-standings-files',
     'motogp-starting-grid',
     'motogp-teams',
+    'motogp-team',
     'motogp-world-standings',
     'mtggoldfish-archetype',
     'mtggoldfish-autocomplete',
@@ -176396,6 +177051,7 @@ OperationId = Literal[
     'nascar-schedule',
     'nascar-series',
     'nascar-driver-standings',
+    'nascar-final-driver-standings',
     'nascar-manufacturer-standings',
     'nascar-owner-standings',
     'nascar-tracks',
@@ -176567,6 +177223,9 @@ OperationId = Literal[
     'nfhs-sports',
     'nfhs-states',
     'nfhs-suggest',
+    'nhl-club-schedule',
+    'nhl-club-stats',
+    'nhl-club-stats-seasons',
     'nhl-countries',
     'nhl-draft-picks',
     'nhl-draft-rankings',
@@ -176578,17 +177237,21 @@ OperationId = Literal[
     'nhl-gamecenter-play-by-play',
     'nhl-gamecenter-right-rail',
     'nhl-gamecenter-shifts',
+    'nhl-gamecenter-story',
     'nhl-leaders-goalies',
     'nhl-leaders-skaters',
     'nhl-player',
     'nhl-player-game-log',
+    'nhl-players-search',
     'nhl-playoff-bracket',
+    'nhl-prospects',
     'nhl-roster',
     'nhl-roster-seasons',
     'nhl-schedule',
     'nhl-scores',
     'nhl-seasons',
     'nhl-standings',
+    'nhl-standings-seasons',
     'nhl-stats',
     'nhl-stats-config',
     'nhl-teams',
@@ -176877,20 +177540,26 @@ OperationId = Literal[
     'pgatour-cups',
     'pgatour-cup-standings',
     'pgatour-cup-options',
+    'pgatour-hole-by-hole',
     'pgatour-leaderboard',
     'pgatour-players',
     'pgatour-player',
     'pgatour-player-career',
     'pgatour-player-results',
     'pgatour-player-stats',
+    'pgatour-priority-rankings',
+    'pgatour-records',
+    'pgatour-record-stat',
     'pgatour-schedule',
     'pgatour-schedule-seasons',
     'pgatour-scorecard',
     'pgatour-scorecard-stats',
     'pgatour-shot-details',
+    'pgatour-signature-standings',
     'pgatour-stats',
     'pgatour-stat-detail',
     'pgatour-stat-options',
+    'pgatour-tournament-leaderboard',
     'pgatour-tournament-links',
     'pgatour-tournament-broadcast',
     'pgatour-tournament-course-stats',
@@ -177823,6 +178492,7 @@ OperationId = Literal[
     'speedrun-games',
     'speedrun-game-detail',
     'speedrun-categories',
+    'speedrun-derived-games',
     'speedrun-levels',
     'speedrun-records',
     'speedrun-game-summary',
@@ -178679,6 +179349,8 @@ OperationId = Literal[
     'wta-tournament',
     'wta-tournament-draws',
     'wta-tournament-matches',
+    'wta-match-point-by-point',
+    'wta-match-stats',
     'wta-tournament-order-of-play',
     'wta-tournament-players',
     'wta-tournament-standings',
@@ -200015,8 +200687,20 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['fresha-landing-pages'],
+        params: FreshaLandingPagesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FreshaLandingPagesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['fresha-landing-venues'],
-        params: FreshaLandingVenuesParams,
+        params: FreshaLandingVenuesParams = ...,
         *,
         response_type: ResponseType = ...,
         timeout: float | None = ...,
@@ -205271,6 +205955,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['hltv-events-archive'],
+        params: HltvEventsArchiveParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HltvEventsArchiveResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['hltv-match'],
         params: HltvMatchParams,
         *,
@@ -210083,6 +210779,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['levelsfyi-community-comments'],
+        params: LevelsFyiLevelsfyiCommunityCommentsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LevelsFyiLevelsfyiCommunityCommentsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['levelsfyi-community-feed'],
         params: LevelsFyiLevelsfyiCommunityFeedParams,
         *,
@@ -210224,6 +210932,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LevelsFyiLevelsfyiLocationsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['levelsfyi-news-stories'],
+        params: LevelsFyiLevelsfyiNewsStoriesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LevelsFyiLevelsfyiNewsStoriesResponse: ...
     @overload
     def operation(
         self,
@@ -212228,6 +212948,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LumaPlacesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['luma-user'],
+        params: LumaUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LumaUserResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['luma-user-events'],
+        params: LumaUserEventsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LumaUserEventsResponse: ...
     @overload
     def operation(
         self,
@@ -215579,6 +216323,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['motogp-team'],
+        params: MotoGpMotogpTeamParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MotoGpMotogpTeamResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['motogp-world-standings'],
         params: MotoGpMotogpWorldStandingsParams,
         *,
@@ -215960,6 +216716,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NascarDriverStandingsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nascar-final-driver-standings'],
+        params: NascarFinalDriverStandingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NascarFinalDriverStandingsResponse: ...
     @overload
     def operation(
         self,
@@ -218015,6 +218783,42 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nhl-club-schedule'],
+        params: NhlClubScheduleParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubScheduleResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nhl-club-stats'],
+        params: NhlClubStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubStatsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nhl-club-stats-seasons'],
+        params: NhlClubStatsSeasonsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubStatsSeasonsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nhl-countries'],
         params: NhlCountriesParams = ...,
         *,
@@ -218147,6 +218951,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nhl-gamecenter-story'],
+        params: NhlGamecenterStoryParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlGamecenterStoryResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nhl-leaders-goalies'],
         params: NhlLeadersGoaliesParams = ...,
         *,
@@ -218195,6 +219011,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nhl-players-search'],
+        params: NhlPlayersSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlPlayersSearchResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nhl-playoff-bracket'],
         params: NhlPlayoffBracketParams,
         *,
@@ -218204,6 +219032,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NhlPlayoffBracketResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nhl-prospects'],
+        params: NhlProspectsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlProspectsResponse: ...
     @overload
     def operation(
         self,
@@ -218276,6 +219116,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NhlStandingsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nhl-standings-seasons'],
+        params: NhlStandingsSeasonsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlStandingsSeasonsResponse: ...
     @overload
     def operation(
         self,
@@ -221735,6 +222587,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['pgatour-hole-by-hole'],
+        params: PgaTourPgatourHoleByHoleParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourHoleByHoleResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['pgatour-leaderboard'],
         params: PgaTourPgatourLeaderboardParams = ...,
         *,
@@ -221807,6 +222671,42 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['pgatour-priority-rankings'],
+        params: PgaTourPgatourPriorityRankingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourPriorityRankingsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['pgatour-records'],
+        params: PgaTourPgatourRecordsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourRecordsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['pgatour-record-stat'],
+        params: PgaTourPgatourRecordStatParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourRecordStatResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['pgatour-schedule'],
         params: PgaTourPgatourScheduleParams = ...,
         *,
@@ -221867,6 +222767,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['pgatour-signature-standings'],
+        params: PgaTourPgatourSignatureStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourSignatureStandingsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['pgatour-stats'],
         params: PgaTourPgatourStatsParams = ...,
         *,
@@ -221900,6 +222812,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> PgaTourPgatourStatOptionsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['pgatour-tournament-leaderboard'],
+        params: PgaTourPgatourTournamentLeaderboardParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourTournamentLeaderboardResponse: ...
     @overload
     def operation(
         self,
@@ -233087,6 +234011,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['speedrun-derived-games'],
+        params: SpeedrunComSpeedrunDerivedGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpeedrunComSpeedrunDerivedGamesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['speedrun-levels'],
         params: SpeedrunComSpeedrunLevelsParams,
         *,
@@ -243356,6 +244292,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> WtaTournamentMatchesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['wta-match-point-by-point'],
+        params: WtaMatchPointByPointParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WtaMatchPointByPointResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['wta-match-stats'],
+        params: WtaMatchStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WtaMatchStatsResponse: ...
     @overload
     def operation(
         self,
@@ -266603,8 +267563,20 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['fresha-landing-pages'],
+        params: FreshaLandingPagesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FreshaLandingPagesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['fresha-landing-venues'],
-        params: FreshaLandingVenuesParams,
+        params: FreshaLandingVenuesParams = ...,
         *,
         response_type: ResponseType = ...,
         timeout: float | None = ...,
@@ -271859,6 +272831,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['hltv-events-archive'],
+        params: HltvEventsArchiveParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HltvEventsArchiveResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['hltv-match'],
         params: HltvMatchParams,
         *,
@@ -276671,6 +277655,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['levelsfyi-community-comments'],
+        params: LevelsFyiLevelsfyiCommunityCommentsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LevelsFyiLevelsfyiCommunityCommentsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['levelsfyi-community-feed'],
         params: LevelsFyiLevelsfyiCommunityFeedParams,
         *,
@@ -276812,6 +277808,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LevelsFyiLevelsfyiLocationsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['levelsfyi-news-stories'],
+        params: LevelsFyiLevelsfyiNewsStoriesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LevelsFyiLevelsfyiNewsStoriesResponse: ...
     @overload
     def request(
         self,
@@ -278816,6 +279824,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LumaPlacesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['luma-user'],
+        params: LumaUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LumaUserResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['luma-user-events'],
+        params: LumaUserEventsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LumaUserEventsResponse: ...
     @overload
     def request(
         self,
@@ -282167,6 +283199,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['motogp-team'],
+        params: MotoGpMotogpTeamParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MotoGpMotogpTeamResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['motogp-world-standings'],
         params: MotoGpMotogpWorldStandingsParams,
         *,
@@ -282548,6 +283592,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NascarDriverStandingsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nascar-final-driver-standings'],
+        params: NascarFinalDriverStandingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NascarFinalDriverStandingsResponse: ...
     @overload
     def request(
         self,
@@ -284603,6 +285659,42 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nhl-club-schedule'],
+        params: NhlClubScheduleParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubScheduleResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nhl-club-stats'],
+        params: NhlClubStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubStatsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nhl-club-stats-seasons'],
+        params: NhlClubStatsSeasonsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlClubStatsSeasonsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nhl-countries'],
         params: NhlCountriesParams = ...,
         *,
@@ -284735,6 +285827,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nhl-gamecenter-story'],
+        params: NhlGamecenterStoryParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlGamecenterStoryResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nhl-leaders-goalies'],
         params: NhlLeadersGoaliesParams = ...,
         *,
@@ -284783,6 +285887,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nhl-players-search'],
+        params: NhlPlayersSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlPlayersSearchResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nhl-playoff-bracket'],
         params: NhlPlayoffBracketParams,
         *,
@@ -284792,6 +285908,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NhlPlayoffBracketResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nhl-prospects'],
+        params: NhlProspectsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlProspectsResponse: ...
     @overload
     def request(
         self,
@@ -284864,6 +285992,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NhlStandingsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nhl-standings-seasons'],
+        params: NhlStandingsSeasonsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NhlStandingsSeasonsResponse: ...
     @overload
     def request(
         self,
@@ -288323,6 +289463,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['pgatour-hole-by-hole'],
+        params: PgaTourPgatourHoleByHoleParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourHoleByHoleResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['pgatour-leaderboard'],
         params: PgaTourPgatourLeaderboardParams = ...,
         *,
@@ -288395,6 +289547,42 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['pgatour-priority-rankings'],
+        params: PgaTourPgatourPriorityRankingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourPriorityRankingsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['pgatour-records'],
+        params: PgaTourPgatourRecordsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourRecordsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['pgatour-record-stat'],
+        params: PgaTourPgatourRecordStatParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourRecordStatResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['pgatour-schedule'],
         params: PgaTourPgatourScheduleParams = ...,
         *,
@@ -288455,6 +289643,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['pgatour-signature-standings'],
+        params: PgaTourPgatourSignatureStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourSignatureStandingsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['pgatour-stats'],
         params: PgaTourPgatourStatsParams = ...,
         *,
@@ -288488,6 +289688,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> PgaTourPgatourStatOptionsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['pgatour-tournament-leaderboard'],
+        params: PgaTourPgatourTournamentLeaderboardParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PgaTourPgatourTournamentLeaderboardResponse: ...
     @overload
     def request(
         self,
@@ -299675,6 +300887,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['speedrun-derived-games'],
+        params: SpeedrunComSpeedrunDerivedGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpeedrunComSpeedrunDerivedGamesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['speedrun-levels'],
         params: SpeedrunComSpeedrunLevelsParams,
         *,
@@ -309944,6 +311168,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> WtaTournamentMatchesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['wta-match-point-by-point'],
+        params: WtaMatchPointByPointParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WtaMatchPointByPointResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['wta-match-stats'],
+        params: WtaMatchStatsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WtaMatchStatsResponse: ...
     @overload
     def request(
         self,
