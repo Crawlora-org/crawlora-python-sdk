@@ -10895,6 +10895,21 @@ ModelBooksyTreatmentHintsResponse = TypedDict('ModelBooksyTreatmentHintsResponse
     'treatment_count': NotRequired[int],
 }, total=False)
 
+ModelBooksyTreatmentRecord = TypedDict('ModelBooksyTreatmentRecord', {
+    'id': NotRequired[int],
+    'name': NotRequired[str],
+    'slug': NotRequired[str],
+}, total=False)
+
+ModelBooksyTreatmentsResponse = TypedDict('ModelBooksyTreatmentsResponse', {
+    'category': NotRequired[int],
+    'count': NotRequired[int],
+    'country': NotRequired[str],
+    'limit': NotRequired[int],
+    'treatments': NotRequired[list[ModelBooksyTreatmentRecord]],
+    'truncated': NotRequired[bool],
+}, total=False)
+
 ModelBooksyBusinessResponseDoc = TypedDict('ModelBooksyBusinessResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelBooksyBusinessResponse],
@@ -10928,6 +10943,12 @@ ModelBooksyCategoriesResponseDoc = TypedDict('ModelBooksyCategoriesResponseDoc',
 ModelBooksyTreatmentHintsResponseDoc = TypedDict('ModelBooksyTreatmentHintsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelBooksyTreatmentHintsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelBooksyTreatmentsResponseDoc = TypedDict('ModelBooksyTreatmentsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelBooksyTreatmentsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -118300,6 +118321,16 @@ BooksyTreatmentHintsParams = TypedDict('BooksyTreatmentHintsParams', {
     'country': NotRequired[Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za']],
 }, total=False)
 
+BooksyTreatmentsResponse = ModelBooksyTreatmentsResponseDoc
+BooksyTreatmentsParams = TypedDict('BooksyTreatmentsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'category': NotRequired[int],
+    'limit': NotRequired[int],
+    'country': NotRequired[Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za']],
+}, total=False)
+
 BootsSearchResponse = ModelBootsSearchResponseDoc
 BootsSearchParams = TypedDict('BootsSearchParams', {
     '_response_type': NotRequired[ResponseType],
@@ -168645,6 +168676,7 @@ class BooksyGroup:
     def businesses(self, **params: Unpack[BooksyBusinessesParams]) -> BooksyBusinessesResponse: ...
     def categories(self, **params: Unpack[BooksyCategoriesParams]) -> BooksyCategoriesResponse: ...
     def treatment_hints(self, **params: Unpack[BooksyTreatmentHintsParams]) -> BooksyTreatmentHintsResponse: ...
+    def treatments(self, **params: Unpack[BooksyTreatmentsParams]) -> BooksyTreatmentsResponse: ...
 
 class BootsGroup:
     def search(self, **params: Unpack[BootsSearchParams]) -> BootsSearchResponse: ...
@@ -175287,6 +175319,7 @@ OperationId = Literal[
     'booksy-businesses',
     'booksy-categories',
     'booksy-treatment-hints',
+    'booksy-treatments',
     'boots-search',
     'boots-suggest',
     'bostonglobe-news',
@@ -186293,6 +186326,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> BooksyTreatmentHintsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['booksy-treatments'],
+        params: BooksyTreatmentsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BooksyTreatmentsResponse: ...
     @overload
     def operation(
         self,
@@ -253385,6 +253430,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> BooksyTreatmentHintsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['booksy-treatments'],
+        params: BooksyTreatmentsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BooksyTreatmentsResponse: ...
     @overload
     def request(
         self,
