@@ -5105,19 +5105,26 @@ ModelAutoscout24Listing = TypedDict('ModelAutoscout24Listing', {
     'description_html': NotRequired[str],
     'equipment': NotRequired[list[ModelAutoscout24EquipmentGroup]],
     'has_leasing': NotRequired[bool],
+    'has_three_sixty_content': NotRequired[bool],
+    'header_image': NotRequired[str],
     'id': NotRequired[str],
     'images': NotRequired[list[str]],
+    'is_deliverable': NotRequired[bool],
     'is_new': NotRequired[bool],
     'leads_range': NotRequired[str],
     'location': NotRequired[ModelAutoscout24Location],
     'offer_reference': NotRequired[str],
+    'partner_integrations': NotRequired[list[ModelAutoscout24PartnerIntegration]],
     'price': NotRequired[ModelAutoscout24ListingPrice],
+    'search_result_type': NotRequired[str],
     'seller': NotRequired[ModelAutoscout24ListingSeller],
     'status': NotRequired[str],
     'title': NotRequired[str],
+    'twinner_url': NotRequired[str],
     'url': NotRequired[str],
     'vehicle': NotRequired[ModelAutoscout24Vehicle],
     'vehicle_report_url': NotRequired[str],
+    'vehicle_report_url_fr': NotRequired[str],
     'vehicle_type': NotRequired[str],
     'video_url': NotRequired[str],
     'warranty_months': NotRequired[int],
@@ -5262,6 +5269,12 @@ ModelAutoscout24OpeningHours = TypedDict('ModelAutoscout24OpeningHours', {
 ModelAutoscout24Option = TypedDict('ModelAutoscout24Option', {
     'label': NotRequired[str],
     'value': NotRequired[str],
+}, total=False)
+
+ModelAutoscout24PartnerIntegration = TypedDict('ModelAutoscout24PartnerIntegration', {
+    'name': NotRequired[str],
+    'type': NotRequired[str],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelAutoscout24Phone = TypedDict('ModelAutoscout24Phone', {
@@ -9428,6 +9441,91 @@ ModelBoardgamegeekArticleAdminStatus = TypedDict('ModelBoardgamegeekArticleAdmin
     'visibility': NotRequired[str],
 }, total=False)
 
+ModelBoardgamegeekBlog = TypedDict('ModelBoardgamegeekBlog', {
+    'bannerimageid': NotRequired[int],
+    'canonical_link': NotRequired[str],
+    'description': NotRequired[str],
+    'href': NotRequired[str],
+    'id': NotRequired[str],
+    'images': NotRequired[dict[str, Any]],
+    'logoimageid': NotRequired[int],
+    'name': NotRequired[str],
+    'postCount': NotRequired[int],
+    'subscriptionCount': NotRequired[int],
+    'type': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogPost = TypedDict('ModelBoardgamegeekBlogPost', {
+    'author': NotRequired[int],
+    'body': NotRequired[str],
+    'bodyXml': NotRequired[str],
+    'canonical_link': NotRequired[str],
+    'categories': NotRequired[list[dict[str, Any]]],
+    'commentsAllowed': NotRequired[bool],
+    'creator': NotRequired[dict[str, Any]],
+    'domains': NotRequired[list[str]],
+    'editdate': NotRequired[str],
+    'hasAngularLink': NotRequired[bool],
+    'href': NotRequired[str],
+    'id': NotRequired[str],
+    'linkedItems': NotRequired[list[dict[str, Any]]],
+    'links': NotRequired[list[ModelBoardgamegeekApilink]],
+    'name': NotRequired[str],
+    'parent': NotRequired[dict[str, Any]],
+    'postdate': NotRequired[str],
+    'status': NotRequired[str],
+    'type': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogPostResponse = TypedDict('ModelBoardgamegeekBlogPostResponse', {
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'post': NotRequired[ModelBoardgamegeekBlogPost],
+    'source_url': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogPostSummary = TypedDict('ModelBoardgamegeekBlogPostSummary', {
+    'creator': NotRequired[dict[str, Any]],
+    'hasAngularLink': NotRequired[bool],
+    'href': NotRequired[str],
+    'id': NotRequired[str],
+    'imageSets': NotRequired[dict[str, Any]],
+    'name': NotRequired[str],
+    'numreplies': NotRequired[int],
+    'numthumbs': NotRequired[int],
+    'parent': NotRequired[dict[str, Any]],
+    'reactions': NotRequired[dict[str, Any]],
+    'type': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogPostsResponse = TypedDict('ModelBoardgamegeekBlogPostsResponse', {
+    'bloggerid': NotRequired[str],
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'posts': NotRequired[list[ModelBoardgamegeekBlogPostSummary]],
+    'sort': NotRequired[str],
+    'source_url': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogResponse = TypedDict('ModelBoardgamegeekBlogResponse', {
+    'blog': NotRequired[ModelBoardgamegeekBlog],
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'source_url': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekBlogsResponse = TypedDict('ModelBoardgamegeekBlogsResponse', {
+    'blogs': NotRequired[list[ModelBoardgamegeekBlog]],
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'operations': NotRequired[list[dict[str, Any]]],
+    'pageid': NotRequired[int],
+    'per_page': NotRequired[int],
+    'sort': NotRequired[str],
+    'source_url': NotRequired[str],
+    'total': NotRequired[int],
+}, total=False)
+
 ModelBoardgamegeekCardSet = TypedDict('ModelBoardgamegeekCardSet', {
     'addon': NotRequired[bool],
     'cardTypes': NotRequired[list[ModelBoardgamegeekCardType]],
@@ -10002,6 +10100,8 @@ ModelBoardgamegeekTaxonomyObjectType = TypedDict('ModelBoardgamegeekTaxonomyObje
 }, total=False)
 
 ModelBoardgamegeekTaxonomyResponse = TypedDict('ModelBoardgamegeekTaxonomyResponse', {
+    'blog_sorts': NotRequired[list[str]],
+    'blogpost_sorts': NotRequired[list[str]],
     'count': NotRequired[int],
     'entity_types': NotRequired[list[str]],
     'fetched_at': NotRequired[str],
@@ -30159,6 +30259,7 @@ ModelFaceitChampionshipJoinChecks = TypedDict('ModelFaceitChampionshipJoinChecks
     'max_skill_level': NotRequired[int],
     'min_skill_level': NotRequired[int],
     'whitelist_geo_countries': NotRequired[list[str]],
+    'whitelist_geo_countries_min_players': NotRequired[int],
 }, total=False)
 
 ModelFaceitChampionshipMatchConfiguration = TypedDict('ModelFaceitChampionshipMatchConfiguration', {
@@ -30170,8 +30271,10 @@ ModelFaceitChampionshipMatchConfiguration = TypedDict('ModelFaceitChampionshipMa
     'label_en': NotRequired[str],
     'max_players': NotRequired[int],
     'name': NotRequired[str],
+    'overview': NotRequired[dict[str, Any]],
     'region': NotRequired[str],
     'team_size': NotRequired[int],
+    'tree': NotRequired[dict[str, Any]],
 }, total=False)
 
 ModelFaceitChampionshipMember = TypedDict('ModelFaceitChampionshipMember', {
@@ -30226,8 +30329,14 @@ ModelFaceitChampionshipResponse = TypedDict('ModelFaceitChampionshipResponse', {
 }, total=False)
 
 ModelFaceitChampionshipRole = TypedDict('ModelFaceitChampionshipRole', {
+    'chat_visibility_editable': NotRequired[bool],
+    'color': NotRequired[str],
     'id': NotRequired[str],
     'name': NotRequired[str],
+    'permission_groups': NotRequired[list[dict[str, Any]]],
+    'permissions': NotRequired[list[str]],
+    'ranking': NotRequired[int],
+    'visible_on_chat': NotRequired[bool],
 }, total=False)
 
 ModelFaceitChampionshipSchedule = TypedDict('ModelFaceitChampionshipSchedule', {
@@ -30438,6 +30547,7 @@ ModelFaceitHubChatSettings = TypedDict('ModelFaceitHubChatSettings', {
 
 ModelFaceitHubChild = TypedDict('ModelFaceitHubChild', {
     'category': NotRequired[str],
+    'club': NotRequired[bool],
     'current_players_joined': NotRequired[int],
     'game': NotRequired[str],
     'guid': NotRequired[str],
@@ -30446,6 +30556,7 @@ ModelFaceitHubChild = TypedDict('ModelFaceitHubChild', {
     'published': NotRequired[bool],
     'region': NotRequired[str],
     'relationship_type': NotRequired[str],
+    'whitelist_roles': NotRequired[list[str]],
 }, total=False)
 
 ModelFaceitHubCompetition = TypedDict('ModelFaceitHubCompetition', {
@@ -30546,11 +30657,15 @@ ModelFaceitHubResponse = TypedDict('ModelFaceitHubResponse', {
 }, total=False)
 
 ModelFaceitHubRole = TypedDict('ModelFaceitHubRole', {
+    'chat_visibility_editable': NotRequired[bool],
     'color': NotRequired[str],
     'guid': NotRequired[str],
     'name': NotRequired[str],
+    'permission_groups': NotRequired[list[dict[str, Any]]],
+    'permissions': NotRequired[list[str]],
     'ranking': NotRequired[int],
     'type': NotRequired[str],
+    'visible_on_chat': NotRequired[bool],
 }, total=False)
 
 ModelFaceitHubSelectionSettings = TypedDict('ModelFaceitHubSelectionSettings', {
@@ -30626,7 +30741,10 @@ ModelFaceitLeaderboard = TypedDict('ModelFaceitLeaderboard', {
 }, total=False)
 
 ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
+    'account_linkage_required': NotRequired[Any],
+    'allow_unfollow': NotRequired[Any],
     'balanced_scoring': NotRequired[Any],
+    'block_non_admin_editions': NotRequired[Any],
     'bracket_placement': NotRequired[int],
     'bye_team_result_action': NotRequired[str],
     'conclusion_criteria': NotRequired[str],
@@ -30636,6 +30754,7 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'drops_information': NotRequired[Any],
     'end_date': NotRequired[str],
     'entities': NotRequired[list[ModelFaceitLeaderboardEntityRef]],
+    'entity_for_shop_prizes_reservation': NotRequired[Any],
     'entity_id': NotRequired[str],
     'entity_type': NotRequired[str],
     'ffa_points': NotRequired[dict[str, int]],
@@ -30643,6 +30762,7 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'group': NotRequired[int],
     'hidden': NotRequired[bool],
     'id': NotRequired[str],
+    'is_user_unfollowed': NotRequired[Any],
     'last_modified': NotRequired[str],
     'leaderboard_mode': NotRequired[str],
     'leaderboard_name': NotRequired[str],
@@ -30650,9 +30770,16 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'membership_requirement': NotRequired[Any],
     'metadata': NotRequired[Any],
     'min_matches': NotRequired[int],
+    'multi_competition_id': NotRequired[Any],
     'notify_points_updates': NotRequired[bool],
     'organizer_id': NotRequired[str],
+    'part_of_multi_competition': NotRequired[Any],
+    'party_penalty_enabled': NotRequired[Any],
+    'payment_expiration_time': NotRequired[Any],
+    'payment_schedule_time': NotRequired[Any],
     'penalty': NotRequired[Any],
+    'pinned': NotRequired[Any],
+    'platform': NotRequired[Any],
     'points_per': NotRequired[Any],
     'points_per_draw': NotRequired[int],
     'points_per_loss': NotRequired[int],
@@ -30667,17 +30794,25 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'region': NotRequired[str],
     'relegation_target': NotRequired[Any],
     'requirement': NotRequired[Any],
+    'roles_white_list': NotRequired[Any],
     'round': NotRequired[int],
     'rules': NotRequired[Any],
     'schedule': NotRequired[str],
+    'scoring_for_points_multiplier': NotRequired[Any],
+    'scoring_for_tag': NotRequired[Any],
     'season': NotRequired[int],
+    'source_entities': NotRequired[Any],
     'start_date': NotRequired[str],
     'starting_points': NotRequired[int],
     'status': NotRequired[str],
     'subtype': NotRequired[Any],
     'tag_requirement': NotRequired[Any],
     'technical_name': NotRequired[str],
+    'user_unfollowed': NotRequired[Any],
     'version': NotRequired[int],
+    'win_streak_bonus': NotRequired[Any],
+    'win_streak_enabled': NotRequired[Any],
+    'win_streak_wins_required': NotRequired[Any],
 }, total=False)
 
 ModelFaceitLeaderboardDetailResponse = TypedDict('ModelFaceitLeaderboardDetailResponse', {
@@ -30745,6 +30880,7 @@ ModelFaceitOrganizer = TypedDict('ModelFaceitOrganizer', {
     'featured': NotRequired[bool],
     'features': NotRequired[list[str]],
     'featuring_countries': NotRequired[list[str]],
+    'featuring_order': NotRequired[int],
     'freemium_hub_enabled': NotRequired[bool],
     'games': NotRequired[list[str]],
     'geo_regions': NotRequired[list[str]],
@@ -30762,6 +30898,7 @@ ModelFaceitOrganizer = TypedDict('ModelFaceitOrganizer', {
 
 ModelFaceitOrganizerAdmin = TypedDict('ModelFaceitOrganizerAdmin', {
     'avatar_url': NotRequired[str],
+    'guid': NotRequired[str],
     'nickname': NotRequired[str],
     'role': NotRequired[str],
 }, total=False)
@@ -30776,21 +30913,40 @@ ModelFaceitOrganizerResponse = TypedDict('ModelFaceitOrganizerResponse', {
 ModelFaceitOrganizerSponsor = TypedDict('ModelFaceitOrganizerSponsor', {
     'guid': NotRequired[str],
     'image': NotRequired[str],
+    'is_about': NotRequired[dict[str, Any]],
     'name': NotRequired[str],
     'priority': NotRequired[int],
     'url': NotRequired[str],
 }, total=False)
 
 ModelFaceitOrganizerTier = TypedDict('ModelFaceitOrganizerTier', {
+    'admin_tool_settings_enabled': NotRequired[bool],
+    'afk_loss_settings_enabled': NotRequired[bool],
+    'allowed_championship_types': NotRequired[list[str]],
     'allowed_concurrent_competitions': NotRequired[int],
     'allowed_concurrent_hubs': NotRequired[int],
+    'allowed_to_set_on_hold': NotRequired[bool],
+    'ban_settings_enabled': NotRequired[bool],
+    'competition_admin_settings_enabled': NotRequired[bool],
+    'competition_auto_start_editing_enabled': NotRequired[bool],
+    'competitions_configuration': NotRequired[dict[str, Any]],
+    'create_posts': NotRequired[bool],
     'custom_prizes_enabled': NotRequired[bool],
+    'donations_enabled': NotRequired[bool],
     'faceit_points_prizes_enabled': NotRequired[bool],
+    'faceit_points_purchasing_enabled': NotRequired[bool],
     'level': NotRequired[int],
+    'live_streaming_enabled': NotRequired[bool],
     'max_competition_slots': NotRequired[int],
     'max_rules': NotRequired[int],
     'min_competition_slots': NotRequired[int],
+    'partner_icon_enabled': NotRequired[bool],
+    'permissions': NotRequired[list[str]],
     'prize_money_settings_enabled': NotRequired[bool],
+    'rules_settings_enabled': NotRequired[bool],
+    'sponsors_enabled': NotRequired[bool],
+    'transfers_enabled': NotRequired[bool],
+    'upgrade_cta_enabled': NotRequired[bool],
 }, total=False)
 
 ModelFaceitPlayer = TypedDict('ModelFaceitPlayer', {
@@ -30801,17 +30957,22 @@ ModelFaceitPlayer = TypedDict('ModelFaceitPlayer', {
     'cover_image_url': NotRequired[str],
     'created_at': NotRequired[str],
     'flag': NotRequired[str],
+    'friends': NotRequired[list[str]],
     'games': NotRequired[dict[str, ModelFaceitPlayerGame]],
     'id': NotRequired[str],
     'matching_sound': NotRequired[str],
     'memberships': NotRequired[list[str]],
     'nickname': NotRequired[str],
+    'platforms': NotRequired[dict[str, Any]],
     'registration_status': NotRequired[str],
     'registration_status_v2': NotRequired[str],
+    'streaming': NotRequired[ModelFaceitPlayerStreaming],
     'tags': NotRequired[list[str]],
     'timezone': NotRequired[str],
+    'updated_by': NotRequired[str],
     'user_type': NotRequired[str],
     'verified': NotRequired[bool],
+    'version': NotRequired[int],
 }, total=False)
 
 ModelFaceitPlayerGame = TypedDict('ModelFaceitPlayerGame', {
@@ -30844,6 +31005,10 @@ ModelFaceitPlayerResponse = TypedDict('ModelFaceitPlayerResponse', {
     'fetched_at': NotRequired[str],
     'player': NotRequired[ModelFaceitPlayer],
     'source_url': NotRequired[str],
+}, total=False)
+
+ModelFaceitPlayerStreaming = TypedDict('ModelFaceitPlayerStreaming', {
+    'twitch_id': NotRequired[str],
 }, total=False)
 
 ModelFaceitRankingEntry = TypedDict('ModelFaceitRankingEntry', {
@@ -30879,11 +31044,13 @@ ModelFaceitRegionsResponse = TypedDict('ModelFaceitRegionsResponse', {
 ModelFaceitRule = TypedDict('ModelFaceitRule', {
     'body': NotRequired[str],
     'created_at': NotRequired[str],
+    'created_by': NotRequired[str],
     'game': NotRequired[str],
     'guid': NotRequired[str],
     'name': NotRequired[str],
     'organizer': NotRequired[str],
     'updated_at': NotRequired[str],
+    'updated_by': NotRequired[str],
 }, total=False)
 
 ModelFaceitRuleResponse = TypedDict('ModelFaceitRuleResponse', {
@@ -30966,6 +31133,7 @@ ModelFaceitTeam = TypedDict('ModelFaceitTeam', {
     'country': NotRequired[str],
     'cover': NotRequired[str],
     'created_at': NotRequired[str],
+    'created_by': NotRequired[str],
     'description': NotRequired[str],
     'entity_type': NotRequired[str],
     'facebook': NotRequired[str],
@@ -30976,11 +31144,14 @@ ModelFaceitTeam = TypedDict('ModelFaceitTeam', {
     'members_ids': NotRequired[list[str]],
     'name': NotRequired[str],
     'nickname': NotRequired[str],
+    'officers': NotRequired[list[dict[str, Any]]],
+    'pending_members': NotRequired[list[dict[str, Any]]],
     'pending_members_ids': NotRequired[list[str]],
     'status': NotRequired[str],
     'team_type': NotRequired[str],
     'twitter': NotRequired[str],
     'updated_at': NotRequired[str],
+    'updated_by': NotRequired[str],
     'website': NotRequired[str],
     'youtube': NotRequired[str],
 }, total=False)
@@ -30991,6 +31162,7 @@ ModelFaceitTeamMember = TypedDict('ModelFaceitTeamMember', {
     'games': NotRequired[list[str]],
     'guid': NotRequired[str],
     'nickname': NotRequired[str],
+    'tags': NotRequired[list[str]],
 }, total=False)
 
 ModelFaceitTeamResponse = TypedDict('ModelFaceitTeamResponse', {
@@ -47637,10 +47809,33 @@ ModelHltbCommunity = TypedDict('ModelHltbCommunity', {
     'total_count': NotRequired[int],
 }, total=False)
 
+ModelHltbCompletionLevels = TypedDict('ModelHltbCompletionLevels', {
+    'co_op': NotRequired[int],
+    'combined': NotRequired[int],
+    'multiplayer': NotRequired[int],
+    'platform': NotRequired[int],
+    'single_player': NotRequired[int],
+    'speedrun': NotRequired[int],
+}, total=False)
+
 ModelHltbContentRatings = TypedDict('ModelHltbContentRatings', {
     'cero': NotRequired[str],
     'esrb': NotRequired[str],
     'pegi': NotRequired[str],
+}, total=False)
+
+ModelHltbExternalIds = TypedDict('ModelHltbExternalIds', {
+    'ign': NotRequired[str],
+    'itch': NotRequired[int],
+    'steam': NotRequired[int],
+    'steam_alt': NotRequired[int],
+}, total=False)
+
+ModelHltbExtraTimeEstimates = TypedDict('ModelHltbExtraTimeEstimates', {
+    'co_op': NotRequired[ModelHltbTimeEstimate],
+    'multiplayer': NotRequired[ModelHltbTimeEstimate],
+    'speedrun': NotRequired[ModelHltbTimeEstimate],
+    'speedrun_100': NotRequired[ModelHltbTimeEstimate],
 }, total=False)
 
 ModelHltbFilterCatalog = TypedDict('ModelHltbFilterCatalog', {
@@ -47662,17 +47857,29 @@ ModelHltbFilterOption = TypedDict('ModelHltbFilterOption', {
 }, total=False)
 
 ModelHltbGame = TypedDict('ModelHltbGame', {
+    'added_stats_at': NotRequired[str],
     'aliases': NotRequired[list[str]],
     'community': NotRequired[ModelHltbCommunity],
+    'completion_levels': NotRequired[ModelHltbCompletionLevels],
     'content_ratings': NotRequired[ModelHltbContentRatings],
+    'custom_count': NotRequired[int],
     'developers': NotRequired[list[str]],
+    'discussion_count': NotRequired[int],
+    'external_ids': NotRequired[ModelHltbExternalIds],
+    'extra_time_estimates': NotRequired[ModelHltbExtraTimeEstimates],
     'genres': NotRequired[list[str]],
     'id': NotRequired[int],
+    'ign_wiki_slug': NotRequired[str],
+    'image': NotRequired[str],
     'name': NotRequired[str],
     'parent_id': NotRequired[int],
+    'platform_estimates': NotRequired[list[dict[str, Any]]],
+    'platform_groups': NotRequired[list[dict[str, Any]]],
     'platforms': NotRequired[list[str]],
     'publishers': NotRequired[list[str]],
+    'relationships': NotRequired[list[dict[str, Any]]],
     'release_dates': NotRequired[ModelHltbReleaseDates],
+    'summary': NotRequired[str],
     'time_estimates': NotRequired[ModelHltbTimeEstimates],
     'type': NotRequired[str],
 }, total=False)
@@ -54292,33 +54499,61 @@ ModelKickstarterUpdatesResponseDoc = TypedDict('ModelKickstarterUpdatesResponseD
 ModelKlookActivityResponse = TypedDict('ModelKlookActivityResponse', {
     'activity_id': NotRequired[int],
     'activity_type': NotRequired[str],
+    'booked': NotRequired[str],
     'city_id': NotRequired[int],
     'city_name': NotRequired[str],
+    'country_code': NotRequired[str],
     'country_id': NotRequired[int],
     'country_name': NotRequired[str],
+    'date_description': NotRequired[str],
+    'discount_percent': NotRequired[int],
+    'first_publish_time': NotRequired[str],
+    'hot_state': NotRequired[str],
+    'image_file': NotRequired[str],
     'image_url': NotRequired[str],
+    'language': NotRequired[str],
     'latitude': NotRequired[float],
+    'leaf_category_id': NotRequired[int],
     'longitude': NotRequired[float],
+    'min_trip': NotRequired[int],
+    'package_count': NotRequired[int],
+    'package_id': NotRequired[int],
     'price': NotRequired[ModelKlookPrice],
+    'published': NotRequired[bool],
+    'published_languages': NotRequired[list[str]],
     'rating': NotRequired[float],
     'review_count': NotRequired[int],
     'sold_out': NotRequired[bool],
+    'start_time': NotRequired[str],
+    'sub_category_id': NotRequired[int],
     'tags': NotRequired[list[str]],
     'title': NotRequired[str],
     'url': NotRequired[str],
+    'video_url': NotRequired[str],
 }, total=False)
 
 ModelKlookActivitySummary = TypedDict('ModelKlookActivitySummary', {
     'activity_id': NotRequired[int],
     'booked': NotRequired[str],
     'category_id': NotRequired[int],
+    'display_price_value': NotRequired[float],
+    'image_alt': NotRequired[str],
+    'image_url': NotRequired[str],
+    'images': NotRequired[list[str]],
+    'original_price_value': NotRequired[float],
+    'participant_count': NotRequired[int],
     'price': NotRequired[ModelKlookPrice],
+    'promo_tags': NotRequired[list[ModelKlookPromoTag]],
+    'publish_status': NotRequired[int],
     'rating': NotRequired[float],
     'review_count': NotRequired[int],
+    'seo_description': NotRequired[str],
     'sold_out': NotRequired[bool],
+    'summaries': NotRequired[list[str]],
     'tags': NotRequired[list[str]],
     'title': NotRequired[str],
     'url': NotRequired[str],
+    'video_url': NotRequired[str],
 }, total=False)
 
 ModelKlookAttractionCountry = TypedDict('ModelKlookAttractionCountry', {
@@ -54389,18 +54624,34 @@ ModelKlookDestinationArea = TypedDict('ModelKlookDestinationArea', {
     'city_id': NotRequired[int],
     'country_id': NotRequired[int],
     'name': NotRequired[str],
+    'slug': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelKlookDestinationGroup = TypedDict('ModelKlookDestinationGroup', {
+    'area_type': NotRequired[int],
+    'cities': NotRequired[list[ModelKlookDestinationArea]],
+    'city_id': NotRequired[int],
+    'country_id': NotRequired[int],
+    'klook_id': NotRequired[int],
+    'name': NotRequired[str],
+    'slug': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelKlookDestinationRegion = TypedDict('ModelKlookDestinationRegion', {
     'areas': NotRequired[list[ModelKlookDestinationArea]],
+    'groups': NotRequired[list[ModelKlookDestinationGroup]],
+    'popular_names': NotRequired[list[str]],
     'region_name': NotRequired[str],
 }, total=False)
 
 ModelKlookDestinationsResponse = TypedDict('ModelKlookDestinationsResponse', {
     'area_count': NotRequired[int],
+    'city_count': NotRequired[int],
     'countries': NotRequired[list[ModelKlookCountry]],
     'country_count': NotRequired[int],
+    'group_count': NotRequired[int],
     'regions': NotRequired[list[ModelKlookDestinationRegion]],
 }, total=False)
 
@@ -54491,17 +54742,34 @@ ModelKlookHotKeywordsResponse = TypedDict('ModelKlookHotKeywordsResponse', {
 
 ModelKlookHotResponse = TypedDict('ModelKlookHotResponse', {
     'categories': NotRequired[ModelKlookHotGroup],
+    'city_count': NotRequired[int],
     'groups': NotRequired[list[ModelKlookHotGroup]],
     'verticals': NotRequired[list[ModelKlookVertical]],
 }, total=False)
 
 ModelKlookHotValue = TypedDict('ModelKlookHotValue', {
+    'business_name': NotRequired[str],
     'country_name': NotRequired[str],
+    'favorite': NotRequired[bool],
+    'hot_state': NotRequired[str],
     'id': NotRequired[int],
+    'image_url': NotRequired[str],
+    'instant': NotRequired[bool],
+    'is_current_location': NotRequired[bool],
+    'market_price': NotRequired[int],
+    'market_price_text': NotRequired[str],
     'name': NotRequired[str],
+    'participants': NotRequired[int],
+    'participants_format': NotRequired[str],
     'score': NotRequired[float],
+    'selling_price': NotRequired[int],
+    'selling_price_text': NotRequired[str],
+    'seo_url': NotRequired[str],
+    'sold_out': NotRequired[bool],
+    'start_time': NotRequired[str],
     'type': NotRequired[str],
     'url': NotRequired[str],
+    'video': NotRequired[bool],
 }, total=False)
 
 ModelKlookInterestEntry = TypedDict('ModelKlookInterestEntry', {
@@ -54526,6 +54794,25 @@ ModelKlookNearbyCity = TypedDict('ModelKlookNearbyCity', {
     'url': NotRequired[str],
 }, total=False)
 
+ModelKlookPlaceEntry = TypedDict('ModelKlookPlaceEntry', {
+    'city_id': NotRequired[int],
+    'country_id': NotRequired[int],
+    'last_modified': NotRequired[str],
+    'slug': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelKlookPlacesResponse = TypedDict('ModelKlookPlacesResponse', {
+    'count': NotRequired[int],
+    'entries': NotRequired[list[ModelKlookPlaceEntry]],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+    'query': NotRequired[str],
+    'scope': NotRequired[str],
+    'sitemap_total': NotRequired[int],
+    'total': NotRequired[int],
+}, total=False)
+
 ModelKlookPrice = TypedDict('ModelKlookPrice', {
     'currency': NotRequired[str],
     'currency_symbol': NotRequired[str],
@@ -54533,6 +54820,14 @@ ModelKlookPrice = TypedDict('ModelKlookPrice', {
     'from_price': NotRequired[str],
     'original_price': NotRequired[str],
     'sale_price': NotRequired[str],
+    'to_price': NotRequired[str],
+}, total=False)
+
+ModelKlookPromoTag = TypedDict('ModelKlookPromoTag', {
+    'tag_key': NotRequired[str],
+    'tag_text': NotRequired[str],
+    'text': NotRequired[str],
+    'type': NotRequired[str],
 }, total=False)
 
 ModelKlookRecommendationCategory = TypedDict('ModelKlookRecommendationCategory', {
@@ -54559,6 +54854,7 @@ ModelKlookReview = TypedDict('ModelKlookReview', {
     'review_id': NotRequired[int],
     'score': NotRequired[int],
     'time': NotRequired[str],
+    'user_name': NotRequired[str],
 }, total=False)
 
 ModelKlookReviewsResponse = TypedDict('ModelKlookReviewsResponse', {
@@ -54595,20 +54891,50 @@ ModelKlookSearchResponse = TypedDict('ModelKlookSearchResponse', {
 
 ModelKlookSuggestActivity = TypedDict('ModelKlookSuggestActivity', {
     'activity_id': NotRequired[int],
+    'booked': NotRequired[str],
     'category_id': NotRequired[int],
     'category_name': NotRequired[str],
     'city_id': NotRequired[int],
     'city_name': NotRequired[str],
+    'country_id': NotRequired[int],
+    'country_name': NotRequired[str],
+    'currency': NotRequired[str],
+    'discount_percent': NotRequired[int],
+    'from_price': NotRequired[str],
+    'hot_state': NotRequired[str],
+    'image_alt': NotRequired[str],
     'image_url': NotRequired[str],
+    'latitude': NotRequired[float],
+    'leaf_category_id': NotRequired[int],
+    'leaf_category_name': NotRequired[str],
+    'longitude': NotRequired[float],
+    'market_price': NotRequired[str],
+    'min_trip': NotRequired[int],
+    'participant_count': NotRequired[int],
+    'published': NotRequired[bool],
+    'rating': NotRequired[float],
+    'review_count': NotRequired[int],
+    'sell_price': NotRequired[str],
+    'seo_description': NotRequired[str],
+    'sold_out': NotRequired[bool],
+    'start_time': NotRequired[str],
+    'subtitle': NotRequired[str],
+    'tags': NotRequired[list[str]],
     'title': NotRequired[str],
     'url': NotRequired[str],
+    'video_url': NotRequired[str],
 }, total=False)
 
 ModelKlookSuggestCity = TypedDict('ModelKlookSuggestCity', {
+    'banner_path': NotRequired[str],
     'city_id': NotRequired[int],
     'country_id': NotRequired[int],
     'country_name': NotRequired[str],
+    'disabled': NotRequired[bool],
+    'image_path': NotRequired[str],
+    'keyword_level': NotRequired[int],
     'name': NotRequired[str],
+    'slug': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
@@ -59248,6 +59574,7 @@ ModelMaxprepsRankingsGroupingsResponse = TypedDict('ModelMaxprepsRankingsGroupin
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsRankingsGroupingsData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59270,6 +59597,7 @@ ModelMaxprepsRequestEnumsResponse = TypedDict('ModelMaxprepsRequestEnumsResponse
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsRequestEnumsData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59366,6 +59694,7 @@ ModelMaxprepsSchoolContestsResponse = TypedDict('ModelMaxprepsSchoolContestsResp
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsSchoolContest]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59429,6 +59758,7 @@ ModelMaxprepsSchoolProximalResponse = TypedDict('ModelMaxprepsSchoolProximalResp
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsSchool]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59439,6 +59769,7 @@ ModelMaxprepsSchoolResponse = TypedDict('ModelMaxprepsSchoolResponse', {
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsSchoolDetail],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59449,6 +59780,7 @@ ModelMaxprepsSchoolSearchResponse = TypedDict('ModelMaxprepsSchoolSearchResponse
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsSchool]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59484,6 +59816,7 @@ ModelMaxprepsSchoolSeasonsResponse = TypedDict('ModelMaxprepsSchoolSeasonsRespon
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsSchoolSeason]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59504,6 +59837,7 @@ ModelMaxprepsSchoolZipSearchResponse = TypedDict('ModelMaxprepsSchoolZipSearchRe
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsSchool]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59521,6 +59855,7 @@ ModelMaxprepsScoreboardResponse = TypedDict('ModelMaxprepsScoreboardResponse', {
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsScoreboardData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59537,6 +59872,7 @@ ModelMaxprepsSeasonNavigationResponse = TypedDict('ModelMaxprepsSeasonNavigation
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsSeasonNavigationData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59581,6 +59917,7 @@ ModelMaxprepsSportsResponse = TypedDict('ModelMaxprepsSportsResponse', {
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsGenderSportGroup]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59632,6 +59969,7 @@ ModelMaxprepsStatesResponse = TypedDict('ModelMaxprepsStatesResponse', {
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsState]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59729,6 +60067,7 @@ ModelMaxprepsTeamContextResponse = TypedDict('ModelMaxprepsTeamContextResponse',
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTeamContextData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59773,6 +60112,7 @@ ModelMaxprepsTeamNextContestResponse = TypedDict('ModelMaxprepsTeamNextContestRe
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTeamNextContestData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59797,6 +60137,7 @@ ModelMaxprepsTeamRankingsResponse = TypedDict('ModelMaxprepsTeamRankingsResponse
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsRankingsBlock]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59807,6 +60148,7 @@ ModelMaxprepsTeamResponse = TypedDict('ModelMaxprepsTeamResponse', {
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTeam],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59825,6 +60167,7 @@ ModelMaxprepsTeamRosterSummaryResponse = TypedDict('ModelMaxprepsTeamRosterSumma
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTeamRosterSummaryData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59835,6 +60178,7 @@ ModelMaxprepsTeamScheduleResponse = TypedDict('ModelMaxprepsTeamScheduleResponse
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[list[ModelMaxprepsScheduleEntry]],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59853,6 +60197,7 @@ ModelMaxprepsTeamStatLeadersResponse = TypedDict('ModelMaxprepsTeamStatLeadersRe
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTeamStatLeadersData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -59872,6 +60217,7 @@ ModelMaxprepsTournamentSportsResponse = TypedDict('ModelMaxprepsTournamentSports
     'cacheResult': NotRequired[str],
     'count': NotRequired[int],
     'data': NotRequired[ModelMaxprepsTournamentSportsData],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'message': NotRequired[str],
     'source_url': NotRequired[str],
@@ -72104,6 +72450,7 @@ ModelPokedataFacetCount = TypedDict('ModelPokedataFacetCount', {
 ModelPokedataListing = TypedDict('ModelPokedataListing', {
     'ask_price': NotRequired[float],
     'asset': NotRequired[ModelPokedataListingAsset],
+    'buyer_id': NotRequired[str],
     'certification': NotRequired[str],
     'condition': NotRequired[str],
     'condition_label': NotRequired[str],
@@ -72112,14 +72459,24 @@ ModelPokedataListing = TypedDict('ModelPokedataListing', {
     'custom_title': NotRequired[str],
     'grade': NotRequired[float],
     'grade_label': NotRequired[str],
+    'has_active_accepted_offer': NotRequired[bool],
     'id': NotRequired[str],
     'image_urls': NotRequired[list[str]],
+    'marketplace_id': NotRequired[str],
     'notes': NotRequired[str],
+    'reservation_expires_at': NotRequired[str],
+    'reservation_seconds_remaining': NotRequired[int],
     'reserved': NotRequired[bool],
+    'reserved_at': NotRequired[str],
+    'reserved_by_user_id': NotRequired[str],
+    'reserved_payment_intent_id': NotRequired[str],
     'seller_handle': NotRequired[str],
+    'seller_id': NotRequired[str],
+    'seller_marketplace_restricted': NotRequired[bool],
     'seller_rating': NotRequired[float],
     'seller_review_count': NotRequired[int],
     'shipping_price': NotRequired[float],
+    'show_market_price': NotRequired[bool],
     'sold_at': NotRequired[str],
     'status': NotRequired[str],
     'title': NotRequired[str],
@@ -72153,7 +72510,9 @@ ModelPokedataMarketplaceSearchResponse = TypedDict('ModelPokedataMarketplaceSear
 ModelPokedataPortfolioCard = TypedDict('ModelPokedataPortfolioCard', {
     'card_id': NotRequired[int],
     'cost_basis': NotRequired[float],
+    'date_modified': NotRequired[str],
     'grade': NotRequired[float],
+    'holding_id': NotRequired[int],
     'image_url': NotRequired[str],
     'language': NotRequired[str],
     'market_value': NotRequired[float],
@@ -72163,19 +72522,24 @@ ModelPokedataPortfolioCard = TypedDict('ModelPokedataPortfolioCard', {
     'secret': NotRequired[bool],
     'set_id': NotRequired[int],
     'set_name': NotRequired[str],
+    'tcg': NotRequired[str],
 }, total=False)
 
 ModelPokedataPortfolioDetail = TypedDict('ModelPokedataPortfolioDetail', {
+    'contest': NotRequired[dict[str, Any]],
     'cost_basis': NotRequired[float],
     'description': NotRequired[str],
     'hide_prices': NotRequired[bool],
     'market_value': NotRequired[float],
     'name': NotRequired[str],
     'portfolio_id': NotRequired[str],
+    'show_realized_gain': NotRequired[bool],
 }, total=False)
 
 ModelPokedataPortfolioProduct = TypedDict('ModelPokedataPortfolioProduct', {
     'cost_basis': NotRequired[float],
+    'date_modified': NotRequired[str],
+    'holding_id': NotRequired[int],
     'image_url': NotRequired[str],
     'language': NotRequired[str],
     'market_value': NotRequired[float],
@@ -72185,6 +72549,7 @@ ModelPokedataPortfolioProduct = TypedDict('ModelPokedataPortfolioProduct', {
     'release_date': NotRequired[str],
     'set_id': NotRequired[int],
     'set_name': NotRequired[str],
+    'tcg': NotRequired[str],
     'type': NotRequired[str],
 }, total=False)
 
@@ -72207,13 +72572,16 @@ ModelPokedataPortfolioSummary = TypedDict('ModelPokedataPortfolioSummary', {
     'handle': NotRequired[str],
     'hide_prices': NotRequired[bool],
     'image_urls': NotRequired[list[str]],
+    'indexed_at': NotRequired[str],
     'like_count': NotRequired[int],
     'market_value': NotRequired[float],
     'name': NotRequired[str],
     'portfolio_id': NotRequired[str],
+    'portfolio_uuid': NotRequired[str],
     'product_count': NotRequired[int],
     'profit_loss': NotRequired[float],
     'profit_loss_percent': NotRequired[float],
+    'source_updated_at': NotRequired[str],
     'updated_at': NotRequired[str],
     'url': NotRequired[str],
     'view_count': NotRequired[int],
@@ -72378,12 +72746,16 @@ ModelPokedataSetsResponse = TypedDict('ModelPokedataSetsResponse', {
 }, total=False)
 
 ModelPokedataSoldListing = TypedDict('ModelPokedataSoldListing', {
+    'card_id': NotRequired[int],
     'date_sold': NotRequired[str],
     'grade': NotRequired[ModelPokedataStatSource],
     'id': NotRequired[int],
     'item_id': NotRequired[str],
     'marketplace': NotRequired[str],
     'num_bids': NotRequired[int],
+    'product_id': NotRequired[int],
+    'seller_handle': NotRequired[str],
+    'set_id': NotRequired[int],
     'sold_price': NotRequired[float],
     'title': NotRequired[str],
 }, total=False)
@@ -72432,7 +72804,10 @@ ModelPokedataTcg = TypedDict('ModelPokedataTcg', {
 }, total=False)
 
 ModelPokedataTcgplayerSale = TypedDict('ModelPokedataTcgplayerSale', {
+    'created_at': NotRequired[str],
     'date': NotRequired[str],
+    'id': NotRequired[int],
+    'product_id': NotRequired[int],
     'sold_price': NotRequired[float],
 }, total=False)
 
@@ -72556,6 +72931,7 @@ ModelPoketraceCard = TypedDict('ModelPoketraceCard', {
     'last_updated': NotRequired[str],
     'market': NotRequired[str],
     'name': NotRequired[str],
+    'population': NotRequired[ModelPoketracePopulation],
     'price_history': NotRequired[dict[str, list[ModelPoketraceHistoryPoint]]],
     'prices': NotRequired[dict[str, ModelPoketraceSourcePrice]],
     'product_family': NotRequired[str],
@@ -72654,8 +73030,18 @@ ModelPoketraceGradedTop = TypedDict('ModelPoketraceGradedTop', {
     'trend': NotRequired[str],
 }, total=False)
 
+ModelPoketraceHistoryLanguagePoint = TypedDict('ModelPoketraceHistoryLanguagePoint', {
+    'approx_sale_count': NotRequired[bool],
+    'price': NotRequired[float],
+    'sale_count': NotRequired[int],
+}, total=False)
+
 ModelPoketraceHistoryPoint = TypedDict('ModelPoketraceHistoryPoint', {
     'date': NotRequired[str],
+    'languages': NotRequired[dict[str, ModelPoketraceHistoryLanguagePoint]],
+    'median_30d': NotRequired[float],
+    'median_3d': NotRequired[float],
+    'median_7d': NotRequired[float],
     'price': NotRequired[float],
 }, total=False)
 
@@ -72663,6 +73049,19 @@ ModelPoketracePagination = TypedDict('ModelPoketracePagination', {
     'count': NotRequired[int],
     'has_more': NotRequired[bool],
     'next_cursor': NotRequired[str],
+}, total=False)
+
+ModelPoketracePopulation = TypedDict('ModelPoketracePopulation', {
+    'gem_rate': NotRequired[float],
+    'grades': NotRequired[list[ModelPoketracePopulationGrade]],
+    'total': NotRequired[int],
+    'updated_at': NotRequired[str],
+}, total=False)
+
+ModelPoketracePopulationGrade = TypedDict('ModelPoketracePopulationGrade', {
+    'count': NotRequired[int],
+    'grade': NotRequired[str],
+    'qualified': NotRequired[int],
 }, total=False)
 
 ModelPoketraceSetFacet = TypedDict('ModelPoketraceSetFacet', {
@@ -72685,11 +73084,19 @@ ModelPoketraceSourcePrice = TypedDict('ModelPoketraceSourcePrice', {
     'volatility': NotRequired[str],
 }, total=False)
 
+ModelPoketraceTierLanguagePrice = TypedDict('ModelPoketraceTierLanguagePrice', {
+    'average': NotRequired[float],
+    'high': NotRequired[float],
+    'low': NotRequired[float],
+    'sale_count': NotRequired[int],
+}, total=False)
+
 ModelPoketraceTierPrice = TypedDict('ModelPoketraceTierPrice', {
     'average': NotRequired[float],
     'average_7d': NotRequired[float],
     'confidence': NotRequired[str],
     'high': NotRequired[float],
+    'languages': NotRequired[dict[str, ModelPoketraceTierLanguagePrice]],
     'last_updated': NotRequired[str],
     'low': NotRequired[float],
     'sale_count': NotRequired[int],
@@ -91720,13 +92127,19 @@ ModelSongkickArtistCalendarPage = TypedDict('ModelSongkickArtistCalendarPage', {
 ModelSongkickArtistProfile = TypedDict('ModelSongkickArtistProfile', {
     'biography': NotRequired[ModelSongkickArtistBiography],
     'events': NotRequired[list[dict[str, Any]]],
+    'fans_tracking': NotRequired[int],
     'live_reviews': NotRequired[list[ModelSongkickArtistReview]],
     'more_events_url': NotRequired[str],
     'next_page': NotRequired[int],
+    'past_event_count': NotRequired[int],
     'photos': NotRequired[ModelSongkickMediaPreview],
     'related_artists': NotRequired[list[ModelSongkickArtistRecommendation]],
     'related_events': NotRequired[list[ModelSongkickEventRecommendation]],
     'resource': NotRequired[dict[str, Any]],
+    'stats': NotRequired[ModelSongkickArtistStats],
+    'status': NotRequired[str],
+    'upcoming_event_count': NotRequired[int],
+    'verified': NotRequired[bool],
     'videos': NotRequired[ModelSongkickMediaPreview],
 }, total=False)
 
@@ -91741,6 +92154,26 @@ ModelSongkickArtistReview = TypedDict('ModelSongkickArtistReview', {
     'avatar': NotRequired[ModelSongkickMediaImage],
     'id': NotRequired[str],
     'paragraphs': NotRequired[list[str]],
+}, total=False)
+
+ModelSongkickArtistStatCard = TypedDict('ModelSongkickArtistStatCard', {
+    'kind': NotRequired[str],
+    'rows': NotRequired[list[ModelSongkickArtistStatRow]],
+    'title': NotRequired[str],
+}, total=False)
+
+ModelSongkickArtistStatRow = TypedDict('ModelSongkickArtistStatRow', {
+    'count': NotRequired[int],
+    'current': NotRequired[bool],
+    'image': NotRequired[ModelSongkickMediaImage],
+    'label': NotRequired[str],
+    'rank': NotRequired[int],
+    'url': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
+ModelSongkickArtistStats = TypedDict('ModelSongkickArtistStats', {
+    'cards': NotRequired[list[ModelSongkickArtistStatCard]],
 }, total=False)
 
 ModelSongkickCalendar = TypedDict('ModelSongkickCalendar', {
@@ -91914,6 +92347,7 @@ ModelSongkickMetroCalendarPage = TypedDict('ModelSongkickMetroCalendarPage', {
     'genres': NotRequired[list[str]],
     'next_page': NotRequired[int],
     'periods': NotRequired[list[str]],
+    'popular_tickets': NotRequired[list[ModelSongkickMetroTicketCard]],
     'resource': NotRequired[dict[str, Any]],
     'upcoming_count': NotRequired[int],
 }, total=False)
@@ -91924,6 +92358,18 @@ ModelSongkickMetroEntry = TypedDict('ModelSongkickMetroEntry', {
     'periods': NotRequired[list[str]],
     'slug': NotRequired[str],
     'url': NotRequired[str],
+}, total=False)
+
+ModelSongkickMetroTicketCard = TypedDict('ModelSongkickMetroTicketCard', {
+    'artist': NotRequired[str],
+    'artist_id': NotRequired[str],
+    'artist_url': NotRequired[str],
+    'date': NotRequired[str],
+    'event_id': NotRequired[str],
+    'event_url': NotRequired[str],
+    'image': NotRequired[ModelSongkickMediaImage],
+    'location': NotRequired[str],
+    'venue': NotRequired[str],
 }, total=False)
 
 ModelSongkickSearchHit = TypedDict('ModelSongkickSearchHit', {
@@ -91966,6 +92412,25 @@ ModelSongkickSimilarConcertsPage = TypedDict('ModelSongkickSimilarConcertsPage',
 ModelSongkickSitemapEntry = TypedDict('ModelSongkickSitemapEntry', {
     'last_modified': NotRequired[str],
     'url': NotRequired[str],
+}, total=False)
+
+ModelSongkickVenueFact = TypedDict('ModelSongkickVenueFact', {
+    'label': NotRequired[str],
+    'url': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
+ModelSongkickVenueProfile = TypedDict('ModelSongkickVenueProfile', {
+    'description': NotRequired[str],
+    'events': NotRequired[list[dict[str, Any]]],
+    'facts': NotRequired[list[ModelSongkickVenueFact]],
+    'location': NotRequired[str],
+    'metro_url': NotRequired[str],
+    'next_page': NotRequired[int],
+    'past_concert_count': NotRequired[int],
+    'photos': NotRequired[ModelSongkickMediaPreview],
+    'resource': NotRequired[dict[str, Any]],
+    'upcoming_concert_count': NotRequired[int],
 }, total=False)
 
 ModelSongkickSourceObject = dict[str, Any]
@@ -117950,6 +118415,40 @@ Bo3ValorantLeaderboardParams = TypedDict('Bo3ValorantLeaderboardParams', {
     'limit': NotRequired[int],
 }, total=False)
 
+BoardGameGeekBoardgamegeekBlogResponse = Any
+BoardGameGeekBoardgamegeekBlogParams = TypedDict('BoardGameGeekBoardgamegeekBlogParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+BoardGameGeekBoardgamegeekBlogpostResponse = Any
+BoardGameGeekBoardgamegeekBlogpostParams = TypedDict('BoardGameGeekBoardgamegeekBlogpostParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+BoardGameGeekBoardgamegeekBlogpostsResponse = Any
+BoardGameGeekBoardgamegeekBlogpostsParams = TypedDict('BoardGameGeekBoardgamegeekBlogpostsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'sort': NotRequired[Literal['recent', 'hot']],
+    'bloggerid': NotRequired[int],
+}, total=False)
+
+BoardGameGeekBoardgamegeekBlogsResponse = Any
+BoardGameGeekBoardgamegeekBlogsParams = TypedDict('BoardGameGeekBoardgamegeekBlogsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'sort': NotRequired[Literal['active', 'recent']],
+    'pageid': NotRequired[int],
+}, total=False)
+
 BoardGameGeekBoardgamegeekCardsetsResponse = Any
 BoardGameGeekBoardgamegeekCardsetsParams = TypedDict('BoardGameGeekBoardgamegeekCardsetsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -127134,7 +127633,6 @@ EpicGamesStoreEpicgamesFreePromotionsParams = TypedDict('EpicGamesStoreEpicgames
     '_headers': NotRequired[Mapping[str, str]],
     'locale': NotRequired[str],
     'country': NotRequired[str],
-    'allowCountries': NotRequired[str],
 }, total=False)
 
 EspnAthleteResponse = ModelEspnAthleteResponseDoc
@@ -131658,6 +132156,55 @@ FutGgFutggFc27CatalogParams = TypedDict('FutGgFutggFc27CatalogParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+FutGgFutggFc27CheapestByRatingResponse = ModelFutggResponseDoc
+FutGgFutggFc27CheapestByRatingParams = TypedDict('FutGgFutggFc27CheapestByRatingParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'platform': NotRequired[Literal['ps5', 'pc']],
+    'nation_id': NotRequired[int],
+    'league_id': NotRequired[int],
+    'club_id': NotRequired[int],
+    'rarity_id': NotRequired[int],
+    'rarity_squad_id': NotRequired[list[int]],
+    'excluded_rarity_squad_id': NotRequired[list[int]],
+    'positions': NotRequired[list[Literal['0', '3', '5', '7', '10', '12', '14', '16', '18', '23', '25', '27']]],
+    'foot': NotRequired[list[Literal['1', '2']]],
+    'gender': NotRequired[list[Literal['1', '2']]],
+    'body_types': NotRequired[list[Literal['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']]],
+    'accelerate_types': NotRequired[list[Literal['1', '2', '3']]],
+    'name': NotRequired[str],
+    'skill_moves': NotRequired[list[Literal['1', '2', '3', '4', '5']]],
+    'weak_foot': NotRequired[list[Literal['1', '2', '3', '4', '5']]],
+    'holographic_type': NotRequired[list[Literal['1', '2']]],
+    'show_holographics': NotRequired[Literal['true', 'only']],
+    'overall__gte': NotRequired[int],
+    'overall__lte': NotRequired[int],
+    'grading_score__gte': NotRequired[int],
+    'grading_score__lte': NotRequired[int],
+    'price__gte': NotRequired[int],
+    'price__lte': NotRequired[int],
+    'number_of_positions__gte': NotRequired[int],
+    'number_of_positions__lte': NotRequired[int],
+    'playstyles_count__gte': NotRequired[int],
+    'playstyles_count__lte': NotRequired[int],
+    'playstyles_plus_count__gte': NotRequired[int],
+    'playstyles_plus_count__lte': NotRequired[int],
+    'role_plus_count__gte': NotRequired[int],
+    'role_plus_count__lte': NotRequired[int],
+    'role_plus_plus_count__gte': NotRequired[int],
+    'role_plus_plus_count__lte': NotRequired[int],
+    'pc_price__gte': NotRequired[int],
+    'pc_price__lte': NotRequired[int],
+}, total=False)
+
+FutGgFutggFc27CheapestPricePerRatingResponse = ModelFutggResponseDoc
+FutGgFutggFc27CheapestPricePerRatingParams = TypedDict('FutGgFutggFc27CheapestPricePerRatingParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
 FutGgFutggFc27ChemistryStyleRolesResponse = ModelFutggResponseDoc
 FutGgFutggFc27ChemistryStyleRolesParams = TypedDict('FutGgFutggFc27ChemistryStyleRolesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -131874,6 +132421,21 @@ FutGgFutggFc27PricesParams = TypedDict('FutGgFutggFc27PricesParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'dataset': NotRequired[Literal['player-prices-ps5', 'player-prices-pc', 'player-prices-ps5-dyn', 'player-prices-pc-dyn']],
+}, total=False)
+
+FutGgFutggFc27RecentChangesResponse = ModelFutggResponseDoc
+FutGgFutggFc27RecentChangesParams = TypedDict('FutGgFutggFc27RecentChangesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'page': NotRequired[int],
+}, total=False)
+
+FutGgFutggFc27RushResponse = ModelFutggResponseDoc
+FutGgFutggFc27RushParams = TypedDict('FutGgFutggFc27RushParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
 FutGgFutggFc27SbcCategoriesResponse = ModelFutggResponseDoc
@@ -138649,6 +139211,17 @@ KlookCategoriesParams = TypedDict('KlookCategoriesParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+KlookCitiesResponse = ModelKlookPlacesResponse
+KlookCitiesParams = TypedDict('KlookCitiesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'scope': NotRequired[Literal['city', 'country']],
+    'query': NotRequired[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+}, total=False)
+
 KlookDestinationsResponse = ModelKlookDestinationsResponse
 KlookDestinationsParams = TypedDict('KlookDestinationsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -143579,6 +144152,22 @@ ModrinthProjectDisclosuresParams = TypedDict('ModrinthProjectDisclosuresParams',
     'id': Required[str],
 }, total=False)
 
+ModrinthProjectMembersResponse = ModelModrinthArrayResponseDoc
+ModrinthProjectMembersParams = TypedDict('ModrinthProjectMembersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ModrinthProjectOrganizationResponse = ModelModrinthObjectResponseDoc
+ModrinthProjectOrganizationParams = TypedDict('ModrinthProjectOrganizationParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
 ModrinthProjectVersionsResponse = ModelModrinthArrayResponseDoc
 ModrinthProjectVersionsParams = TypedDict('ModrinthProjectVersionsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -143651,6 +144240,22 @@ ModrinthTagsParams = TypedDict('ModrinthTagsParams', {
     'type': Required[Literal['category', 'loader', 'game_version', 'license', 'donation_platform', 'report_type', 'project_type', 'side_type']],
 }, total=False)
 
+ModrinthTeamMembersResponse = ModelModrinthArrayResponseDoc
+ModrinthTeamMembersParams = TypedDict('ModrinthTeamMembersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ModrinthTeamsResponse = ModelModrinthArrayResponseDoc
+ModrinthTeamsParams = TypedDict('ModrinthTeamsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'ids': Required[str],
+}, total=False)
+
 ModrinthForgeUpdatesResponse = ModelModrinthObjectResponseDoc
 ModrinthForgeUpdatesParams = TypedDict('ModrinthForgeUpdatesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -143658,6 +144263,38 @@ ModrinthForgeUpdatesParams = TypedDict('ModrinthForgeUpdatesParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'id': Required[str],
     'neoforge': NotRequired[Literal['include', 'only']],
+}, total=False)
+
+ModrinthUserResponse = ModelModrinthObjectResponseDoc
+ModrinthUserParams = TypedDict('ModrinthUserParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ModrinthUserCollectionsResponse = ModelModrinthArrayResponseDoc
+ModrinthUserCollectionsParams = TypedDict('ModrinthUserCollectionsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ModrinthUserProjectsResponse = ModelModrinthArrayResponseDoc
+ModrinthUserProjectsParams = TypedDict('ModrinthUserProjectsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ModrinthUsersResponse = ModelModrinthArrayResponseDoc
+ModrinthUsersParams = TypedDict('ModrinthUsersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'ids': Required[str],
 }, total=False)
 
 ModrinthSearchV3Response = ModelModrinthObjectResponseDoc
@@ -168637,6 +169274,10 @@ class Bo3Group:
     def valorant_leaderboard(self, **params: Unpack[Bo3ValorantLeaderboardParams]) -> Bo3ValorantLeaderboardResponse: ...
 
 class BoardGameGeekGroup:
+    def boardgamegeek_blog(self, **params: Unpack[BoardGameGeekBoardgamegeekBlogParams]) -> BoardGameGeekBoardgamegeekBlogResponse: ...
+    def boardgamegeek_blogpost(self, **params: Unpack[BoardGameGeekBoardgamegeekBlogpostParams]) -> BoardGameGeekBoardgamegeekBlogpostResponse: ...
+    def boardgamegeek_blogposts(self, **params: Unpack[BoardGameGeekBoardgamegeekBlogpostsParams]) -> BoardGameGeekBoardgamegeekBlogpostsResponse: ...
+    def boardgamegeek_blogs(self, **params: Unpack[BoardGameGeekBoardgamegeekBlogsParams]) -> BoardGameGeekBoardgamegeekBlogsResponse: ...
     def boardgamegeek_cardsets(self, **params: Unpack[BoardGameGeekBoardgamegeekCardsetsParams]) -> BoardGameGeekBoardgamegeekCardsetsResponse: ...
     def boardgamegeek_entity(self, **params: Unpack[BoardGameGeekBoardgamegeekEntityParams]) -> BoardGameGeekBoardgamegeekEntityResponse: ...
     def boardgamegeek_game(self, **params: Unpack[BoardGameGeekBoardgamegeekGameParams]) -> BoardGameGeekBoardgamegeekGameResponse: ...
@@ -170256,6 +170897,8 @@ class FussballDeGroup:
 class FutGgGroup:
     def futgg_fc27_campaign_squads(self, **params: Unpack[FutGgFutggFc27CampaignSquadsParams]) -> FutGgFutggFc27CampaignSquadsResponse: ...
     def futgg_fc27_catalog(self, **params: Unpack[FutGgFutggFc27CatalogParams]) -> FutGgFutggFc27CatalogResponse: ...
+    def futgg_fc27_cheapest_by_rating(self, **params: Unpack[FutGgFutggFc27CheapestByRatingParams]) -> FutGgFutggFc27CheapestByRatingResponse: ...
+    def futgg_fc27_cheapest_price_per_rating(self, **params: Unpack[FutGgFutggFc27CheapestPricePerRatingParams]) -> FutGgFutggFc27CheapestPricePerRatingResponse: ...
     def futgg_fc27_chemistry_style_roles(self, **params: Unpack[FutGgFutggFc27ChemistryStyleRolesParams]) -> FutGgFutggFc27ChemistryStyleRolesResponse: ...
     def futgg_fc27_definitions(self, **params: Unpack[FutGgFutggFc27DefinitionsParams]) -> FutGgFutggFc27DefinitionsResponse: ...
     def futgg_fc27_evolutions(self, **params: Unpack[FutGgFutggFc27EvolutionsParams]) -> FutGgFutggFc27EvolutionsResponse: ...
@@ -170277,6 +170920,8 @@ class FutGgGroup:
     def futgg_fc27_price_index(self, **params: Unpack[FutGgFutggFc27PriceIndexParams]) -> FutGgFutggFc27PriceIndexResponse: ...
     def futgg_fc27_price_range_changes(self, **params: Unpack[FutGgFutggFc27PriceRangeChangesParams]) -> FutGgFutggFc27PriceRangeChangesResponse: ...
     def futgg_fc27_prices(self, **params: Unpack[FutGgFutggFc27PricesParams]) -> FutGgFutggFc27PricesResponse: ...
+    def futgg_fc27_recent_changes(self, **params: Unpack[FutGgFutggFc27RecentChangesParams]) -> FutGgFutggFc27RecentChangesResponse: ...
+    def futgg_fc27_rush(self, **params: Unpack[FutGgFutggFc27RushParams]) -> FutGgFutggFc27RushResponse: ...
     def futgg_fc27_sbc_categories(self, **params: Unpack[FutGgFutggFc27SbcCategoriesParams]) -> FutGgFutggFc27SbcCategoriesResponse: ...
     def futgg_fc27_sbc_sets(self, **params: Unpack[FutGgFutggFc27SbcSetsParams]) -> FutGgFutggFc27SbcSetsResponse: ...
     def futgg_fc27_sbc_set_by_challenge(self, **params: Unpack[FutGgFutggFc27SbcSetByChallengeParams]) -> FutGgFutggFc27SbcSetByChallengeResponse: ...
@@ -171152,6 +171797,7 @@ class KlookGroup:
     def attractions_search(self, **params: Unpack[KlookAttractionsSearchParams]) -> KlookAttractionsSearchResponse: ...
     def attractions_suggest(self, **params: Unpack[KlookAttractionsSuggestParams]) -> KlookAttractionsSuggestResponse: ...
     def categories(self, **params: Unpack[KlookCategoriesParams]) -> KlookCategoriesResponse: ...
+    def cities(self, **params: Unpack[KlookCitiesParams]) -> KlookCitiesResponse: ...
     def destinations(self, **params: Unpack[KlookDestinationsParams]) -> KlookDestinationsResponse: ...
     def hot(self, **params: Unpack[KlookHotParams]) -> KlookHotResponse: ...
     def interests(self, **params: Unpack[KlookInterestsParams]) -> KlookInterestsResponse: ...
@@ -171702,6 +172348,8 @@ class ModrinthGroup:
     def check_project(self, **params: Unpack[ModrinthCheckProjectParams]) -> ModrinthCheckProjectResponse: ...
     def dependencies(self, **params: Unpack[ModrinthDependenciesParams]) -> ModrinthDependenciesResponse: ...
     def project_disclosures(self, **params: Unpack[ModrinthProjectDisclosuresParams]) -> ModrinthProjectDisclosuresResponse: ...
+    def project_members(self, **params: Unpack[ModrinthProjectMembersParams]) -> ModrinthProjectMembersResponse: ...
+    def project_organization(self, **params: Unpack[ModrinthProjectOrganizationParams]) -> ModrinthProjectOrganizationResponse: ...
     def project_versions(self, **params: Unpack[ModrinthProjectVersionsParams]) -> ModrinthProjectVersionsResponse: ...
     def project_version(self, **params: Unpack[ModrinthProjectVersionParams]) -> ModrinthProjectVersionResponse: ...
     def projects(self, **params: Unpack[ModrinthProjectsParams]) -> ModrinthProjectsResponse: ...
@@ -171710,7 +172358,13 @@ class ModrinthGroup:
     def statistics(self, **params: Unpack[ModrinthStatisticsParams]) -> ModrinthStatisticsResponse: ...
     def license(self, **params: Unpack[ModrinthLicenseParams]) -> ModrinthLicenseResponse: ...
     def tags(self, **params: Unpack[ModrinthTagsParams]) -> ModrinthTagsResponse: ...
+    def team_members(self, **params: Unpack[ModrinthTeamMembersParams]) -> ModrinthTeamMembersResponse: ...
+    def teams(self, **params: Unpack[ModrinthTeamsParams]) -> ModrinthTeamsResponse: ...
     def forge_updates(self, **params: Unpack[ModrinthForgeUpdatesParams]) -> ModrinthForgeUpdatesResponse: ...
+    def user(self, **params: Unpack[ModrinthUserParams]) -> ModrinthUserResponse: ...
+    def user_collections(self, **params: Unpack[ModrinthUserCollectionsParams]) -> ModrinthUserCollectionsResponse: ...
+    def user_projects(self, **params: Unpack[ModrinthUserProjectsParams]) -> ModrinthUserProjectsResponse: ...
+    def users(self, **params: Unpack[ModrinthUsersParams]) -> ModrinthUsersResponse: ...
     def search_v3(self, **params: Unpack[ModrinthSearchV3Params]) -> ModrinthSearchV3Response: ...
     def search_v3_body(self, **params: Unpack[ModrinthSearchV3BodyParams]) -> ModrinthSearchV3BodyResponse: ...
     def search_v3_options(self, **params: Unpack[ModrinthSearchV3OptionsParams]) -> ModrinthSearchV3OptionsResponse: ...
@@ -175286,6 +175940,10 @@ OperationId = Literal[
     'bo3-tournaments',
     'bo3-transfers',
     'bo3-valorant-leaderboard',
+    'boardgamegeek-blog',
+    'boardgamegeek-blogpost',
+    'boardgamegeek-blogposts',
+    'boardgamegeek-blogs',
     'boardgamegeek-cardsets',
     'boardgamegeek-entity',
     'boardgamegeek-game',
@@ -176638,6 +177296,8 @@ OperationId = Literal[
     'fussballde-top-scorers',
     'futgg-fc27-campaign-squads',
     'futgg-fc27-catalog',
+    'futgg-fc27-cheapest-by-rating',
+    'futgg-fc27-cheapest-price-per-rating',
     'futgg-fc27-chemistry-style-roles',
     'futgg-fc27-definitions',
     'futgg-fc27-evolutions',
@@ -176659,6 +177319,8 @@ OperationId = Literal[
     'futgg-fc27-price-index',
     'futgg-fc27-price-range-changes',
     'futgg-fc27-prices',
+    'futgg-fc27-recent-changes',
+    'futgg-fc27-rush',
     'futgg-fc27-sbc-categories',
     'futgg-fc27-sbc-sets',
     'futgg-fc27-sbc-set-by-challenge',
@@ -177372,6 +178034,7 @@ OperationId = Literal[
     'klook-attractions-search',
     'klook-attractions-suggest',
     'klook-categories',
+    'klook-cities',
     'klook-destinations',
     'klook-hot',
     'klook-interests',
@@ -177836,6 +178499,8 @@ OperationId = Literal[
     'modrinth-check-project',
     'modrinth-dependencies',
     'modrinth-project-disclosures',
+    'modrinth-project-members',
+    'modrinth-project-organization',
     'modrinth-project-versions',
     'modrinth-project-version',
     'modrinth-projects',
@@ -177844,7 +178509,13 @@ OperationId = Literal[
     'modrinth-statistics',
     'modrinth-license',
     'modrinth-tags',
+    'modrinth-team-members',
+    'modrinth-teams',
     'modrinth-forge-updates',
+    'modrinth-user',
+    'modrinth-user-collections',
+    'modrinth-user-projects',
+    'modrinth-users',
     'modrinth-search-v3',
     'modrinth-search-v3-body',
     'modrinth-search-v3-options',
@@ -185930,6 +186601,54 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> Bo3ValorantLeaderboardResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['boardgamegeek-blog'],
+        params: BoardGameGeekBoardgamegeekBlogParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['boardgamegeek-blogpost'],
+        params: BoardGameGeekBoardgamegeekBlogpostParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogpostResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['boardgamegeek-blogposts'],
+        params: BoardGameGeekBoardgamegeekBlogpostsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogpostsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['boardgamegeek-blogs'],
+        params: BoardGameGeekBoardgamegeekBlogsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogsResponse: ...
     @overload
     def operation(
         self,
@@ -202157,6 +202876,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['futgg-fc27-cheapest-by-rating'],
+        params: FutGgFutggFc27CheapestByRatingParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27CheapestByRatingResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['futgg-fc27-cheapest-price-per-rating'],
+        params: FutGgFutggFc27CheapestPricePerRatingParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27CheapestPricePerRatingResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['futgg-fc27-chemistry-style-roles'],
         params: FutGgFutggFc27ChemistryStyleRolesParams = ...,
         *,
@@ -202406,6 +203149,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FutGgFutggFc27PricesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['futgg-fc27-recent-changes'],
+        params: FutGgFutggFc27RecentChangesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27RecentChangesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['futgg-fc27-rush'],
+        params: FutGgFutggFc27RushParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27RushResponse: ...
     @overload
     def operation(
         self,
@@ -210965,6 +211732,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['klook-cities'],
+        params: KlookCitiesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> KlookCitiesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['klook-destinations'],
         params: KlookDestinationsParams = ...,
         *,
@@ -216533,6 +217312,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['modrinth-project-members'],
+        params: ModrinthProjectMembersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthProjectMembersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-project-organization'],
+        params: ModrinthProjectOrganizationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthProjectOrganizationResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['modrinth-project-versions'],
         params: ModrinthProjectVersionsParams,
         *,
@@ -216629,6 +217432,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['modrinth-team-members'],
+        params: ModrinthTeamMembersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthTeamMembersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-teams'],
+        params: ModrinthTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthTeamsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['modrinth-forge-updates'],
         params: ModrinthForgeUpdatesParams,
         *,
@@ -216638,6 +217465,54 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> ModrinthForgeUpdatesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-user'],
+        params: ModrinthUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-user-collections'],
+        params: ModrinthUserCollectionsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserCollectionsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-user-projects'],
+        params: ModrinthUserProjectsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserProjectsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['modrinth-users'],
+        params: ModrinthUsersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUsersResponse: ...
     @overload
     def operation(
         self,
@@ -253037,6 +253912,54 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['boardgamegeek-blog'],
+        params: BoardGameGeekBoardgamegeekBlogParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['boardgamegeek-blogpost'],
+        params: BoardGameGeekBoardgamegeekBlogpostParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogpostResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['boardgamegeek-blogposts'],
+        params: BoardGameGeekBoardgamegeekBlogpostsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogpostsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['boardgamegeek-blogs'],
+        params: BoardGameGeekBoardgamegeekBlogsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardGameGeekBoardgamegeekBlogsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['boardgamegeek-cardsets'],
         params: BoardGameGeekBoardgamegeekCardsetsParams,
         *,
@@ -269261,6 +270184,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['futgg-fc27-cheapest-by-rating'],
+        params: FutGgFutggFc27CheapestByRatingParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27CheapestByRatingResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['futgg-fc27-cheapest-price-per-rating'],
+        params: FutGgFutggFc27CheapestPricePerRatingParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27CheapestPricePerRatingResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['futgg-fc27-chemistry-style-roles'],
         params: FutGgFutggFc27ChemistryStyleRolesParams = ...,
         *,
@@ -269510,6 +270457,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FutGgFutggFc27PricesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['futgg-fc27-recent-changes'],
+        params: FutGgFutggFc27RecentChangesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27RecentChangesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['futgg-fc27-rush'],
+        params: FutGgFutggFc27RushParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FutGgFutggFc27RushResponse: ...
     @overload
     def request(
         self,
@@ -278069,6 +279040,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['klook-cities'],
+        params: KlookCitiesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> KlookCitiesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['klook-destinations'],
         params: KlookDestinationsParams = ...,
         *,
@@ -283637,6 +284620,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['modrinth-project-members'],
+        params: ModrinthProjectMembersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthProjectMembersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-project-organization'],
+        params: ModrinthProjectOrganizationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthProjectOrganizationResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['modrinth-project-versions'],
         params: ModrinthProjectVersionsParams,
         *,
@@ -283733,6 +284740,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['modrinth-team-members'],
+        params: ModrinthTeamMembersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthTeamMembersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-teams'],
+        params: ModrinthTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthTeamsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['modrinth-forge-updates'],
         params: ModrinthForgeUpdatesParams,
         *,
@@ -283742,6 +284773,54 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> ModrinthForgeUpdatesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-user'],
+        params: ModrinthUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-user-collections'],
+        params: ModrinthUserCollectionsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserCollectionsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-user-projects'],
+        params: ModrinthUserProjectsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUserProjectsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['modrinth-users'],
+        params: ModrinthUsersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ModrinthUsersResponse: ...
     @overload
     def request(
         self,
