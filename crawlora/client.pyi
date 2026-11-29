@@ -1355,9 +1355,45 @@ ModelAljazeeraTopicResponseDoc = TypedDict('ModelAljazeeraTopicResponseDoc', {
     'msg': NotRequired[str],
 }, total=False)
 
+ModelAllrecipesAuthorResponse = TypedDict('ModelAllrecipesAuthorResponse', {
+    'bio': NotRequired[list[str]],
+    'content': NotRequired[list[ModelAllrecipesTaxonomyContent]],
+    'description': NotRequired[str],
+    'image_alt': NotRequired[str],
+    'image_credit': NotRequired[str],
+    'image_url': NotRequired[str],
+    'job_title': NotRequired[str],
+    'name': NotRequired[str],
+    'same_as': NotRequired[list[str]],
+    'source_url': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelAllrecipesCategoryIndexResponse = TypedDict('ModelAllrecipesCategoryIndexResponse', {
     'categories': NotRequired[list[ModelAllrecipesTaxonomyLink]],
     'source_url': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipeCallout = TypedDict('ModelAllrecipesRecipeCallout', {
+    'heading': NotRequired[str],
+    'text': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipeDetail = TypedDict('ModelAllrecipesRecipeDetail', {
+    'label': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipeIngredient = TypedDict('ModelAllrecipesRecipeIngredient', {
+    'name': NotRequired[str],
+    'nutritionix_id': NotRequired[str],
+    'quantity': NotRequired[str],
+    'unit': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipeLink = TypedDict('ModelAllrecipesRecipeLink', {
+    'name': NotRequired[str],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelAllrecipesRecipeNutrition = TypedDict('ModelAllrecipesRecipeNutrition', {
@@ -1373,32 +1409,104 @@ ModelAllrecipesRecipeNutrition = TypedDict('ModelAllrecipesRecipeNutrition', {
     'unsaturated_fat_content': NotRequired[str],
 }, total=False)
 
+ModelAllrecipesRecipeNutritionLabel = TypedDict('ModelAllrecipesRecipeNutritionLabel', {
+    'calories': NotRequired[str],
+    'rows': NotRequired[list[ModelAllrecipesRecipeNutritionRow]],
+    'servings_per_recipe': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipeNutritionRow = TypedDict('ModelAllrecipesRecipeNutritionRow', {
+    'amount': NotRequired[str],
+    'daily_value': NotRequired[str],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipePerson = TypedDict('ModelAllrecipesRecipePerson', {
+    'name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesRecipePhoto = TypedDict('ModelAllrecipesRecipePhoto', {
+    'alt': NotRequired[str],
+    'credit': NotRequired[str],
+    'height': NotRequired[int],
+    'image_url': NotRequired[str],
+    'width': NotRequired[int],
+}, total=False)
+
 ModelAllrecipesRecipeRating = TypedDict('ModelAllrecipesRecipeRating', {
     'average': NotRequired[float],
     'count': NotRequired[int],
 }, total=False)
 
+ModelAllrecipesRecipeRelated = TypedDict('ModelAllrecipesRecipeRelated', {
+    'description': NotRequired[str],
+    'doc_id': NotRequired[int],
+    'image_alt': NotRequired[str],
+    'image_url': NotRequired[str],
+    'rating': NotRequired[float],
+    'ratings_count': NotRequired[int],
+    'recipe_url': NotRequired[str],
+    'section': NotRequired[str],
+    'time': NotRequired[str],
+    'title': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelAllrecipesRecipeResponse = TypedDict('ModelAllrecipesRecipeResponse', {
     'author': NotRequired[str],
     'author_url': NotRequired[str],
+    'authors': NotRequired[list[ModelAllrecipesRecipePerson]],
+    'breadcrumbs': NotRequired[list[ModelAllrecipesRecipeLink]],
+    'callouts': NotRequired[list[ModelAllrecipesRecipeCallout]],
     'category': NotRequired[list[str]],
     'cook_time_minutes': NotRequired[int],
     'cuisine': NotRequired[list[str]],
     'description': NotRequired[str],
+    'details': NotRequired[list[ModelAllrecipesRecipeDetail]],
+    'doc_id': NotRequired[int],
+    'image_credit': NotRequired[str],
+    'image_height': NotRequired[int],
     'image_url': NotRequired[str],
+    'image_width': NotRequired[int],
+    'ingredient_items': NotRequired[list[ModelAllrecipesRecipeIngredient]],
     'ingredients': NotRequired[list[str]],
     'instructions': NotRequired[list[str]],
+    'intro': NotRequired[list[ModelAllrecipesRecipeSection]],
+    'keywords': NotRequired[list[str]],
     'nutrition': NotRequired[ModelAllrecipesRecipeNutrition],
+    'nutrition_label': NotRequired[ModelAllrecipesRecipeNutritionLabel],
+    'photo_count': NotRequired[int],
+    'photos': NotRequired[list[ModelAllrecipesRecipePhoto]],
     'prep_time_minutes': NotRequired[int],
     'published_at': NotRequired[str],
+    'publisher': NotRequired[ModelAllrecipesRecipePerson],
     'rating': NotRequired[ModelAllrecipesRecipeRating],
+    'related': NotRequired[list[ModelAllrecipesRecipeRelated]],
+    'review_count': NotRequired[int],
+    'reviewed_by': NotRequired[list[ModelAllrecipesRecipePerson]],
+    'reviews': NotRequired[list[ModelAllrecipesRecipeSampleReview]],
     'servings': NotRequired[str],
     'steps': NotRequired[list[ModelAllrecipesRecipeStep]],
+    'subheading': NotRequired[str],
     'title': NotRequired[str],
     'total_time_minutes': NotRequired[int],
     'updated_at': NotRequired[str],
     'url': NotRequired[str],
     'video': NotRequired[ModelAllrecipesRecipeVideo],
+    'yield': NotRequired[list[str]],
+}, total=False)
+
+ModelAllrecipesRecipeSampleReview = TypedDict('ModelAllrecipesRecipeSampleReview', {
+    'author': NotRequired[str],
+    'body': NotRequired[str],
+    'published_at': NotRequired[str],
+    'rating': NotRequired[int],
+}, total=False)
+
+ModelAllrecipesRecipeSection = TypedDict('ModelAllrecipesRecipeSection', {
+    'heading': NotRequired[str],
+    'paragraphs': NotRequired[list[str]],
 }, total=False)
 
 ModelAllrecipesRecipeStep = TypedDict('ModelAllrecipesRecipeStep', {
@@ -1407,28 +1515,90 @@ ModelAllrecipesRecipeStep = TypedDict('ModelAllrecipesRecipeStep', {
 }, total=False)
 
 ModelAllrecipesRecipeVideo = TypedDict('ModelAllrecipesRecipeVideo', {
+    'description': NotRequired[str],
     'duration_seconds': NotRequired[int],
+    'name': NotRequired[str],
     'thumbnail_url': NotRequired[str],
+    'uploaded_at': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesReview = TypedDict('ModelAllrecipesReview', {
+    'author': NotRequired[str],
+    'badges': NotRequired[list[dict[str, Any]]],
+    'chips': NotRequired[list[str]],
+    'created_at': NotRequired[str],
+    'created_ms': NotRequired[int],
+    'edited_at': NotRequired[str],
+    'helpful_count': NotRequired[int],
+    'html': NotRequired[str],
+    'id': NotRequired[str],
+    'photos': NotRequired[list[ModelAllrecipesReviewPhoto]],
+    'profile_url': NotRequired[str],
+    'rating': NotRequired[int],
+    'reply_count': NotRequired[int],
+    'text': NotRequired[str],
+    'user_id_suffix': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesReviewPhoto = TypedDict('ModelAllrecipesReviewPhoto', {
+    'height': NotRequired[int],
+    'mime_type': NotRequired[str],
+    'url': NotRequired[str],
+    'width': NotRequired[int],
+}, total=False)
+
+ModelAllrecipesReviewsResponse = TypedDict('ModelAllrecipesReviewsResponse', {
+    'doc_id': NotRequired[int],
+    'limit': NotRequired[int],
+    'next_cursor': NotRequired[str],
+    'recipe_url': NotRequired[str],
+    'reviews': NotRequired[list[ModelAllrecipesReview]],
+    'sort': NotRequired[str],
+    'source_url': NotRequired[str],
+    'stars': NotRequired[list[int]],
+    'total': NotRequired[int],
+    'with_photo': NotRequired[bool],
+}, total=False)
+
+ModelAllrecipesSearchArticle = TypedDict('ModelAllrecipesSearchArticle', {
+    'doc_id': NotRequired[int],
+    'image_alt': NotRequired[str],
+    'image_url': NotRequired[str],
+    'tag': NotRequired[str],
+    'title': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelAllrecipesSearchResponse = TypedDict('ModelAllrecipesSearchResponse', {
+    'articles': NotRequired[list[ModelAllrecipesSearchArticle]],
+    'next_offset': NotRequired[int],
+    'offset': NotRequired[int],
     'query': NotRequired[str],
     'results': NotRequired[list[ModelAllrecipesSearchResult]],
     'source_url': NotRequired[str],
 }, total=False)
 
 ModelAllrecipesSearchResult = TypedDict('ModelAllrecipesSearchResult', {
+    'doc_id': NotRequired[int],
     'id': NotRequired[str],
+    'image_alt': NotRequired[str],
     'image_url': NotRequired[str],
+    'rating': NotRequired[float],
     'ratings_count': NotRequired[int],
+    'tag': NotRequired[str],
     'title': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelAllrecipesTaxonomyContent = TypedDict('ModelAllrecipesTaxonomyContent', {
+    'doc_id': NotRequired[int],
+    'image_alt': NotRequired[str],
     'image_url': NotRequired[str],
+    'rating': NotRequired[float],
+    'ratings_count': NotRequired[int],
     'recipe_url': NotRequired[str],
+    'tag': NotRequired[str],
     'title': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
@@ -1449,6 +1619,12 @@ ModelAllrecipesTaxonomyResponse = TypedDict('ModelAllrecipesTaxonomyResponse', {
     'url': NotRequired[str],
 }, total=False)
 
+ModelAllrecipesAuthorResponseDoc = TypedDict('ModelAllrecipesAuthorResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelAllrecipesAuthorResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelAllrecipesCategoriesResponseDoc = TypedDict('ModelAllrecipesCategoriesResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelAllrecipesCategoryIndexResponse],
@@ -1464,6 +1640,12 @@ ModelAllrecipesCuisinesResponseDoc = TypedDict('ModelAllrecipesCuisinesResponseD
 ModelAllrecipesRecipeResponseDoc = TypedDict('ModelAllrecipesRecipeResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelAllrecipesRecipeResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelAllrecipesReviewsResponseDoc = TypedDict('ModelAllrecipesReviewsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelAllrecipesReviewsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -24223,6 +24405,7 @@ ModelDiscordApp = TypedDict('ModelDiscordApp', {
     'is_discoverable': NotRequired[bool],
     'is_monetized': NotRequired[bool],
     'is_verified': NotRequired[bool],
+    'linked_games': NotRequired[list[dict[str, Any]]],
     'max_participants': NotRequired[int],
     'name': NotRequired[str],
     'primary_sku': NotRequired[dict[str, Any]],
@@ -24282,6 +24465,40 @@ ModelDiscordAppCategory = TypedDict('ModelDiscordAppCategory', {
 ModelDiscordAppCategoryCount = TypedDict('ModelDiscordAppCategoryCount', {
     'category_id': NotRequired[int],
     'count': NotRequired[int],
+}, total=False)
+
+ModelDiscordAppCollection = TypedDict('ModelDiscordAppCollection', {
+    'active_state': NotRequired[int],
+    'description': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'flags': NotRequired[int],
+    'id': NotRequired[str],
+    'items': NotRequired[list[ModelDiscordAppCollectionItem]],
+    'platforms': NotRequired[int],
+    'position': NotRequired[int],
+    'surface': NotRequired[int],
+    'surface_name': NotRequired[str],
+    'title': NotRequired[str],
+    'type': NotRequired[int],
+}, total=False)
+
+ModelDiscordAppCollectionItem = TypedDict('ModelDiscordAppCollectionItem', {
+    'application': NotRequired[ModelDiscordApp],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'flags': NotRequired[int],
+    'id': NotRequired[str],
+    'image_hash': NotRequired[str],
+    'position': NotRequired[int],
+    'type': NotRequired[int],
+}, total=False)
+
+ModelDiscordAppCollectionsResponse = TypedDict('ModelDiscordAppCollectionsResponse', {
+    'collections': NotRequired[list[ModelDiscordAppCollection]],
+    'locale': NotRequired[str],
+    'platform': NotRequired[int],
+    'surface': NotRequired[int],
+    'surface_name': NotRequired[str],
+    'total': NotRequired[int],
 }, total=False)
 
 ModelDiscordAppDirectoryCategory = TypedDict('ModelDiscordAppDirectoryCategory', {
@@ -24368,26 +24585,44 @@ ModelDiscordAppsResponse = TypedDict('ModelDiscordAppsResponse', {
 }, total=False)
 
 ModelDiscordChannel = TypedDict('ModelDiscordChannel', {
+    'extra_fields': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'name': NotRequired[str],
     'type': NotRequired[int],
     'type_name': NotRequired[str],
 }, total=False)
 
+ModelDiscordDirectoryCategoryCount = TypedDict('ModelDiscordDirectoryCategoryCount', {
+    'id': NotRequired[int],
+    'name': NotRequired[str],
+    'server_count': NotRequired[int],
+}, total=False)
+
 ModelDiscordDirectoryServer = TypedDict('ModelDiscordDirectoryServer', {
+    'banner': NotRequired[str],
+    'banner_url': NotRequired[str],
     'description': NotRequired[str],
+    'discovery_splash': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'features': NotRequired[list[str]],
     'guild_id': NotRequired[str],
     'icon_url': NotRequired[str],
+    'is_partnered': NotRequired[bool],
+    'is_verified': NotRequired[bool],
     'member_count': NotRequired[int],
     'name': NotRequired[str],
     'online_count': NotRequired[int],
     'position': NotRequired[int],
+    'preferred_locale': NotRequired[str],
+    'splash_url': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelDiscordGuild = TypedDict('ModelDiscordGuild', {
     'banner_url': NotRequired[str],
     'description': NotRequired[str],
+    'discovery_splash_url': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
     'features': NotRequired[list[str]],
     'icon_url': NotRequired[str],
     'id': NotRequired[str],
@@ -24410,8 +24645,12 @@ ModelDiscordInvite = TypedDict('ModelDiscordInvite', {
     'channel': NotRequired[ModelDiscordChannel],
     'code': NotRequired[str],
     'expires_at': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
     'flags': NotRequired[int],
     'guild': NotRequired[ModelDiscordGuild],
+    'guild_id': NotRequired[str],
+    'id': NotRequired[str],
+    'profile': NotRequired[dict[str, Any]],
     'type': NotRequired[int],
     'type_name': NotRequired[str],
     'url': NotRequired[str],
@@ -24423,32 +24662,50 @@ ModelDiscordInviteResponse = TypedDict('ModelDiscordInviteResponse', {
 
 ModelDiscordReasonToJoin = TypedDict('ModelDiscordReasonToJoin', {
     'emoji': NotRequired[str],
+    'emoji_id': NotRequired[str],
     'reason': NotRequired[str],
 }, total=False)
 
 ModelDiscordServer = TypedDict('ModelDiscordServer', {
     'about': NotRequired[str],
+    'announcement_channels': NotRequired[list[dict[str, Any]]],
     'approximate_member_count': NotRequired[int],
     'approximate_presence_count': NotRequired[int],
+    'auto_published': NotRequired[bool],
+    'auto_removed': NotRequired[bool],
     'banner_url': NotRequired[str],
+    'categories': NotRequired[list[ModelDiscordServerCategory]],
     'category_ids': NotRequired[list[int]],
+    'content_type': NotRequired[str],
     'created_at': NotRequired[str],
     'description': NotRequired[str],
     'discovery_splash_url': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
     'features': NotRequired[list[str]],
     'icon_url': NotRequired[str],
     'id': NotRequired[str],
+    'is_published': NotRequired[bool],
     'keywords': NotRequired[list[str]],
     'name': NotRequired[str],
+    'nsfw_properties': NotRequired[dict[str, Any]],
+    'page_type': NotRequired[str],
+    'parent_id': NotRequired[str],
     'preferred_locale': NotRequired[str],
     'premium_subscription_count': NotRequired[int],
     'primary_category_id': NotRequired[int],
     'primary_category_name': NotRequired[str],
     'reasons_to_join': NotRequired[list[ModelDiscordReasonToJoin]],
+    'seo': NotRequired[dict[str, Any]],
     'social_links': NotRequired[list[str]],
     'splash_url': NotRequired[str],
     'url': NotRequired[str],
     'vanity_url_code': NotRequired[str],
+}, total=False)
+
+ModelDiscordServerCategory = TypedDict('ModelDiscordServerCategory', {
+    'id': NotRequired[int],
+    'name': NotRequired[str],
+    'primary': NotRequired[bool],
 }, total=False)
 
 ModelDiscordServerResponse = TypedDict('ModelDiscordServerResponse', {
@@ -24457,11 +24714,60 @@ ModelDiscordServerResponse = TypedDict('ModelDiscordServerResponse', {
 
 ModelDiscordServersResponse = TypedDict('ModelDiscordServersResponse', {
     'category': NotRequired[str],
+    'category_counts': NotRequired[list[ModelDiscordDirectoryCategoryCount]],
     'next_offset': NotRequired[int],
     'offset': NotRequired[int],
     'query': NotRequired[str],
     'servers': NotRequired[list[ModelDiscordDirectoryServer]],
     'total': NotRequired[int],
+}, total=False)
+
+ModelDiscordTemplate = TypedDict('ModelDiscordTemplate', {
+    'code': NotRequired[str],
+    'created_at': NotRequired[str],
+    'creator': NotRequired[dict[str, Any]],
+    'creator_id': NotRequired[str],
+    'description': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'is_dirty': NotRequired[bool],
+    'name': NotRequired[str],
+    'serialized_source_guild': NotRequired[dict[str, Any]],
+    'source_guild_id': NotRequired[str],
+    'updated_at': NotRequired[str],
+    'url': NotRequired[str],
+    'usage_count': NotRequired[int],
+}, total=False)
+
+ModelDiscordTemplateResponse = TypedDict('ModelDiscordTemplateResponse', {
+    'template': NotRequired[ModelDiscordTemplate],
+}, total=False)
+
+ModelDiscordWidgetChannel = TypedDict('ModelDiscordWidgetChannel', {
+    'extra_fields': NotRequired[dict[str, Any]],
+    'id': NotRequired[str],
+    'name': NotRequired[str],
+    'position': NotRequired[int],
+}, total=False)
+
+ModelDiscordWidgetMember = TypedDict('ModelDiscordWidgetMember', {
+    'activity': NotRequired[dict[str, Any]],
+    'avatar': NotRequired[str],
+    'avatar_url': NotRequired[str],
+    'discriminator': NotRequired[str],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'id': NotRequired[str],
+    'status': NotRequired[str],
+    'username': NotRequired[str],
+}, total=False)
+
+ModelDiscordWidgetResponse = TypedDict('ModelDiscordWidgetResponse', {
+    'channels': NotRequired[list[ModelDiscordWidgetChannel]],
+    'extra_fields': NotRequired[dict[str, Any]],
+    'id': NotRequired[str],
+    'instant_invite': NotRequired[str],
+    'members': NotRequired[list[ModelDiscordWidgetMember]],
+    'name': NotRequired[str],
+    'presence_count': NotRequired[int],
 }, total=False)
 
 ModelDollartreeBlogArticleResponse = TypedDict('ModelDollartreeBlogArticleResponse', {
@@ -46633,6 +46939,8 @@ ModelHealthgradesSuggestionsResponseDoc = TypedDict('ModelHealthgradesSuggestion
 }, total=False)
 
 ModelHearthstoneCardFiltersResponse = TypedDict('ModelHearthstoneCardFiltersResponse', {
+    'card_api_settings': NotRequired[dict[str, Any]],
+    'config_values': NotRequired[dict[str, Any]],
     'filters': NotRequired[dict[str, Any]],
     'query_options': NotRequired[dict[str, list[str]]],
     'sort_groups': NotRequired[list[str]],
@@ -55983,6 +56291,31 @@ ModelLimitlessArchetypeShare = TypedDict('ModelLimitlessArchetypeShare', {
     'variant_id': NotRequired[str],
 }, total=False)
 
+ModelLimitlessAverageCard = TypedDict('ModelLimitlessAverageCard', {
+    'avg_count': NotRequired[float],
+    'id': NotRequired[str],
+    'lang': NotRequired[str],
+    'name': NotRequired[str],
+    'number': NotRequired[str],
+    'price_eur': NotRequired[float],
+    'price_usd': NotRequired[float],
+    'set': NotRequired[str],
+    'set_name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessAverageCardSection = TypedDict('ModelLimitlessAverageCardSection', {
+    'avg_count': NotRequired[float],
+    'cards': NotRequired[list[ModelLimitlessAverageCard]],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelLimitlessAverageChoice = TypedDict('ModelLimitlessAverageChoice', {
+    'decklists': NotRequired[int],
+    'label': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
 ModelLimitlessCardAbility = TypedDict('ModelLimitlessCardAbility', {
     'effect': NotRequired[str],
     'name': NotRequired[str],
@@ -55993,6 +56326,59 @@ ModelLimitlessCardAttack = TypedDict('ModelLimitlessCardAttack', {
     'damage': NotRequired[str],
     'effect': NotRequired[str],
     'name': NotRequired[str],
+}, total=False)
+
+ModelLimitlessCardDecklistRef = TypedDict('ModelLimitlessCardDecklistRef', {
+    'decklist_id': NotRequired[str],
+    'decklist_url': NotRequired[str],
+    'icons': NotRequired[list[str]],
+    'placing': NotRequired[int],
+    'title': NotRequired[str],
+    'tournament': NotRequired[ModelLimitlessTournamentRef],
+}, total=False)
+
+ModelLimitlessCardFormatGroup = TypedDict('ModelLimitlessCardFormatGroup', {
+    'formats': NotRequired[list[ModelLimitlessCardLegality]],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelLimitlessCardLegality = TypedDict('ModelLimitlessCardLegality', {
+    'format': NotRequired[str],
+    'legal': NotRequired[bool],
+    'name': NotRequired[str],
+    'status': NotRequired[str],
+}, total=False)
+
+ModelLimitlessCardPageResponse = TypedDict('ModelLimitlessCardPageResponse', {
+    'artist': NotRequired[str],
+    'city_league_decklists_total': NotRequired[int],
+    'city_league_decklists_url': NotRequired[str],
+    'decklists': NotRequired[list[ModelLimitlessCardDecklistRef]],
+    'decklists_total': NotRequired[int],
+    'decklists_url': NotRequired[str],
+    'fetched_at': NotRequired[str],
+    'format_groups': NotRequired[list[ModelLimitlessCardFormatGroup]],
+    'legality': NotRequired[list[ModelLimitlessCardLegality]],
+    'name': NotRequired[str],
+    'number': NotRequired[str],
+    'price_eur': NotRequired[float],
+    'price_usd': NotRequired[float],
+    'prints': NotRequired[list[ModelLimitlessCardPrint]],
+    'regulation_mark': NotRequired[str],
+    'set': NotRequired[str],
+    'source': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessCardPrint = TypedDict('ModelLimitlessCardPrint', {
+    'current': NotRequired[bool],
+    'number': NotRequired[str],
+    'price_eur': NotRequired[float],
+    'price_usd': NotRequired[float],
+    'region': NotRequired[str],
+    'set': NotRequired[str],
+    'set_name': NotRequired[str],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelLimitlessCardResponse = TypedDict('ModelLimitlessCardResponse', {
@@ -56060,6 +56446,28 @@ ModelLimitlessCoreCard = TypedDict('ModelLimitlessCoreCard', {
     'set': NotRequired[str],
     'share_pct': NotRequired[float],
     'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessDeckCardsResponse = TypedDict('ModelLimitlessDeckCardsResponse', {
+    'decklist_count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'format': NotRequired[str],
+    'format_name': NotRequired[str],
+    'formats': NotRequired[list[ModelLimitlessAverageChoice]],
+    'id': NotRequired[int],
+    'label': NotRequired[str],
+    'lang': NotRequired[str],
+    'mode': NotRequired[str],
+    'name': NotRequired[str],
+    'note': NotRequired[str],
+    'price_eur': NotRequired[float],
+    'price_usd': NotRequired[float],
+    'sections': NotRequired[list[ModelLimitlessAverageCardSection]],
+    'total_money_usd': NotRequired[int],
+    'total_points': NotRequired[int],
+    'url': NotRequired[str],
+    'variant': NotRequired[str],
+    'variants': NotRequired[list[ModelLimitlessDeckVariant]],
 }, total=False)
 
 ModelLimitlessDeckPlayer = TypedDict('ModelLimitlessDeckPlayer', {
@@ -56404,6 +56812,28 @@ ModelLimitlessOnlineOrganizer = TypedDict('ModelLimitlessOnlineOrganizer', {
     'name': NotRequired[str],
 }, total=False)
 
+ModelLimitlessOnlineOrganizerRef = TypedDict('ModelLimitlessOnlineOrganizerRef', {
+    'id': NotRequired[int],
+    'name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessOnlineOrganizerResponse = TypedDict('ModelLimitlessOnlineOrganizerResponse', {
+    'completed': NotRequired[list[ModelLimitlessOnlineScheduleRow]],
+    'description': NotRequired[str],
+    'description_html': NotRequired[str],
+    'fetched_at': NotRequired[str],
+    'id': NotRequired[int],
+    'in_progress': NotRequired[list[ModelLimitlessOnlineScheduleRow]],
+    'links': NotRequired[list[str]],
+    'logo_url': NotRequired[str],
+    'name': NotRequired[str],
+    'series': NotRequired[list[ModelLimitlessOnlineSeries]],
+    'socials': NotRequired[list[ModelLimitlessOnlineSocialLink]],
+    'upcoming': NotRequired[list[ModelLimitlessOnlineScheduleRow]],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelLimitlessOnlinePairing = TypedDict('ModelLimitlessOnlinePairing', {
     'bans': NotRequired[dict[str, Any]],
     'games': NotRequired[dict[str, Any]],
@@ -56431,10 +56861,63 @@ ModelLimitlessOnlinePhase = TypedDict('ModelLimitlessOnlinePhase', {
     'type': NotRequired[str],
 }, total=False)
 
+ModelLimitlessOnlinePlatformRef = TypedDict('ModelLimitlessOnlinePlatformRef', {
+    'code': NotRequired[str],
+    'name': NotRequired[str],
+}, total=False)
+
 ModelLimitlessOnlineRecord = TypedDict('ModelLimitlessOnlineRecord', {
     'losses': NotRequired[int],
     'ties': NotRequired[int],
     'wins': NotRequired[int],
+}, total=False)
+
+ModelLimitlessOnlineScheduleResponse = TypedDict('ModelLimitlessOnlineScheduleResponse', {
+    'fetched_at': NotRequired[str],
+    'format': NotRequired[str],
+    'game': NotRequired[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+    'platform': NotRequired[str],
+    'status': NotRequired[str],
+    'time': NotRequired[str],
+    'total_pages': NotRequired[int],
+    'tournaments': NotRequired[list[ModelLimitlessOnlineScheduleRow]],
+    'type': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessOnlineScheduleRow = TypedDict('ModelLimitlessOnlineScheduleRow', {
+    'attributes': NotRequired[dict[str, str]],
+    'capacity': NotRequired[int],
+    'date': NotRequired[str],
+    'format': NotRequired[str],
+    'game': NotRequired[str],
+    'id': NotRequired[str],
+    'in_person': NotRequired[bool],
+    'name': NotRequired[str],
+    'organizer': NotRequired[ModelLimitlessOnlineOrganizerRef],
+    'platform': NotRequired[ModelLimitlessOnlinePlatformRef],
+    'players': NotRequired[int],
+    'register_url': NotRequired[str],
+    'registration_open': NotRequired[bool],
+    'registrations': NotRequired[str],
+    'tags': NotRequired[list[str]],
+    'url': NotRequired[str],
+    'winner': NotRequired[ModelLimitlessOnlineWinnerRef],
+}, total=False)
+
+ModelLimitlessOnlineSeries = TypedDict('ModelLimitlessOnlineSeries', {
+    'name': NotRequired[str],
+    'slug': NotRequired[str],
+    'status': NotRequired[str],
+    'tournaments': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelLimitlessOnlineSocialLink = TypedDict('ModelLimitlessOnlineSocialLink', {
+    'kind': NotRequired[str],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelLimitlessOnlineStanding = TypedDict('ModelLimitlessOnlineStanding', {
@@ -56497,6 +56980,12 @@ ModelLimitlessOnlineTournamentsResponse = TypedDict('ModelLimitlessOnlineTournam
     'organizer_id': NotRequired[int],
     'page': NotRequired[int],
     'tournaments': NotRequired[list[ModelLimitlessOnlineTournamentSummary]],
+}, total=False)
+
+ModelLimitlessOnlineWinnerRef = TypedDict('ModelLimitlessOnlineWinnerRef', {
+    'country': NotRequired[str],
+    'name': NotRequired[str],
+    'username': NotRequired[str],
 }, total=False)
 
 ModelLimitlessPlayerRanking = TypedDict('ModelLimitlessPlayerRanking', {
@@ -56649,6 +57138,31 @@ ModelLimitlessTopCutStats = TypedDict('ModelLimitlessTopCutStats', {
     'total': NotRequired[int],
 }, total=False)
 
+ModelLimitlessTournamentCardsResponse = TypedDict('ModelLimitlessTournamentCardsResponse', {
+    'country': NotRequired[str],
+    'country_name': NotRequired[str],
+    'date': NotRequired[str],
+    'deck': NotRequired[str],
+    'deck_name': NotRequired[str],
+    'decklist_count': NotRequired[int],
+    'decks': NotRequired[list[ModelLimitlessAverageChoice]],
+    'division': NotRequired[str],
+    'divisions': NotRequired[list[str]],
+    'fetched_at': NotRequired[str],
+    'format': NotRequired[ModelLimitlessFormat],
+    'id': NotRequired[int],
+    'label': NotRequired[str],
+    'lang': NotRequired[str],
+    'mode': NotRequired[str],
+    'name': NotRequired[str],
+    'note': NotRequired[str],
+    'players': NotRequired[int],
+    'price_eur': NotRequired[float],
+    'price_usd': NotRequired[float],
+    'sections': NotRequired[list[ModelLimitlessAverageCardSection]],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelLimitlessTournamentDeckStat = TypedDict('ModelLimitlessTournamentDeckStat', {
     'count': NotRequired[int],
     'icons': NotRequired[list[str]],
@@ -56734,6 +57248,12 @@ ModelLimitlessTournamentsResponse = TypedDict('ModelLimitlessTournamentsResponse
     'tournaments': NotRequired[list[ModelLimitlessTournamentSummary]],
 }, total=False)
 
+ModelLimitlessCardPageResponseDoc = TypedDict('ModelLimitlessCardPageResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLimitlessCardPageResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelLimitlessCardResponseDoc = TypedDict('ModelLimitlessCardResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLimitlessCardResponse],
@@ -56743,6 +57263,12 @@ ModelLimitlessCardResponseDoc = TypedDict('ModelLimitlessCardResponseDoc', {
 ModelLimitlessCardsResponseDoc = TypedDict('ModelLimitlessCardsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLimitlessCardsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelLimitlessDeckCardsResponseDoc = TypedDict('ModelLimitlessDeckCardsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLimitlessDeckCardsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -56812,9 +57338,21 @@ ModelLimitlessOnlineMetagameResponseDoc = TypedDict('ModelLimitlessOnlineMetagam
     'msg': NotRequired[str],
 }, total=False)
 
+ModelLimitlessOnlineOrganizerResponseDoc = TypedDict('ModelLimitlessOnlineOrganizerResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLimitlessOnlineOrganizerResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelLimitlessOnlinePairingsResponseDoc = TypedDict('ModelLimitlessOnlinePairingsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLimitlessOnlinePairingsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelLimitlessOnlineScheduleResponseDoc = TypedDict('ModelLimitlessOnlineScheduleResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLimitlessOnlineScheduleResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -56857,6 +57395,12 @@ ModelLimitlessPocketCardResponseDoc = TypedDict('ModelLimitlessPocketCardRespons
 ModelLimitlessPocketCardsResponseDoc = TypedDict('ModelLimitlessPocketCardsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelLimitlessPocketCardsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelLimitlessTournamentCardsResponseDoc = TypedDict('ModelLimitlessTournamentCardsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelLimitlessTournamentCardsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -93402,6 +93946,10 @@ ModelSpotheroDistance = TypedDict('ModelSpotheroDistance', {
     'walking_meters': NotRequired[int],
 }, total=False)
 
+ModelSpotheroEventDetailsResponse = TypedDict('ModelSpotheroEventDetailsResponse', {
+    'event': NotRequired[dict[str, Any]],
+}, total=False)
+
 ModelSpotheroEventResponse = TypedDict('ModelSpotheroEventResponse', {
     'event': NotRequired[dict[str, Any]],
 }, total=False)
@@ -93423,6 +93971,14 @@ ModelSpotheroEventsSearchResponse = TypedDict('ModelSpotheroEventsSearchResponse
     'events': NotRequired[list[dict[str, Any]]],
 }, total=False)
 
+ModelSpotheroFacilitiesLookupResponse = TypedDict('ModelSpotheroFacilitiesLookupResponse', {
+    'count': NotRequired[int],
+    'facilities': NotRequired[list[dict[str, Any]]],
+    'has_next': NotRequired[bool],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+}, total=False)
+
 ModelSpotheroFacility = TypedDict('ModelSpotheroFacility', {
     'common': NotRequired[ModelSpotheroFacilityCommon],
 }, total=False)
@@ -93436,6 +93992,10 @@ ModelSpotheroFacilityCommon = TypedDict('ModelSpotheroFacilityCommon', {
     'title': NotRequired[str],
 }, total=False)
 
+ModelSpotheroFacilityDetailsResponse = TypedDict('ModelSpotheroFacilityDetailsResponse', {
+    'details': NotRequired[dict[str, Any]],
+}, total=False)
+
 ModelSpotheroFacilityRatesResponse = TypedDict('ModelSpotheroFacilityRatesResponse', {
     'result': NotRequired[dict[str, Any]],
     'tracking': NotRequired[dict[str, Any]],
@@ -93443,6 +94003,31 @@ ModelSpotheroFacilityRatesResponse = TypedDict('ModelSpotheroFacilityRatesRespon
 
 ModelSpotheroFacilityResponse = TypedDict('ModelSpotheroFacilityResponse', {
     'facility': NotRequired[dict[str, Any]],
+}, total=False)
+
+ModelSpotheroFacilityReviewsResponse = TypedDict('ModelSpotheroFacilityReviewsResponse', {
+    'count': NotRequired[int],
+    'facility_id': NotRequired[int],
+    'has_next': NotRequired[bool],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+    'reviews': NotRequired[list[dict[str, Any]]],
+}, total=False)
+
+ModelSpotheroPerformerResponse = TypedDict('ModelSpotheroPerformerResponse', {
+    'performer': NotRequired[dict[str, Any]],
+}, total=False)
+
+ModelSpotheroPerformersResponse = TypedDict('ModelSpotheroPerformersResponse', {
+    'count': NotRequired[int],
+    'has_next': NotRequired[bool],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+    'performers': NotRequired[list[dict[str, Any]]],
+}, total=False)
+
+ModelSpotheroPerformersSearchResponse = TypedDict('ModelSpotheroPerformersSearchResponse', {
+    'performers': NotRequired[list[dict[str, Any]]],
 }, total=False)
 
 ModelSpotheroRating = TypedDict('ModelSpotheroRating', {
@@ -106560,7 +107145,9 @@ ModelWebtoonComment = TypedDict('ModelWebtoonComment', {
     'is_recent_top': NotRequired[bool],
     'is_top': NotRequired[bool],
     'like_count': NotRequired[int],
+    'page_id': NotRequired[str],
     'page_owner_reply_count': NotRequired[int],
+    'page_url': NotRequired[str],
     'parent_id': NotRequired[str],
     'reply_count': NotRequired[int],
     'root_id': NotRequired[str],
@@ -106574,7 +107161,10 @@ ModelWebtoonComment = TypedDict('ModelWebtoonComment', {
 ModelWebtoonCommentAuthor = TypedDict('ModelWebtoonCommentAuthor', {
     'badges': NotRequired[list[dict[str, Any]]],
     'cuid': NotRequired[str],
+    'enc_user_id': NotRequired[str],
+    'home_page_id': NotRequired[str],
     'home_page_status': NotRequired[str],
+    'home_page_url': NotRequired[str],
     'id': NotRequired[str],
     'is_creator': NotRequired[bool],
     'is_page_owner': NotRequired[bool],
@@ -106760,6 +107350,17 @@ ModelWebtoonRankingsResponse = TypedDict('ModelWebtoonRankingsResponse', {
     'titles': NotRequired[list[ModelWebtoonTitle]],
 }, total=False)
 
+ModelWebtoonRelatedSeries = TypedDict('ModelWebtoonRelatedSeries', {
+    'authors': NotRequired[list[str]],
+    'genre': NotRequired[str],
+    'is_adult': NotRequired[bool],
+    'thumbnail': NotRequired[str],
+    'title': NotRequired[str],
+    'title_no': NotRequired[int],
+    'url': NotRequired[str],
+    'view_count': NotRequired[str],
+}, total=False)
+
 ModelWebtoonSearchResponse = TypedDict('ModelWebtoonSearchResponse', {
     'has_next_page': NotRequired[bool],
     'keyword': NotRequired[str],
@@ -106775,6 +107376,15 @@ ModelWebtoonSearchSection = TypedDict('ModelWebtoonSearchSection', {
     'total': NotRequired[int],
 }, total=False)
 
+ModelWebtoonSearchSuggestResponse = TypedDict('ModelWebtoonSearchSuggestResponse', {
+    'authors': NotRequired[list[ModelWebtoonSuggestAuthor]],
+    'display': NotRequired[int],
+    'keyword': NotRequired[str],
+    'language': NotRequired[str],
+    'start': NotRequired[int],
+    'titles': NotRequired[list[ModelWebtoonSuggestTitle]],
+}, total=False)
+
 ModelWebtoonSearchTitle = TypedDict('ModelWebtoonSearchTitle', {
     'authors': NotRequired[list[str]],
     'genre': NotRequired[str],
@@ -106788,31 +107398,65 @@ ModelWebtoonSearchTitle = TypedDict('ModelWebtoonSearchTitle', {
     'webtoon_type': NotRequired[str],
 }, total=False)
 
+ModelWebtoonSeriesCredit = TypedDict('ModelWebtoonSeriesCredit', {
+    'description': NotRequired[str],
+    'links': NotRequired[list[str]],
+    'name': NotRequired[str],
+    'role': NotRequired[str],
+}, total=False)
+
 ModelWebtoonSeriesResponse = TypedDict('ModelWebtoonSeriesResponse', {
     'authors': NotRequired[list[str]],
     'creators': NotRequired[list[ModelWebtoonCreator]],
+    'credits': NotRequired[list[ModelWebtoonSeriesCredit]],
+    'episode_count': NotRequired[int],
     'episodes': NotRequired[list[ModelWebtoonEpisode]],
+    'first_episode_url': NotRequired[str],
     'genre': NotRequired[str],
     'has_next_page': NotRequired[bool],
     'is_up': NotRequired[bool],
+    'keywords': NotRequired[list[str]],
     'language': NotRequired[str],
+    'other_works': NotRequired[list[ModelWebtoonRelatedSeries]],
     'page': NotRequired[int],
+    'paywall_note': NotRequired[str],
     'per_page': NotRequired[int],
     'rss_url': NotRequired[str],
+    'similar': NotRequired[list[ModelWebtoonRelatedSeries]],
+    'sort': NotRequired[str],
+    'square_thumbnail': NotRequired[str],
     'subscribe_count': NotRequired[str],
     'summary': NotRequired[str],
     'thumbnail': NotRequired[str],
     'title': NotRequired[str],
     'title_no': NotRequired[int],
+    'total_pages': NotRequired[int],
     'type': NotRequired[str],
     'update_day': NotRequired[str],
     'url': NotRequired[str],
     'view_count': NotRequired[str],
 }, total=False)
 
+ModelWebtoonSuggestAuthor = TypedDict('ModelWebtoonSuggestAuthor', {
+    'name': NotRequired[str],
+    'titles': NotRequired[list[str]],
+}, total=False)
+
+ModelWebtoonSuggestTitle = TypedDict('ModelWebtoonSuggestTitle', {
+    'authors': NotRequired[list[str]],
+    'badges': NotRequired[list[str]],
+    'genre': NotRequired[str],
+    'is_adult': NotRequired[bool],
+    'read_count': NotRequired[int],
+    'thumbnail': NotRequired[str],
+    'title': NotRequired[str],
+    'title_no': NotRequired[int],
+}, total=False)
+
 ModelWebtoonTitle = TypedDict('ModelWebtoonTitle', {
     'authors': NotRequired[list[str]],
     'genre': NotRequired[str],
+    'is_adult': NotRequired[bool],
     'is_up': NotRequired[bool],
     'rank': NotRequired[int],
     'thumbnail': NotRequired[str],
@@ -106820,6 +107464,7 @@ ModelWebtoonTitle = TypedDict('ModelWebtoonTitle', {
     'title_no': NotRequired[int],
     'url': NotRequired[str],
     'view_count': NotRequired[str],
+    'webtoon_type': NotRequired[str],
 }, total=False)
 
 ModelWebtoonCanvasResponseDoc = TypedDict('ModelWebtoonCanvasResponseDoc', {
@@ -106891,6 +107536,12 @@ ModelWebtoonRankingsResponseDoc = TypedDict('ModelWebtoonRankingsResponseDoc', {
 ModelWebtoonSearchResponseDoc = TypedDict('ModelWebtoonSearchResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelWebtoonSearchResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelWebtoonSearchSuggestResponseDoc = TypedDict('ModelWebtoonSearchSuggestResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelWebtoonSearchSuggestResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -114230,6 +114881,14 @@ AllbirdsStoreParams = TypedDict('AllbirdsStoreParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+AllRecipesAllrecipesAuthorResponse = ModelAllrecipesAuthorResponseDoc
+AllRecipesAllrecipesAuthorParams = TypedDict('AllRecipesAllrecipesAuthorParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'url': Required[str],
+}, total=False)
+
 AllRecipesAllrecipesCategoriesResponse = ModelAllrecipesCategoriesResponseDoc
 AllRecipesAllrecipesCategoriesParams = TypedDict('AllRecipesAllrecipesCategoriesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -114252,12 +114911,27 @@ AllRecipesAllrecipesRecipeParams = TypedDict('AllRecipesAllrecipesRecipeParams',
     'url': Required[str],
 }, total=False)
 
+AllRecipesAllrecipesReviewsResponse = ModelAllrecipesReviewsResponseDoc
+AllRecipesAllrecipesReviewsParams = TypedDict('AllRecipesAllrecipesReviewsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'doc_id': NotRequired[int],
+    'url': NotRequired[str],
+    'sort': NotRequired[Literal['newest', 'oldest', 'most_helpful', 'most_positive', 'least_positive']],
+    'stars': NotRequired[str],
+    'with_photo': NotRequired[bool],
+    'limit': NotRequired[int],
+    'cursor': NotRequired[str],
+}, total=False)
+
 AllRecipesAllrecipesSearchResponse = ModelAllrecipesSearchResponseDoc
 AllRecipesAllrecipesSearchParams = TypedDict('AllRecipesAllrecipesSearchParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'q': Required[str],
+    'offset': NotRequired[int],
 }, total=False)
 
 AllRecipesAllrecipesTaxonomyResponse = ModelAllrecipesTaxonomyResponseDoc
@@ -125279,6 +125953,16 @@ DiscordAppCategoriesParams = TypedDict('DiscordAppCategoriesParams', {
     'locale': NotRequired[Literal['id', 'da', 'de', 'en-GB', 'en-US', 'es-ES', 'es-419', 'fr', 'hr', 'it', 'lt', 'hu', 'nl', 'no', 'pl', 'pt-BR', 'ro', 'fi', 'sv-SE', 'vi', 'tr', 'cs', 'el', 'bg', 'ru', 'uk', 'hi', 'th', 'zh-CN', 'ja', 'zh-TW', 'ko']],
 }, total=False)
 
+DiscordAppCollectionsResponse = ModelDiscordAppCollectionsResponse
+DiscordAppCollectionsParams = TypedDict('DiscordAppCollectionsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'surface': NotRequired[Literal['1', '2', '3']],
+    'platform': NotRequired[int],
+    'locale': NotRequired[Literal['id', 'da', 'de', 'en-GB', 'en-US', 'es-ES', 'es-419', 'fr', 'hr', 'it', 'lt', 'hu', 'nl', 'no', 'pl', 'pt-BR', 'ro', 'fi', 'sv-SE', 'vi', 'tr', 'cs', 'el', 'bg', 'ru', 'uk', 'hi', 'th', 'zh-CN', 'ja', 'zh-TW', 'ko']],
+}, total=False)
+
 DiscordAppRpcResponse = ModelDiscordAppRpcresponse
 DiscordAppRpcParams = TypedDict('DiscordAppRpcParams', {
     '_response_type': NotRequired[ResponseType],
@@ -125336,6 +126020,22 @@ DiscordServersParams = TypedDict('DiscordServersParams', {
     'category': NotRequired[Literal['all', 'gaming', 'music', 'education', 'science_tech', 'entertainment']],
     'query': NotRequired[str],
     'offset': NotRequired[int],
+}, total=False)
+
+DiscordTemplateResponse = ModelDiscordTemplateResponse
+DiscordTemplateParams = TypedDict('DiscordTemplateParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'code': Required[str],
+}, total=False)
+
+DiscordWidgetResponse = ModelDiscordWidgetResponse
+DiscordWidgetParams = TypedDict('DiscordWidgetParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'guild_id': Required[str],
 }, total=False)
 
 DollarTreeDollartreeBlogArticleResponse = ModelDollartreeBlogArticleResponseDoc
@@ -134282,6 +134982,7 @@ HearthstoneCardsParams = TypedDict('HearthstoneCardsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+    'ids': NotRequired[list[str]],
     'page': NotRequired[int],
     'pageSize': NotRequired[int],
     'locale': NotRequired[Literal['de_DE', 'en_GB', 'en_US', 'es_ES', 'es_MX', 'fr_FR', 'it_IT', 'ja_JP', 'ko_KR', 'pl_PL', 'pt_BR', 'ru_RU', 'th_TH', 'zh_TW', 'zh_CN']],
@@ -134289,34 +134990,24 @@ HearthstoneCardsParams = TypedDict('HearthstoneCardsParams', {
     'set': NotRequired[str],
     'sort': NotRequired[str],
     'order': NotRequired[Literal['asc', 'desc']],
-    'gameMode': NotRequired[str],
+    'gameMode': NotRequired[Literal['arena', 'battlegrounds', 'duels', 'mercenaries']],
     'collectible': NotRequired[list[Literal['0', '1']]],
     'textFilter': NotRequired[str],
-    'filterLocale': NotRequired[str],
-    'deckcode': NotRequired[str],
-    'cardSetId': NotRequired[list[int]],
-    'spellSchoolId': NotRequired[list[int]],
-    'rarityId': NotRequired[list[int]],
-    'cardTypeId': NotRequired[list[int]],
+    'filterLocale': NotRequired[Literal['de-de', 'en-gb', 'en-us', 'es-es', 'es-mx', 'fr-fr', 'it-it', 'ja-jp', 'ko-kr', 'pl-pl', 'pt-br', 'ru-ru', 'th-th', 'zh-tw']],
     'manaCost': NotRequired[list[str]],
     'attack': NotRequired[list[str]],
     'health': NotRequired[list[str]],
-    'armor': NotRequired[list[str]],
     'rarity': NotRequired[str],
     'type': NotRequired[list[str]],
     'bgCardType': NotRequired[str],
     'keyword': NotRequired[str],
     'minionType': NotRequired[str],
-    'deckFormat': NotRequired[str],
     'tier': NotRequired[list[Literal['1', '2', '3', '4', '5', '6', '7']]],
-    'mercenaryRole': NotRequired[str],
-    'mercenaryFaction': NotRequired[str],
-    'viewMode': NotRequired[Literal['grid', 'table']],
-    'cardBackCategory': NotRequired[str],
+    'mercenaryRole': NotRequired[Literal['caster', 'fighter', 'tank']],
+    'mercenaryFaction': NotRequired[Literal['alliance', 'horde', 'empire', 'explorer', 'legion', 'pirate', 'scourge']],
     'spellSchool': NotRequired[str],
-    'faction': NotRequired[str],
-    'bgGameMode': NotRequired[str],
-    'zilliaxMod': NotRequired[bool],
+    'faction': NotRequired[Literal['grimy_goons', 'jade_lotus', 'kabal', 'zerg', 'terran', 'protoss']],
+    'bgGameMode': NotRequired[Literal['solos', 'duos']],
 }, total=False)
 
 HearthstoneDeckResponse = ModelHearthstoneDeckResponseDoc
@@ -139274,6 +139965,17 @@ LimitlessTcgLimitlessCardParams = TypedDict('LimitlessTcgLimitlessCardParams', {
     'lang': NotRequired[Literal['en', 'de', 'fr', 'it', 'es', 'la', 'pt', 'jp', 'jp-en']],
 }, total=False)
 
+LimitlessTcgLimitlessCardPageResponse = ModelLimitlessCardPageResponseDoc
+LimitlessTcgLimitlessCardPageParams = TypedDict('LimitlessTcgLimitlessCardPageParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'set': Required[str],
+    'number': Required[str],
+    'source': NotRequired[Literal['global', 'japan']],
+    'all_formats': NotRequired[bool],
+}, total=False)
+
 LimitlessTcgLimitlessCardsResponse = ModelLimitlessCardsResponseDoc
 LimitlessTcgLimitlessCardsParams = TypedDict('LimitlessTcgLimitlessCardsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -139295,6 +139997,18 @@ LimitlessTcgLimitlessDeckParams = TypedDict('LimitlessTcgLimitlessDeckParams', {
     'id': Required[str],
     'variant': NotRequired[str],
     'format': NotRequired[str],
+}, total=False)
+
+LimitlessTcgLimitlessDeckCardsResponse = ModelLimitlessDeckCardsResponseDoc
+LimitlessTcgLimitlessDeckCardsParams = TypedDict('LimitlessTcgLimitlessDeckCardsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'variant': NotRequired[str],
+    'format': NotRequired[str],
+    'lang': NotRequired[Literal['en', 'jp', 'de', 'fr', 'it', 'es', 'la', 'pt']],
+    'mode': NotRequired[Literal['regular', 'bling', 'cheapest', 'chaos']],
 }, total=False)
 
 LimitlessTcgLimitlessDecklistResponse = ModelLimitlessDecklistResponseDoc
@@ -139398,12 +140112,35 @@ LimitlessTcgLimitlessOnlineMetagameFiltersParams = TypedDict('LimitlessTcgLimitl
     'format': NotRequired[str],
 }, total=False)
 
+LimitlessTcgLimitlessOnlineOrganizerResponse = ModelLimitlessOnlineOrganizerResponseDoc
+LimitlessTcgLimitlessOnlineOrganizerParams = TypedDict('LimitlessTcgLimitlessOnlineOrganizerParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
+}, total=False)
+
 LimitlessTcgLimitlessOnlinePairingsResponse = ModelLimitlessOnlinePairingsResponseDoc
 LimitlessTcgLimitlessOnlinePairingsParams = TypedDict('LimitlessTcgLimitlessOnlinePairingsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'id': Required[str],
+}, total=False)
+
+LimitlessTcgLimitlessOnlineScheduleResponse = ModelLimitlessOnlineScheduleResponseDoc
+LimitlessTcgLimitlessOnlineScheduleParams = TypedDict('LimitlessTcgLimitlessOnlineScheduleParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'status': NotRequired[Literal['upcoming', 'ongoing', 'completed']],
+    'game': NotRequired[list[Literal['PTCG', 'VGC', 'OP', 'DCG', 'FW', 'DBS', 'BSS', 'GUNDAM', 'LORCANA', 'SWU', 'RB', 'POCKET', 'PGO', 'other']]],
+    'format': NotRequired[str],
+    'platform': NotRequired[list[Literal['PTCGL', 'PTCGO', 'SIM', 'CAM', 'SWITCH', 'PB', 'TTS']]],
+    'type': NotRequired[list[Literal['online', 'irl', '3v3', 'featured', 'special', 'multideck']]],
+    'time': NotRequired[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[Literal['25', '50', '100']],
 }, total=False)
 
 LimitlessTcgLimitlessOnlineStandingsResponse = ModelLimitlessOnlineStandingsResponseDoc
@@ -139495,6 +140232,18 @@ LimitlessTcgLimitlessTournamentParams = TypedDict('LimitlessTcgLimitlessTourname
     'id': Required[str],
     'source': NotRequired[Literal['global', 'japan']],
     'division': NotRequired[Literal['masters', 'seniors', 'juniors']],
+}, total=False)
+
+LimitlessTcgLimitlessTournamentCardsResponse = ModelLimitlessTournamentCardsResponseDoc
+LimitlessTcgLimitlessTournamentCardsParams = TypedDict('LimitlessTcgLimitlessTournamentCardsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'division': NotRequired[Literal['masters', 'seniors', 'juniors']],
+    'deck': NotRequired[str],
+    'lang': NotRequired[Literal['en', 'jp', 'de', 'fr', 'it', 'es', 'la', 'pt']],
+    'mode': NotRequired[Literal['regular', 'bling', 'cheapest', 'chaos']],
 }, total=False)
 
 LimitlessTcgLimitlessTournamentStatisticsResponse = ModelLimitlessTournamentStatisticsResponseDoc
@@ -158087,7 +158836,9 @@ SpotHeroSpotheroEventsParams = TypedDict('SpotHeroSpotheroEventsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'destination_id': Required[int],
+    'destination_id': NotRequired[int],
+    'city': NotRequired[str],
+    'ordering': NotRequired[Literal['starts', '-starts', 'ends', '-ends', 'title', '-title']],
     'starts': NotRequired[str],
     'ends': NotRequired[str],
     'page': NotRequired[int],
@@ -158114,6 +158865,7 @@ SpotHeroSpotheroEventsSearchParams = TypedDict('SpotHeroSpotheroEventsSearchPara
     'lat': NotRequired[str],
     'lon': NotRequired[str],
     'limit': NotRequired[int],
+    'ends': NotRequired[str],
 }, total=False)
 
 SpotHeroSpotheroEventResponse = ModelSpotheroEventResponse
@@ -158124,8 +158876,34 @@ SpotHeroSpotheroEventParams = TypedDict('SpotHeroSpotheroEventParams', {
     'id': Required[int],
 }, total=False)
 
+SpotHeroSpotheroEventDetailsResponse = ModelSpotheroEventDetailsResponse
+SpotHeroSpotheroEventDetailsParams = TypedDict('SpotHeroSpotheroEventDetailsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
+}, total=False)
+
+SpotHeroSpotheroFacilitiesLookupResponse = ModelSpotheroFacilitiesLookupResponse
+SpotHeroSpotheroFacilitiesLookupParams = TypedDict('SpotHeroSpotheroFacilitiesLookupParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'ids': Required[str],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+}, total=False)
+
 SpotHeroSpotheroFacilityResponse = ModelSpotheroFacilityResponse
 SpotHeroSpotheroFacilityParams = TypedDict('SpotHeroSpotheroFacilityParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
+}, total=False)
+
+SpotHeroSpotheroFacilityDetailsResponse = ModelSpotheroFacilityDetailsResponse
+SpotHeroSpotheroFacilityDetailsParams = TypedDict('SpotHeroSpotheroFacilityDetailsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -158139,6 +158917,15 @@ SpotHeroSpotheroFacilityMonthlyParams = TypedDict('SpotHeroSpotheroFacilityMonth
     '_headers': NotRequired[Mapping[str, str]],
     'id': Required[int],
     'starts': NotRequired[str],
+}, total=False)
+
+SpotHeroSpotheroFacilityReviewsResponse = ModelSpotheroFacilityReviewsResponse
+SpotHeroSpotheroFacilityReviewsParams = TypedDict('SpotHeroSpotheroFacilityReviewsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
+    'page': NotRequired[int],
 }, total=False)
 
 SpotHeroSpotheroFacilityTransientResponse = ModelSpotheroFacilityRatesResponse
@@ -158167,6 +158954,32 @@ SpotHeroSpotheroMonthlySearchParams = TypedDict('SpotHeroSpotheroMonthlySearchPa
     'show_unavailable': NotRequired[Literal['true', 'false']],
     'sort_by': NotRequired[Literal['relevance']],
     'after': NotRequired[str],
+}, total=False)
+
+SpotHeroSpotheroPerformersResponse = ModelSpotheroPerformersResponse
+SpotHeroSpotheroPerformersParams = TypedDict('SpotHeroSpotheroPerformersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+}, total=False)
+
+SpotHeroSpotheroPerformersSearchResponse = ModelSpotheroPerformersSearchResponse
+SpotHeroSpotheroPerformersSearchParams = TypedDict('SpotHeroSpotheroPerformersSearchParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'query': Required[str],
+    'limit': NotRequired[int],
+}, total=False)
+
+SpotHeroSpotheroPerformerResponse = ModelSpotheroPerformerResponse
+SpotHeroSpotheroPerformerParams = TypedDict('SpotHeroSpotheroPerformerParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
 }, total=False)
 
 SpotHeroSpotheroSearchParamsResponse = ModelSpotheroSearchParamsResponse
@@ -164565,6 +165378,17 @@ WebtoonSearchParams = TypedDict('WebtoonSearchParams', {
     'language': NotRequired[Literal['en', 'zh-hant', 'th', 'id', 'es', 'fr', 'de']],
 }, total=False)
 
+WebtoonSearchSuggestResponse = ModelWebtoonSearchSuggestResponseDoc
+WebtoonSearchSuggestParams = TypedDict('WebtoonSearchSuggestParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'keyword': Required[str],
+    'language': NotRequired[Literal['en', 'zh-hant', 'th', 'id', 'es', 'fr', 'de']],
+    'start': NotRequired[int],
+    'display': NotRequired[int],
+}, total=False)
+
 WebtoonSeriesResponse = ModelWebtoonSeriesResponseDoc
 WebtoonSeriesParams = TypedDict('WebtoonSeriesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -164573,6 +165397,7 @@ WebtoonSeriesParams = TypedDict('WebtoonSeriesParams', {
     'title_no': Required[int],
     'page': NotRequired[int],
     'type': NotRequired[Literal['originals', 'canvas']],
+    'sort': NotRequired[Literal['newest', 'oldest']],
 }, total=False)
 
 WendysCategoriesResponse = ModelWendysCategoriesResponseDoc
@@ -167396,9 +168221,11 @@ class AllbirdsGroup:
     def store(self, **params: Unpack[AllbirdsStoreParams]) -> AllbirdsStoreResponse: ...
 
 class AllRecipesGroup:
+    def allrecipes_author(self, **params: Unpack[AllRecipesAllrecipesAuthorParams]) -> AllRecipesAllrecipesAuthorResponse: ...
     def allrecipes_categories(self, **params: Unpack[AllRecipesAllrecipesCategoriesParams]) -> AllRecipesAllrecipesCategoriesResponse: ...
     def allrecipes_cuisines(self, **params: Unpack[AllRecipesAllrecipesCuisinesParams]) -> AllRecipesAllrecipesCuisinesResponse: ...
     def allrecipes_recipe(self, **params: Unpack[AllRecipesAllrecipesRecipeParams]) -> AllRecipesAllrecipesRecipeResponse: ...
+    def allrecipes_reviews(self, **params: Unpack[AllRecipesAllrecipesReviewsParams]) -> AllRecipesAllrecipesReviewsResponse: ...
     def allrecipes_search(self, **params: Unpack[AllRecipesAllrecipesSearchParams]) -> AllRecipesAllrecipesSearchResponse: ...
     def allrecipes_taxonomy(self, **params: Unpack[AllRecipesAllrecipesTaxonomyParams]) -> AllRecipesAllrecipesTaxonomyResponse: ...
 
@@ -168662,12 +169489,15 @@ class DiscogsGroup:
 class DiscordGroup:
     def app(self, **params: Unpack[DiscordAppParams]) -> DiscordAppResponse: ...
     def app_categories(self, **params: Unpack[DiscordAppCategoriesParams]) -> DiscordAppCategoriesResponse: ...
+    def app_collections(self, **params: Unpack[DiscordAppCollectionsParams]) -> DiscordAppCollectionsResponse: ...
     def app_rpc(self, **params: Unpack[DiscordAppRpcParams]) -> DiscordAppRpcResponse: ...
     def app_similar(self, **params: Unpack[DiscordAppSimilarParams]) -> DiscordAppSimilarResponse: ...
     def apps(self, **params: Unpack[DiscordAppsParams]) -> DiscordAppsResponse: ...
     def invite(self, **params: Unpack[DiscordInviteParams]) -> DiscordInviteResponse: ...
     def server(self, **params: Unpack[DiscordServerParams]) -> DiscordServerResponse: ...
     def servers(self, **params: Unpack[DiscordServersParams]) -> DiscordServersResponse: ...
+    def template(self, **params: Unpack[DiscordTemplateParams]) -> DiscordTemplateResponse: ...
+    def widget(self, **params: Unpack[DiscordWidgetParams]) -> DiscordWidgetResponse: ...
 
 class DollarTreeGroup:
     def dollartree_blog_article(self, **params: Unpack[DollarTreeDollartreeBlogArticleParams]) -> DollarTreeDollartreeBlogArticleResponse: ...
@@ -170455,8 +171285,10 @@ class LichessGroup:
 
 class LimitlessTcgGroup:
     def limitless_card(self, **params: Unpack[LimitlessTcgLimitlessCardParams]) -> LimitlessTcgLimitlessCardResponse: ...
+    def limitless_card_page(self, **params: Unpack[LimitlessTcgLimitlessCardPageParams]) -> LimitlessTcgLimitlessCardPageResponse: ...
     def limitless_cards(self, **params: Unpack[LimitlessTcgLimitlessCardsParams]) -> LimitlessTcgLimitlessCardsResponse: ...
     def limitless_deck(self, **params: Unpack[LimitlessTcgLimitlessDeckParams]) -> LimitlessTcgLimitlessDeckResponse: ...
+    def limitless_deck_cards(self, **params: Unpack[LimitlessTcgLimitlessDeckCardsParams]) -> LimitlessTcgLimitlessDeckCardsResponse: ...
     def limitless_decklist(self, **params: Unpack[LimitlessTcgLimitlessDecklistParams]) -> LimitlessTcgLimitlessDecklistResponse: ...
     def limitless_decklists(self, **params: Unpack[LimitlessTcgLimitlessDecklistsParams]) -> LimitlessTcgLimitlessDecklistsResponse: ...
     def limitless_decks(self, **params: Unpack[LimitlessTcgLimitlessDecksParams]) -> LimitlessTcgLimitlessDecksResponse: ...
@@ -170466,7 +171298,9 @@ class LimitlessTcgGroup:
     def limitless_onepiece_cards(self, **params: Unpack[LimitlessTcgLimitlessOnepieceCardsParams]) -> LimitlessTcgLimitlessOnepieceCardsResponse: ...
     def limitless_online_metagame(self, **params: Unpack[LimitlessTcgLimitlessOnlineMetagameParams]) -> LimitlessTcgLimitlessOnlineMetagameResponse: ...
     def limitless_online_metagame_filters(self, **params: Unpack[LimitlessTcgLimitlessOnlineMetagameFiltersParams]) -> LimitlessTcgLimitlessOnlineMetagameFiltersResponse: ...
+    def limitless_online_organizer(self, **params: Unpack[LimitlessTcgLimitlessOnlineOrganizerParams]) -> LimitlessTcgLimitlessOnlineOrganizerResponse: ...
     def limitless_online_pairings(self, **params: Unpack[LimitlessTcgLimitlessOnlinePairingsParams]) -> LimitlessTcgLimitlessOnlinePairingsResponse: ...
+    def limitless_online_schedule(self, **params: Unpack[LimitlessTcgLimitlessOnlineScheduleParams]) -> LimitlessTcgLimitlessOnlineScheduleResponse: ...
     def limitless_online_standings(self, **params: Unpack[LimitlessTcgLimitlessOnlineStandingsParams]) -> LimitlessTcgLimitlessOnlineStandingsResponse: ...
     def limitless_online_tournament(self, **params: Unpack[LimitlessTcgLimitlessOnlineTournamentParams]) -> LimitlessTcgLimitlessOnlineTournamentResponse: ...
     def limitless_online_tournaments(self, **params: Unpack[LimitlessTcgLimitlessOnlineTournamentsParams]) -> LimitlessTcgLimitlessOnlineTournamentsResponse: ...
@@ -170475,6 +171309,7 @@ class LimitlessTcgGroup:
     def limitless_pocket_card(self, **params: Unpack[LimitlessTcgLimitlessPocketCardParams]) -> LimitlessTcgLimitlessPocketCardResponse: ...
     def limitless_pocket_cards(self, **params: Unpack[LimitlessTcgLimitlessPocketCardsParams]) -> LimitlessTcgLimitlessPocketCardsResponse: ...
     def limitless_tournament(self, **params: Unpack[LimitlessTcgLimitlessTournamentParams]) -> LimitlessTcgLimitlessTournamentResponse: ...
+    def limitless_tournament_cards(self, **params: Unpack[LimitlessTcgLimitlessTournamentCardsParams]) -> LimitlessTcgLimitlessTournamentCardsResponse: ...
     def limitless_tournament_statistics(self, **params: Unpack[LimitlessTcgLimitlessTournamentStatisticsParams]) -> LimitlessTcgLimitlessTournamentStatisticsResponse: ...
     def limitless_tournaments(self, **params: Unpack[LimitlessTcgLimitlessTournamentsParams]) -> LimitlessTcgLimitlessTournamentsResponse: ...
     def limitless_tournaments_japan(self, **params: Unpack[LimitlessTcgLimitlessTournamentsJapanParams]) -> LimitlessTcgLimitlessTournamentsJapanResponse: ...
@@ -172762,10 +173597,17 @@ class SpotHeroGroup:
     def spothero_events_nearby(self, **params: Unpack[SpotHeroSpotheroEventsNearbyParams]) -> SpotHeroSpotheroEventsNearbyResponse: ...
     def spothero_events_search(self, **params: Unpack[SpotHeroSpotheroEventsSearchParams]) -> SpotHeroSpotheroEventsSearchResponse: ...
     def spothero_event(self, **params: Unpack[SpotHeroSpotheroEventParams]) -> SpotHeroSpotheroEventResponse: ...
+    def spothero_event_details(self, **params: Unpack[SpotHeroSpotheroEventDetailsParams]) -> SpotHeroSpotheroEventDetailsResponse: ...
+    def spothero_facilities_lookup(self, **params: Unpack[SpotHeroSpotheroFacilitiesLookupParams]) -> SpotHeroSpotheroFacilitiesLookupResponse: ...
     def spothero_facility(self, **params: Unpack[SpotHeroSpotheroFacilityParams]) -> SpotHeroSpotheroFacilityResponse: ...
+    def spothero_facility_details(self, **params: Unpack[SpotHeroSpotheroFacilityDetailsParams]) -> SpotHeroSpotheroFacilityDetailsResponse: ...
     def spothero_facility_monthly(self, **params: Unpack[SpotHeroSpotheroFacilityMonthlyParams]) -> SpotHeroSpotheroFacilityMonthlyResponse: ...
+    def spothero_facility_reviews(self, **params: Unpack[SpotHeroSpotheroFacilityReviewsParams]) -> SpotHeroSpotheroFacilityReviewsResponse: ...
     def spothero_facility_transient(self, **params: Unpack[SpotHeroSpotheroFacilityTransientParams]) -> SpotHeroSpotheroFacilityTransientResponse: ...
     def spothero_monthly_search(self, **params: Unpack[SpotHeroSpotheroMonthlySearchParams]) -> SpotHeroSpotheroMonthlySearchResponse: ...
+    def spothero_performers(self, **params: Unpack[SpotHeroSpotheroPerformersParams]) -> SpotHeroSpotheroPerformersResponse: ...
+    def spothero_performers_search(self, **params: Unpack[SpotHeroSpotheroPerformersSearchParams]) -> SpotHeroSpotheroPerformersSearchResponse: ...
+    def spothero_performer(self, **params: Unpack[SpotHeroSpotheroPerformerParams]) -> SpotHeroSpotheroPerformerResponse: ...
     def spothero_search_params(self, **params: Unpack[SpotHeroSpotheroSearchParamsParams]) -> SpotHeroSpotheroSearchParamsResponse: ...
     def spothero_transient_search(self, **params: Unpack[SpotHeroSpotheroTransientSearchParams]) -> SpotHeroSpotheroTransientSearchResponse: ...
 
@@ -173636,6 +174478,7 @@ class WebtoonGroup:
     def originals(self, **params: Unpack[WebtoonOriginalsParams]) -> WebtoonOriginalsResponse: ...
     def rankings(self, **params: Unpack[WebtoonRankingsParams]) -> WebtoonRankingsResponse: ...
     def search(self, **params: Unpack[WebtoonSearchParams]) -> WebtoonSearchResponse: ...
+    def search_suggest(self, **params: Unpack[WebtoonSearchSuggestParams]) -> WebtoonSearchSuggestResponse: ...
     def series(self, **params: Unpack[WebtoonSeriesParams]) -> WebtoonSeriesResponse: ...
 
 class WendysGroup:
@@ -174104,9 +174947,11 @@ OperationId = Literal[
     'allbirds-sitemap-urls',
     'allbirds-sitemaps',
     'allbirds-store',
+    'allrecipes-author',
     'allrecipes-categories',
     'allrecipes-cuisines',
     'allrecipes-recipe',
+    'allrecipes-reviews',
     'allrecipes-search',
     'allrecipes-taxonomy',
     'alt-asset',
@@ -175139,12 +175984,15 @@ OperationId = Literal[
     'discogs-search',
     'discord-app',
     'discord-app-categories',
+    'discord-app-collections',
     'discord-app-rpc',
     'discord-app-similar',
     'discord-apps',
     'discord-invite',
     'discord-server',
     'discord-servers',
+    'discord-template',
+    'discord-widget',
     'dollartree-blog-article',
     'dollartree-categories',
     'dollartree-price',
@@ -176634,8 +177482,10 @@ OperationId = Literal[
     'lichess-users-status',
     'lichess-version',
     'limitless-card',
+    'limitless-card-page',
     'limitless-cards',
     'limitless-deck',
+    'limitless-deck-cards',
     'limitless-decklist',
     'limitless-decklists',
     'limitless-decks',
@@ -176645,7 +177495,9 @@ OperationId = Literal[
     'limitless-onepiece-cards',
     'limitless-online-metagame',
     'limitless-online-metagame-filters',
+    'limitless-online-organizer',
     'limitless-online-pairings',
+    'limitless-online-schedule',
     'limitless-online-standings',
     'limitless-online-tournament',
     'limitless-online-tournaments',
@@ -176654,6 +177506,7 @@ OperationId = Literal[
     'limitless-pocket-card',
     'limitless-pocket-cards',
     'limitless-tournament',
+    'limitless-tournament-cards',
     'limitless-tournament-statistics',
     'limitless-tournaments',
     'limitless-tournaments-japan',
@@ -178583,10 +179436,17 @@ OperationId = Literal[
     'spothero-events-nearby',
     'spothero-events-search',
     'spothero-event',
+    'spothero-event-details',
+    'spothero-facilities-lookup',
     'spothero-facility',
+    'spothero-facility-details',
     'spothero-facility-monthly',
+    'spothero-facility-reviews',
     'spothero-facility-transient',
     'spothero-monthly-search',
+    'spothero-performers',
+    'spothero-performers-search',
+    'spothero-performer',
     'spothero-search-params',
     'spothero-transient-search',
     'spotify-podcasts-categories',
@@ -179282,6 +180142,7 @@ OperationId = Literal[
     'webtoon-originals',
     'webtoon-rankings',
     'webtoon-search',
+    'webtoon-search-suggest',
     'webtoon-series',
     'wendys-categories',
     'wendys-directory',
@@ -181355,6 +182216,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['allrecipes-author'],
+        params: AllRecipesAllrecipesAuthorParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AllRecipesAllrecipesAuthorResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['allrecipes-categories'],
         params: AllRecipesAllrecipesCategoriesParams = ...,
         *,
@@ -181388,6 +182261,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> AllRecipesAllrecipesRecipeResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['allrecipes-reviews'],
+        params: AllRecipesAllrecipesReviewsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AllRecipesAllrecipesReviewsResponse: ...
     @overload
     def operation(
         self,
@@ -193775,6 +194660,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['discord-app-collections'],
+        params: DiscordAppCollectionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordAppCollectionsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['discord-app-rpc'],
         params: DiscordAppRpcParams,
         *,
@@ -193844,6 +194741,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> DiscordServersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['discord-template'],
+        params: DiscordTemplateParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordTemplateResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['discord-widget'],
+        params: DiscordWidgetParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordWidgetResponse: ...
     @overload
     def operation(
         self,
@@ -211715,6 +212636,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['limitless-card-page'],
+        params: LimitlessTcgLimitlessCardPageParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessCardPageResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['limitless-cards'],
         params: LimitlessTcgLimitlessCardsParams,
         *,
@@ -211736,6 +212669,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessDeckResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['limitless-deck-cards'],
+        params: LimitlessTcgLimitlessDeckCardsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessDeckCardsResponse: ...
     @overload
     def operation(
         self,
@@ -211847,6 +212792,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['limitless-online-organizer'],
+        params: LimitlessTcgLimitlessOnlineOrganizerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessOnlineOrganizerResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['limitless-online-pairings'],
         params: LimitlessTcgLimitlessOnlinePairingsParams,
         *,
@@ -211856,6 +212813,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessOnlinePairingsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['limitless-online-schedule'],
+        params: LimitlessTcgLimitlessOnlineScheduleParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessOnlineScheduleResponse: ...
     @overload
     def operation(
         self,
@@ -211952,6 +212921,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessTournamentResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['limitless-tournament-cards'],
+        params: LimitlessTcgLimitlessTournamentCardsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessTournamentCardsResponse: ...
     @overload
     def operation(
         self,
@@ -235056,7 +236037,7 @@ class CrawloraClient:
     def operation(
         self,
         operation_id: Literal['spothero-events'],
-        params: SpotHeroSpotheroEventsParams,
+        params: SpotHeroSpotheroEventsParams = ...,
         *,
         response_type: ResponseType = ...,
         timeout: float | None = ...,
@@ -235103,6 +236084,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['spothero-event-details'],
+        params: SpotHeroSpotheroEventDetailsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroEventDetailsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['spothero-facilities-lookup'],
+        params: SpotHeroSpotheroFacilitiesLookupParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilitiesLookupResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['spothero-facility'],
         params: SpotHeroSpotheroFacilityParams,
         *,
@@ -235115,6 +236120,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['spothero-facility-details'],
+        params: SpotHeroSpotheroFacilityDetailsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilityDetailsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['spothero-facility-monthly'],
         params: SpotHeroSpotheroFacilityMonthlyParams,
         *,
@@ -235124,6 +236141,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SpotHeroSpotheroFacilityMonthlyResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['spothero-facility-reviews'],
+        params: SpotHeroSpotheroFacilityReviewsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilityReviewsResponse: ...
     @overload
     def operation(
         self,
@@ -235148,6 +236177,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SpotHeroSpotheroMonthlySearchResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['spothero-performers'],
+        params: SpotHeroSpotheroPerformersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['spothero-performers-search'],
+        params: SpotHeroSpotheroPerformersSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformersSearchResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['spothero-performer'],
+        params: SpotHeroSpotheroPerformerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformerResponse: ...
     @overload
     def operation(
         self,
@@ -243488,6 +244553,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> WebtoonSearchResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['webtoon-search-suggest'],
+        params: WebtoonSearchSuggestParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WebtoonSearchSuggestResponse: ...
     @overload
     def operation(
         self,
@@ -248231,6 +249308,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['allrecipes-author'],
+        params: AllRecipesAllrecipesAuthorParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AllRecipesAllrecipesAuthorResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['allrecipes-categories'],
         params: AllRecipesAllrecipesCategoriesParams = ...,
         *,
@@ -248264,6 +249353,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> AllRecipesAllrecipesRecipeResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['allrecipes-reviews'],
+        params: AllRecipesAllrecipesReviewsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AllRecipesAllrecipesReviewsResponse: ...
     @overload
     def request(
         self,
@@ -260651,6 +261752,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['discord-app-collections'],
+        params: DiscordAppCollectionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordAppCollectionsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['discord-app-rpc'],
         params: DiscordAppRpcParams,
         *,
@@ -260720,6 +261833,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> DiscordServersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['discord-template'],
+        params: DiscordTemplateParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordTemplateResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['discord-widget'],
+        params: DiscordWidgetParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> DiscordWidgetResponse: ...
     @overload
     def request(
         self,
@@ -278591,6 +279728,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['limitless-card-page'],
+        params: LimitlessTcgLimitlessCardPageParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessCardPageResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['limitless-cards'],
         params: LimitlessTcgLimitlessCardsParams,
         *,
@@ -278612,6 +279761,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessDeckResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['limitless-deck-cards'],
+        params: LimitlessTcgLimitlessDeckCardsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessDeckCardsResponse: ...
     @overload
     def request(
         self,
@@ -278723,6 +279884,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['limitless-online-organizer'],
+        params: LimitlessTcgLimitlessOnlineOrganizerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessOnlineOrganizerResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['limitless-online-pairings'],
         params: LimitlessTcgLimitlessOnlinePairingsParams,
         *,
@@ -278732,6 +279905,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessOnlinePairingsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['limitless-online-schedule'],
+        params: LimitlessTcgLimitlessOnlineScheduleParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessOnlineScheduleResponse: ...
     @overload
     def request(
         self,
@@ -278828,6 +280013,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LimitlessTcgLimitlessTournamentResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['limitless-tournament-cards'],
+        params: LimitlessTcgLimitlessTournamentCardsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LimitlessTcgLimitlessTournamentCardsResponse: ...
     @overload
     def request(
         self,
@@ -301932,7 +303129,7 @@ class CrawloraClient:
     def request(
         self,
         operation_id: Literal['spothero-events'],
-        params: SpotHeroSpotheroEventsParams,
+        params: SpotHeroSpotheroEventsParams = ...,
         *,
         response_type: ResponseType = ...,
         timeout: float | None = ...,
@@ -301979,6 +303176,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['spothero-event-details'],
+        params: SpotHeroSpotheroEventDetailsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroEventDetailsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['spothero-facilities-lookup'],
+        params: SpotHeroSpotheroFacilitiesLookupParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilitiesLookupResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['spothero-facility'],
         params: SpotHeroSpotheroFacilityParams,
         *,
@@ -301991,6 +303212,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['spothero-facility-details'],
+        params: SpotHeroSpotheroFacilityDetailsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilityDetailsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['spothero-facility-monthly'],
         params: SpotHeroSpotheroFacilityMonthlyParams,
         *,
@@ -302000,6 +303233,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SpotHeroSpotheroFacilityMonthlyResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['spothero-facility-reviews'],
+        params: SpotHeroSpotheroFacilityReviewsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroFacilityReviewsResponse: ...
     @overload
     def request(
         self,
@@ -302024,6 +303269,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SpotHeroSpotheroMonthlySearchResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['spothero-performers'],
+        params: SpotHeroSpotheroPerformersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['spothero-performers-search'],
+        params: SpotHeroSpotheroPerformersSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformersSearchResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['spothero-performer'],
+        params: SpotHeroSpotheroPerformerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SpotHeroSpotheroPerformerResponse: ...
     @overload
     def request(
         self,
@@ -310364,6 +311645,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> WebtoonSearchResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['webtoon-search-suggest'],
+        params: WebtoonSearchSuggestParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> WebtoonSearchSuggestResponse: ...
     @overload
     def request(
         self,
