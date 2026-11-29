@@ -4115,6 +4115,7 @@ ModelAptoideReviewsResponse = TypedDict('ModelAptoideReviewsResponse', {
     'limit': NotRequired[int],
     'next_offset': NotRequired[int],
     'offset': NotRequired[int],
+    'order': NotRequired[str],
     'package': NotRequired[str],
     'reviews': NotRequired[list[ModelAptoideReview]],
     'sort': NotRequired[str],
@@ -17014,6 +17015,16 @@ ModelCraigslistHub = TypedDict('ModelCraigslistHub', {
     'name': NotRequired[str],
 }, total=False)
 
+ModelCraigslistHubsResponse = TypedDict('ModelCraigslistHubsResponse', {
+    'area': NotRequired[str],
+    'area_abbreviation': NotRequired[str],
+    'area_id': NotRequired[int],
+    'categories': NotRequired[list[str]],
+    'hubs': NotRequired[list[str]],
+    'other_urls': NotRequired[list[str]],
+    'source_url': NotRequired[str],
+}, total=False)
+
 ModelCraigslistLikelyCategoriesResponse = TypedDict('ModelCraigslistLikelyCategoriesResponse', {
     'area': NotRequired[str],
     'categories': NotRequired[list[str]],
@@ -17054,6 +17065,28 @@ ModelCraigslistLocation = TypedDict('ModelCraigslistLocation', {
 
 ModelCraigslistLocationsResponse = TypedDict('ModelCraigslistLocationsResponse', {
     'locations': NotRequired[list[ModelCraigslistLocation]],
+}, total=False)
+
+ModelCraigslistNearbyPostal = TypedDict('ModelCraigslistNearbyPostal', {
+    'area': NotRequired[str],
+    'area_id': NotRequired[int],
+    'city': NotRequired[str],
+    'country': NotRequired[str],
+    'distance_miles': NotRequired[float],
+    'hostname': NotRequired[str],
+    'lat': NotRequired[float],
+    'lon': NotRequired[float],
+    'postal': NotRequired[str],
+    'radius_miles': NotRequired[float],
+    'region': NotRequired[str],
+    'subarea_id': NotRequired[int],
+}, total=False)
+
+ModelCraigslistNearbyPostalResponse = TypedDict('ModelCraigslistNearbyPostalResponse', {
+    'lat': NotRequired[float],
+    'lon': NotRequired[float],
+    'postals': NotRequired[list[ModelCraigslistNearbyPostal]],
+    'total': NotRequired[int],
 }, total=False)
 
 ModelCraigslistNewPosting = TypedDict('ModelCraigslistNewPosting', {
@@ -17170,6 +17203,12 @@ ModelCraigslistCategoryFiltersResponseDoc = TypedDict('ModelCraigslistCategoryFi
     'msg': NotRequired[str],
 }, total=False)
 
+ModelCraigslistHubsResponseDoc = TypedDict('ModelCraigslistHubsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelCraigslistHubsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelCraigslistLikelyCategoriesResponseDoc = TypedDict('ModelCraigslistLikelyCategoriesResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelCraigslistLikelyCategoriesResponse],
@@ -17179,6 +17218,12 @@ ModelCraigslistLikelyCategoriesResponseDoc = TypedDict('ModelCraigslistLikelyCat
 ModelCraigslistLocationsResponseDoc = TypedDict('ModelCraigslistLocationsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelCraigslistLocationsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNearbyPostalResponseDoc = TypedDict('ModelCraigslistNearbyPostalResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelCraigslistNearbyPostalResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -55702,6 +55747,10 @@ ModelLichessEnumsResponse = TypedDict('ModelLichessEnumsResponse', {
     'standard_dtc': NotRequired[list[str]],
     'swiss_statuses': NotRequired[list[str]],
     'tablebase_variants': NotRequired[list[str]],
+    'tournament_statuses': NotRequired[list[str]],
+    'tv_channels': NotRequired[list[str]],
+    'user_game_colors': NotRequired[list[str]],
+    'user_game_sorts': NotRequired[list[str]],
     'user_perf_types': NotRequired[list[str]],
 }, total=False)
 
@@ -55724,6 +55773,12 @@ ModelLichessServerVersion = TypedDict('ModelLichessServerVersion', {
 ModelLichessServerVersionResponse = TypedDict('ModelLichessServerVersionResponse', {
     'server': NotRequired[ModelLichessServerVersion],
     'source_url': NotRequired[str],
+}, total=False)
+
+ModelLichessTextResponse = TypedDict('ModelLichessTextResponse', {
+    'lines': NotRequired[int],
+    'source_url': NotRequired[str],
+    'text': NotRequired[str],
 }, total=False)
 
 ModelLimitlessArchetypeShare = TypedDict('ModelLimitlessArchetypeShare', {
@@ -62742,6 +62797,45 @@ ModelMtggoldfishPrinting = TypedDict('ModelMtggoldfishPrinting', {
     'price_paper': NotRequired[float],
 }, total=False)
 
+ModelMtggoldfishSearchCard = TypedDict('ModelMtggoldfishSearchCard', {
+    'card': NotRequired[ModelMtggoldfishCardRef],
+    'foil': NotRequired[bool],
+    'price_paper': NotRequired[float],
+    'rarity': NotRequired[str],
+    'set_code': NotRequired[str],
+    'set_name': NotRequired[str],
+}, total=False)
+
+ModelMtggoldfishSearchDeck = TypedDict('ModelMtggoldfishSearchDeck', {
+    'archetype': NotRequired[str],
+    'archetype_slug': NotRequired[str],
+    'colors': NotRequired[str],
+    'format': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelMtggoldfishSearchResponse = TypedDict('ModelMtggoldfishSearchResponse', {
+    'cards': NotRequired[list[ModelMtggoldfishSearchCard]],
+    'decks': NotRequired[list[ModelMtggoldfishSearchDeck]],
+    'fetched_at': NotRequired[str],
+    'has_more': NotRequired[bool],
+    'mode': NotRequired[str],
+    'page': NotRequired[int],
+    'query': NotRequired[str],
+    'sort_by': NotRequired[str],
+    'sort_direction': NotRequired[str],
+    'total': NotRequired[int],
+    'tournaments': NotRequired[list[ModelMtggoldfishSearchTournament]],
+}, total=False)
+
+ModelMtggoldfishSearchTournament = TypedDict('ModelMtggoldfishSearchTournament', {
+    'date': NotRequired[str],
+    'format': NotRequired[str],
+    'name': NotRequired[str],
+    'tournament_id': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelMtggoldfishSetCard = TypedDict('ModelMtggoldfishSetCard', {
     'arena': NotRequired[ModelMtggoldfishPriceChange],
     'card_id': NotRequired[str],
@@ -62958,6 +63052,12 @@ ModelMtggoldfishPriceIndexResponseDoc = TypedDict('ModelMtggoldfishPriceIndexRes
 ModelMtggoldfishPriceListResponseDoc = TypedDict('ModelMtggoldfishPriceListResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelMtggoldfishPriceListResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelMtggoldfishSearchResponseDoc = TypedDict('ModelMtggoldfishSearchResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelMtggoldfishSearchResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -63590,13 +63690,31 @@ ModelNdtvVideosResponse = TypedDict('ModelNdtvVideosResponse', {
 ModelNetshortCard = TypedDict('ModelNetshortCard', {
     'cover': NotRequired[str],
     'episode_count': NotRequired[int],
+    'full_episodes_url': NotRequired[str],
     'id': NotRequired[str],
     'is_finished': NotRequired[bool],
     'labels': NotRequired[list[ModelNetshortLabel]],
+    'language': NotRequired[str],
     'library_id': NotRequired[str],
     'name': NotRequired[str],
     'synopsis': NotRequired[str],
     'url': NotRequired[str],
+}, total=False)
+
+ModelNetshortCurrentEpisode = TypedDict('ModelNetshortCurrentEpisode', {
+    'cover': NotRequired[str],
+    'created_at': NotRequired[str],
+    'duration_seconds': NotRequired[float],
+    'episode_id': NotRequired[str],
+    'gold_coin_price': NotRequired[int],
+    'introduce': NotRequired[str],
+    'locked': NotRequired[bool],
+    'number': NotRequired[int],
+    'published_at': NotRequired[str],
+    'title': NotRequired[str],
+    'updated_at': NotRequired[str],
+    'uploaded_at': NotRequired[str],
+    'web_cover': NotRequired[str],
 }, total=False)
 
 ModelNetshortEpisode = TypedDict('ModelNetshortEpisode', {
@@ -63604,6 +63722,7 @@ ModelNetshortEpisode = TypedDict('ModelNetshortEpisode', {
     'episode_id': NotRequired[str],
     'locked': NotRequired[bool],
     'number': NotRequired[int],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelNetshortGenreLabel = TypedDict('ModelNetshortGenreLabel', {
@@ -63629,6 +63748,7 @@ ModelNetshortGenresResponse = TypedDict('ModelNetshortGenresResponse', {
 }, total=False)
 
 ModelNetshortHomeResponse = TypedDict('ModelNetshortHomeResponse', {
+    'hero': NotRequired[list[ModelNetshortCard]],
     'language': NotRequired[str],
     'shelves': NotRequired[list[ModelNetshortShelf]],
 }, total=False)
@@ -63646,10 +63766,12 @@ ModelNetshortHotTitle = TypedDict('ModelNetshortHotTitle', {
     'cover': NotRequired[str],
     'entry_id': NotRequired[str],
     'episode_count': NotRequired[int],
+    'full_episodes_url': NotRequired[str],
     'hot_url': NotRequired[str],
     'id': NotRequired[str],
     'is_finished': NotRequired[bool],
     'labels': NotRequired[list[ModelNetshortLabel]],
+    'language': NotRequired[str],
     'library_id': NotRequired[str],
     'name': NotRequired[str],
     'synopsis': NotRequired[str],
@@ -63663,6 +63785,7 @@ ModelNetshortLabel = TypedDict('ModelNetshortLabel', {
 }, total=False)
 
 ModelNetshortListingResponse = TypedDict('ModelNetshortListingResponse', {
+    'featured_labels': NotRequired[list[ModelNetshortLabel]],
     'language': NotRequired[str],
     'page': NotRequired[int],
     'page_size': NotRequired[int],
@@ -63701,17 +63824,22 @@ ModelNetshortShelf = TypedDict('ModelNetshortShelf', {
 ModelNetshortTitleResponse = TypedDict('ModelNetshortTitleResponse', {
     'chase_count': NotRequired[str],
     'cover': NotRequired[str],
+    'current_episode': NotRequired[ModelNetshortCurrentEpisode],
     'episode_count': NotRequired[int],
     'episodes': NotRequired[list[ModelNetshortEpisode]],
     'has_more_episodes': NotRequired[bool],
+    'hot_url': NotRequired[str],
     'id': NotRequired[str],
     'is_delisted': NotRequired[bool],
     'labels': NotRequired[list[ModelNetshortLabel]],
+    'language': NotRequired[str],
     'library_id': NotRequired[str],
     'like_count': NotRequired[str],
     'name': NotRequired[str],
     'publish_time': NotRequired[str],
+    'recommendations': NotRequired[list[ModelNetshortCard]],
     'synopsis': NotRequired[str],
+    'translations': NotRequired[list[ModelNetshortTranslation]],
     'url': NotRequired[str],
 }, total=False)
 
@@ -63719,6 +63847,15 @@ ModelNetshortToplistResponse = TypedDict('ModelNetshortToplistResponse', {
     'board': NotRequired[str],
     'name': NotRequired[str],
     'titles': NotRequired[list[ModelNetshortCard]],
+}, total=False)
+
+ModelNetshortTranslation = TypedDict('ModelNetshortTranslation', {
+    'episode_count': NotRequired[int],
+    'iso': NotRequired[str],
+    'label': NotRequired[str],
+    'locale': NotRequired[str],
+    'title_id': NotRequired[str],
+    'url': NotRequired[str],
 }, total=False)
 
 ModelNetshortBrowseResponseDoc = TypedDict('ModelNetshortBrowseResponseDoc', {
@@ -69399,16 +69536,27 @@ ModelPeacockEpisode = TypedDict('ModelPeacockEpisode', {
     'audio_described': NotRequired[bool],
     'available': NotRequired[bool],
     'badging': NotRequired[list[str]],
+    'cast': NotRequired[list[str]],
     'certificate': NotRequired[str],
     'closed_captioned': NotRequired[bool],
     'content_id': NotRequired[str],
+    'directors': NotRequired[list[str]],
     'duration_minutes': NotRequired[int],
+    'extended_offer_end_ms': NotRequired[int],
+    'genres': NotRequired[list[str]],
+    'id': NotRequired[str],
     'images': NotRequired[dict[str, str]],
     'number': NotRequired[int],
+    'offer_end_ms': NotRequired[int],
+    'offer_start_ms': NotRequired[int],
+    'producers': NotRequired[list[str]],
     'season_number': NotRequired[int],
     'slug': NotRequired[str],
     'synopsis': NotRequired[str],
+    'target_audience': NotRequired[str],
     'title': NotRequired[str],
+    'title_long': NotRequired[str],
+    'title_medium': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
@@ -69416,6 +69564,11 @@ ModelPeacockGenre = TypedDict('ModelPeacockGenre', {
     'slug': NotRequired[str],
     'title': NotRequired[str],
     'url': NotRequired[str],
+}, total=False)
+
+ModelPeacockGenrePair = TypedDict('ModelPeacockGenrePair', {
+    'genre': NotRequired[list[str]],
+    'subgenre': NotRequired[list[str]],
 }, total=False)
 
 ModelPeacockGenresResponse = TypedDict('ModelPeacockGenresResponse', {
@@ -69441,8 +69594,11 @@ ModelPeacockSeason = TypedDict('ModelPeacockSeason', {
     'episode_count': NotRequired[int],
     'images': NotRequired[dict[str, str]],
     'number': NotRequired[int],
+    'provider_season_id': NotRequired[str],
     'slug': NotRequired[str],
+    'synopsis': NotRequired[str],
     'title': NotRequired[str],
+    'title_medium': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
@@ -69577,46 +69733,80 @@ ModelPeacockSportsResponse = TypedDict('ModelPeacockSportsResponse', {
 
 ModelPeacockTitleRef = TypedDict('ModelPeacockTitleRef', {
     'available': NotRequired[bool],
+    'cast': NotRequired[list[str]],
     'certificate': NotRequired[str],
+    'channel_name': NotRequired[str],
+    'classification': NotRequired[str],
+    'directors': NotRequired[list[str]],
     'duration_minutes': NotRequired[int],
     'episode_count': NotRequired[int],
     'genres': NotRequired[list[str]],
+    'gracenote_series_id': NotRequired[str],
+    'id': NotRequired[str],
     'images': NotRequired[dict[str, str]],
+    'merlin_series_id': NotRequired[str],
     'offer_end_ms': NotRequired[int],
     'offer_start_ms': NotRequired[int],
+    'producers': NotRequired[list[str]],
+    'provider_series_id': NotRequired[str],
     'season_count': NotRequired[int],
     'segments': NotRequired[list[str]],
     'slug': NotRequired[str],
     'synopsis': NotRequired[str],
+    'synopsis_long': NotRequired[str],
+    'target_audience': NotRequired[str],
     'title': NotRequired[str],
     'type': NotRequired[str],
     'url': NotRequired[str],
 }, total=False)
 
 ModelPeacockTitleResponse = TypedDict('ModelPeacockTitleResponse', {
+    'access_channel': NotRequired[str],
+    'alternative_date': NotRequired[str],
+    'audio_described': NotRequired[bool],
     'available': NotRequired[bool],
     'badging': NotRequired[list[str]],
     'cast': NotRequired[list[str]],
     'certificate': NotRequired[str],
+    'channel_name': NotRequired[str],
+    'classification': NotRequired[str],
+    'classifications': NotRequired[list[str]],
+    'closed_captioned': NotRequired[bool],
+    'content_id': NotRequired[str],
     'directors': NotRequired[list[str]],
+    'duration_minutes': NotRequired[int],
     'episode_count': NotRequired[int],
     'episodes': NotRequired[list[ModelPeacockEpisode]],
+    'extended_offer_end_ms': NotRequired[int],
+    'fan_critic_source': NotRequired[str],
+    'genre_list': NotRequired[list[ModelPeacockGenrePair]],
     'genres': NotRequired[list[str]],
+    'gracenote_series_id': NotRequired[str],
+    'id': NotRequired[str],
     'images': NotRequired[dict[str, str]],
     'media_type': NotRequired[str],
+    'merlin_series_id': NotRequired[str],
     'offer_end_ms': NotRequired[int],
     'offer_start_ms': NotRequired[int],
     'producers': NotRequired[list[str]],
+    'provider_series_id': NotRequired[str],
+    'rating': NotRequired[str],
     'recommendations': NotRequired[list[ModelPeacockTitleRef]],
     'season_count': NotRequired[int],
     'seasons': NotRequired[list[ModelPeacockSeason]],
     'segments': NotRequired[list[str]],
+    'shortforms': NotRequired[list[dict[str, Any]]],
     'slug': NotRequired[str],
     'synopsis': NotRequired[str],
+    'synopsis_seo': NotRequired[str],
+    'target_audience': NotRequired[str],
     'title': NotRequired[str],
+    'title_medium': NotRequired[str],
+    'title_seo': NotRequired[str],
     'type': NotRequired[str],
     'upcoming': NotRequired[bool],
     'url': NotRequired[str],
+    'year': NotRequired[int],
 }, total=False)
 
 ModelPeacockVodchannel = TypedDict('ModelPeacockVodchannel', {
@@ -112260,6 +112450,12 @@ ModelZdnetAuthorTopic = TypedDict('ModelZdnetAuthorTopic', {
     'url': NotRequired[str],
 }, total=False)
 
+ModelZedgeBatteryLevelEntry = TypedDict('ModelZedgeBatteryLevelEntry', {
+    'battery_level': NotRequired[str],
+    'preview_url': NotRequired[str],
+    'thumbnail_url': NotRequired[str],
+}, total=False)
+
 ModelZedgeBrowseResponse = TypedDict('ModelZedgeBrowseResponse', {
     'has_more': NotRequired[bool],
     'item_type': NotRequired[str],
@@ -112320,14 +112516,31 @@ ModelZedgeCreatorsResponse = TypedDict('ModelZedgeCreatorsResponse', {
     'next': NotRequired[str],
 }, total=False)
 
+ModelZedgeDynamicEntry = TypedDict('ModelZedgeDynamicEntry', {
+    'day_phase': NotRequired[str],
+    'preview_url': NotRequired[str],
+    'thumbnail_url': NotRequired[str],
+}, total=False)
+
+ModelZedgeImagePair = TypedDict('ModelZedgeImagePair', {
+    'preview_url': NotRequired[str],
+    'thumbnail_url': NotRequired[str],
+}, total=False)
+
 ModelZedgeItem = TypedDict('ModelZedgeItem', {
+    'battery_level_entries': NotRequired[list[ModelZedgeBatteryLevelEntry]],
     'category': NotRequired[str],
     'creator': NotRequired[ModelZedgeCreator],
     'description': NotRequired[str],
     'download_count': NotRequired[int],
     'duration_ms': NotRequired[int],
+    'dynamic_entries': NotRequired[list[ModelZedgeDynamicEntry]],
+    'gradient_end': NotRequired[str],
+    'gradient_start': NotRequired[str],
     'id': NotRequired[str],
+    'landscape': NotRequired[ModelZedgeImagePair],
     'licensed': NotRequired[bool],
+    'micro_thumbnail': NotRequired[str],
     'origin': NotRequired[str],
     'preview_url': NotRequired[str],
     'price': NotRequired[ModelZedgePrice],
@@ -114839,6 +115052,7 @@ AptoideAppParams = TypedDict('AptoideAppParams', {
     'package': NotRequired[str],
     'app_id': NotRequired[int],
     'md5': NotRequired[str],
+    'vercode': NotRequired[int],
     'store': NotRequired[str],
     'language': NotRequired[Literal['en_US', 'ar_SA', 'bg_BG', 'bn_BD', 'de_DE', 'el_GR', 'es_ES', 'fa_IR', 'fr_FR', 'hi_IN', 'hu_HU', 'id_ID', 'it_IT', 'mr_IN', 'ms_MY', 'my_MM', 'nl_NL', 'pa_IN', 'pl_PL', 'pt_BR', 'pt_PT', 'ro_RO', 'ru_RU', 'sr_CS', 'th_TH', 'tr_TR', 'vi_VN', 'zh_CN', 'es_MX', 'ja_JP', 'ko_KR', 'uk_UA']],
 }, total=False)
@@ -114869,6 +115083,8 @@ AptoideListParams = TypedDict('AptoideListParams', {
     'collection': NotRequired[str],
     'sort': NotRequired[Literal['latest', 'added', 'downloads', 'rating', 'trending7d', 'trending30d', 'trending90d']],
     'order': NotRequired[Literal['asc', 'desc']],
+    'added_min': NotRequired[str],
+    'added_max': NotRequired[str],
     'offset': NotRequired[int],
     'limit': NotRequired[int],
 }, total=False)
@@ -114881,6 +115097,7 @@ AptoideReviewsParams = TypedDict('AptoideReviewsParams', {
     'package': Required[str],
     'source': NotRequired[Literal['reviews', 'comments']],
     'sort': NotRequired[Literal['relevance', 'latest', 'points', 'rating']],
+    'order': NotRequired[Literal['asc', 'desc']],
     'offset': NotRequired[int],
     'limit': NotRequired[int],
 }, total=False)
@@ -114893,6 +115110,7 @@ AptoideSearchParams = TypedDict('AptoideSearchParams', {
     'query': Required[str],
     'type': NotRequired[Literal['apps', 'stores']],
     'trusted': NotRequired[bool],
+    'store': NotRequired[str],
     'offset': NotRequired[int],
     'limit': NotRequired[int],
 }, total=False)
@@ -114916,6 +115134,8 @@ AptoideStoreParams = TypedDict('AptoideStoreParams', {
     'store': Required[str],
     'sort': NotRequired[Literal['latest', 'added', 'downloads', 'rating', 'trending7d', 'trending30d', 'trending90d']],
     'order': NotRequired[Literal['asc', 'desc']],
+    'added_min': NotRequired[str],
+    'added_max': NotRequired[str],
     'offset': NotRequired[int],
     'limit': NotRequired[int],
 }, total=False)
@@ -118315,15 +118535,6 @@ ChessComChesscomPlayerGameArchivesParams = TypedDict('ChessComChesscomPlayerGame
     'username': Required[str],
 }, total=False)
 
-ChessComChesscomPlayerLiveGamesBaseTimeResponse = Any
-ChessComChesscomPlayerLiveGamesBaseTimeParams = TypedDict('ChessComChesscomPlayerLiveGamesBaseTimeParams', {
-    '_response_type': NotRequired[ResponseType],
-    '_timeout': NotRequired[float],
-    '_headers': NotRequired[Mapping[str, str]],
-    'username': Required[str],
-    'base_time': Required[int],
-}, total=False)
-
 ChessComChesscomPlayerLiveGamesResponse = Any
 ChessComChesscomPlayerLiveGamesParams = TypedDict('ChessComChesscomPlayerLiveGamesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -120160,6 +120371,14 @@ CraigslistCategoryFiltersParams = TypedDict('CraigslistCategoryFiltersParams', {
     'area': NotRequired[str],
 }, total=False)
 
+CraigslistHubsResponse = ModelCraigslistHubsResponseDoc
+CraigslistHubsParams = TypedDict('CraigslistHubsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'area': Required[str],
+}, total=False)
+
 CraigslistLikelyCategoriesResponse = ModelCraigslistLikelyCategoriesResponseDoc
 CraigslistLikelyCategoriesParams = TypedDict('CraigslistLikelyCategoriesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -120171,6 +120390,15 @@ CraigslistLikelyCategoriesParams = TypedDict('CraigslistLikelyCategoriesParams',
 
 CraigslistLocationsResponse = ModelCraigslistLocationsResponseDoc
 CraigslistLocationsParams = TypedDict('CraigslistLocationsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lat': Required[float],
+    'lon': Required[float],
+}, total=False)
+
+CraigslistNearbyPostalResponse = ModelCraigslistNearbyPostalResponseDoc
+CraigslistNearbyPostalParams = TypedDict('CraigslistNearbyPostalParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -138061,6 +138289,33 @@ LichessBroadcastParams = TypedDict('LichessBroadcastParams', {
     'id': Required[str],
 }, total=False)
 
+LichessBroadcastPgnResponse = Any
+LichessBroadcastPgnParams = TypedDict('LichessBroadcastPgnParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'clocks': NotRequired[bool],
+    'comments': NotRequired[bool],
+}, total=False)
+
+LichessBroadcastPlayerResponse = Any
+LichessBroadcastPlayerParams = TypedDict('LichessBroadcastPlayerParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'playerId': Required[str],
+}, total=False)
+
+LichessBroadcastPlayersResponse = Any
+LichessBroadcastPlayersParams = TypedDict('LichessBroadcastPlayersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
 LichessBroadcastRoundResponse = Any
 LichessBroadcastRoundParams = TypedDict('LichessBroadcastRoundParams', {
     '_response_type': NotRequired[ResponseType],
@@ -138077,6 +138332,33 @@ LichessBroadcastRoundPgnParams = TypedDict('LichessBroadcastRoundPgnParams', {
     'id': Required[str],
     'clocks': NotRequired[bool],
     'comments': NotRequired[bool],
+}, total=False)
+
+LichessBroadcastTeamsResponse = Any
+LichessBroadcastTeamsParams = TypedDict('LichessBroadcastTeamsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+LichessBroadcastsResponse = Any
+LichessBroadcastsParams = TypedDict('LichessBroadcastsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'nb': NotRequired[int],
+    'live': NotRequired[bool],
+    'html': NotRequired[bool],
+}, total=False)
+
+LichessBroadcastsByUserResponse = Any
+LichessBroadcastsByUserParams = TypedDict('LichessBroadcastsByUserParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'page': NotRequired[int],
 }, total=False)
 
 LichessBroadcastsSearchResponse = Any
@@ -138130,12 +138412,37 @@ LichessFidePlayerParams = TypedDict('LichessFidePlayerParams', {
     'id': Required[int],
 }, total=False)
 
+LichessFideRatingsResponse = Any
+LichessFideRatingsParams = TypedDict('LichessFideRatingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[int],
+}, total=False)
+
 LichessFideSearchResponse = Any
 LichessFideSearchParams = TypedDict('LichessFideSearchParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'q': Required[str],
+}, total=False)
+
+LichessGameResponse = Any
+LichessGameParams = TypedDict('LichessGameParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'evals': NotRequired[bool],
+    'accuracy': NotRequired[bool],
+    'opening': NotRequired[bool],
+    'division': NotRequired[bool],
+    'literate': NotRequired[bool],
 }, total=False)
 
 LichessLeaderboardResponse = Any
@@ -138165,6 +138472,20 @@ LichessOpeningMastersParams = TypedDict('LichessOpeningMastersParams', {
     'until': NotRequired[str],
     'moves': NotRequired[int],
     'topGames': NotRequired[int],
+}, total=False)
+
+LichessPlayerAutocompleteResponse = Any
+LichessPlayerAutocompleteParams = TypedDict('LichessPlayerAutocompleteParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'term': Required[str],
+    'object': NotRequired[bool],
+    'names': NotRequired[bool],
+    'team': NotRequired[str],
+    'tour': NotRequired[str],
+    'swiss': NotRequired[str],
+    'teacher': NotRequired[bool],
 }, total=False)
 
 LichessPuzzleResponse = Any
@@ -138225,8 +138546,84 @@ LichessSimulsParams = TypedDict('LichessSimulsParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+LichessStreamersResponse = Any
+LichessStreamersParams = TypedDict('LichessStreamersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+LichessStudiesResponse = Any
+LichessStudiesParams = TypedDict('LichessStudiesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'topics': NotRequired[bool],
+    'max': NotRequired[int],
+}, total=False)
+
+LichessStudyChapterPgnResponse = Any
+LichessStudyChapterPgnParams = TypedDict('LichessStudyChapterPgnParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'studyId': Required[str],
+    'chapterId': Required[str],
+    'clocks': NotRequired[bool],
+    'comments': NotRequired[bool],
+    'variations': NotRequired[bool],
+    'orientation': NotRequired[bool],
+}, total=False)
+
+LichessStudyPgnResponse = Any
+LichessStudyPgnParams = TypedDict('LichessStudyPgnParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'studyId': Required[str],
+    'clocks': NotRequired[bool],
+    'comments': NotRequired[bool],
+    'variations': NotRequired[bool],
+    'orientation': NotRequired[bool],
+}, total=False)
+
 LichessSwissResponse = Any
 LichessSwissParams = TypedDict('LichessSwissParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+LichessSwissGamesResponse = Any
+LichessSwissGamesParams = TypedDict('LichessSwissGamesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'player': Required[str],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'evals': NotRequired[bool],
+    'accuracy': NotRequired[bool],
+    'opening': NotRequired[bool],
+    'division': NotRequired[bool],
+}, total=False)
+
+LichessSwissResultsResponse = Any
+LichessSwissResultsParams = TypedDict('LichessSwissResultsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'nb': NotRequired[int],
+}, total=False)
+
+LichessSwissTrfResponse = Any
+LichessSwissTrfParams = TypedDict('LichessSwissTrfParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -138241,6 +138638,26 @@ LichessTablebaseParams = TypedDict('LichessTablebaseParams', {
     'variant': Required[Literal['standard', 'atomic', 'antichess']],
     'fen': Required[str],
     'dtc': NotRequired[Literal['never', 'auxiliary', 'always']],
+}, total=False)
+
+LichessTeamResponse = Any
+LichessTeamParams = TypedDict('LichessTeamParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'teamId': Required[str],
+}, total=False)
+
+LichessTeamArenaResponse = Any
+LichessTeamArenaParams = TypedDict('LichessTeamArenaParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'teamId': Required[str],
+    'max': NotRequired[int],
+    'status': NotRequired[Literal['created', 'started', 'finished']],
+    'createdBy': NotRequired[str],
+    'name': NotRequired[str],
 }, total=False)
 
 LichessTeamSwissResponse = Any
@@ -138281,6 +138698,23 @@ LichessTournamentParams = TypedDict('LichessTournamentParams', {
     'page': NotRequired[int],
 }, total=False)
 
+LichessTournamentGamesResponse = Any
+LichessTournamentGamesParams = TypedDict('LichessTournamentGamesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'player': Required[str],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'evals': NotRequired[bool],
+    'accuracy': NotRequired[bool],
+    'opening': NotRequired[bool],
+    'division': NotRequired[bool],
+}, total=False)
+
 LichessTournamentResultsResponse = Any
 LichessTournamentResultsParams = TypedDict('LichessTournamentResultsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -138289,6 +138723,14 @@ LichessTournamentResultsParams = TypedDict('LichessTournamentResultsParams', {
     'id': Required[str],
     'nb': NotRequired[int],
     'sheet': NotRequired[bool],
+}, total=False)
+
+LichessTournamentTeamsResponse = Any
+LichessTournamentTeamsParams = TypedDict('LichessTournamentTeamsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
 }, total=False)
 
 LichessTournamentsResponse = Any
@@ -138305,6 +138747,20 @@ LichessTvChannelsParams = TypedDict('LichessTvChannelsParams', {
     '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
+LichessTvGamesResponse = Any
+LichessTvGamesParams = TypedDict('LichessTvGamesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'channel': Required[Literal['best', 'bot', 'blitz', 'racingKings', 'ultraBullet', 'bullet', 'classical', 'threeCheck', 'antichess', 'computer', 'horde', 'rapid', 'atomic', 'crazyhouse', 'chess960', 'kingOfTheHill']],
+    'nb': NotRequired[int],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'opening': NotRequired[bool],
+}, total=False)
+
 LichessUserResponse = Any
 LichessUserParams = TypedDict('LichessUserParams', {
     '_response_type': NotRequired[ResponseType],
@@ -138314,6 +138770,60 @@ LichessUserParams = TypedDict('LichessUserParams', {
     'trophies': NotRequired[bool],
     'profile': NotRequired[bool],
     'rank': NotRequired[bool],
+}, total=False)
+
+LichessUserActivityResponse = Any
+LichessUserActivityParams = TypedDict('LichessUserActivityParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+}, total=False)
+
+LichessUserCurrentGameResponse = Any
+LichessUserCurrentGameParams = TypedDict('LichessUserCurrentGameParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'evals': NotRequired[bool],
+    'accuracy': NotRequired[bool],
+    'opening': NotRequired[bool],
+    'division': NotRequired[bool],
+    'literate': NotRequired[bool],
+}, total=False)
+
+LichessUserGamesResponse = Any
+LichessUserGamesParams = TypedDict('LichessUserGamesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'max': NotRequired[int],
+    'since': NotRequired[int],
+    'until': NotRequired[int],
+    'vs': NotRequired[str],
+    'rated': NotRequired[bool],
+    'perfType': NotRequired[Literal['ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence', 'chess960', 'crazyhouse', 'antichess', 'atomic', 'horde', 'kingOfTheHill', 'racingKings', 'threeCheck']],
+    'color': NotRequired[Literal['white', 'black']],
+    'analysed': NotRequired[bool],
+    'moves': NotRequired[bool],
+    'pgnInJson': NotRequired[bool],
+    'tags': NotRequired[bool],
+    'clocks': NotRequired[bool],
+    'evals': NotRequired[bool],
+    'accuracy': NotRequired[bool],
+    'opening': NotRequired[bool],
+    'division': NotRequired[bool],
+    'ongoing': NotRequired[bool],
+    'finished': NotRequired[bool],
+    'literate': NotRequired[bool],
+    'lastFen': NotRequired[bool],
+    'sort': NotRequired[Literal['dateAsc', 'dateDesc']],
 }, total=False)
 
 LichessUserPerfResponse = Any
@@ -138331,6 +138841,37 @@ LichessUserRatingHistoryParams = TypedDict('LichessUserRatingHistoryParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'username': Required[str],
+}, total=False)
+
+LichessUserTournamentsCreatedResponse = Any
+LichessUserTournamentsCreatedParams = TypedDict('LichessUserTournamentsCreatedParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'nb': NotRequired[int],
+    'status': NotRequired[Literal['created', 'started', 'finished']],
+}, total=False)
+
+LichessUserTournamentsPlayedResponse = Any
+LichessUserTournamentsPlayedParams = TypedDict('LichessUserTournamentsPlayedParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+    'nb': NotRequired[int],
+    'performance': NotRequired[bool],
+}, total=False)
+
+LichessUsersStatusResponse = Any
+LichessUsersStatusParams = TypedDict('LichessUsersStatusParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'ids': Required[str],
+    'withSignal': NotRequired[bool],
+    'withGameIds': NotRequired[bool],
+    'withGameMetas': NotRequired[bool],
 }, total=False)
 
 LichessVersionResponse = Any
@@ -142499,6 +143040,7 @@ MtggoldfishDeckSearchParams = TypedDict('MtggoldfishDeckSearchParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+    'query': NotRequired[str],
     'name': NotRequired[str],
     'format': NotRequired[Literal['standard', 'modern', 'pioneer', 'historic', 'explorer', 'timeless', 'alchemy', 'pauper', 'legacy', 'vintage', 'penny_dreadful', 'premodern', 'duel_commander', 'commander', 'brawl', 'arena_singleton', 'gladiator', 'artisan_historic', 'cascade', 'oathbreaker', 'canadian_highlander', 'old_school', 'no_banned_list_modern', 'frontier', 'tiny_leaders', 'limited', 'block', 'free_form']],
     'types': NotRequired[str],
@@ -142567,6 +143109,18 @@ MtggoldfishPriceListParams = TypedDict('MtggoldfishPriceListParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'list': Required[Literal['standard', 'pioneer', 'modern_one', 'modern_two', 'legacy_one', 'legacy_two', 'special', 'boosters']],
     'type': NotRequired[Literal['paper', 'online']],
+}, total=False)
+
+MtggoldfishSearchResponse = ModelMtggoldfishSearchResponseDoc
+MtggoldfishSearchParams = TypedDict('MtggoldfishSearchParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'query': Required[str],
+    'mode': NotRequired[Literal['cards', 'printings', 'decks', 'tournaments']],
+    'sort_by': NotRequired[Literal['name', 'set', 'rarity']],
+    'sort_direction': NotRequired[Literal['asc', 'desc']],
+    'page': NotRequired[int],
 }, total=False)
 
 MtggoldfishSetResponse = ModelMtggoldfishSetResponseDoc
@@ -144017,7 +144571,7 @@ NetShortNetshortPopularLabelsParams = TypedDict('NetShortNetshortPopularLabelsPa
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'language': NotRequired[Literal['en_US', 'ja_JP']],
+    'language': NotRequired[Literal['en_US', 'zh_TW', 'ja_JP', 'ko_KR', 'es_ES', 'th_TH', 'id_ID', 'pt_PT', 'zh_CN', 'it_IT', 'de_DE', 'fr_FR', 'tr_TR', 'ms_MY', 'ar_AE', 'vi_VN', 'hi_IN']],
 }, total=False)
 
 NetShortNetshortSearchResponse = ModelNetshortSearchResponseDoc
@@ -144028,7 +144582,7 @@ NetShortNetshortSearchParams = TypedDict('NetShortNetshortSearchParams', {
     'query': Required[str],
     'page': NotRequired[int],
     'page_size': NotRequired[int],
-    'language': NotRequired[Literal['en_US', 'ja_JP']],
+    'language': NotRequired[Literal['en_US', 'zh_TW', 'ja_JP', 'ko_KR', 'es_ES', 'th_TH', 'id_ID', 'pt_PT', 'zh_CN', 'it_IT', 'de_DE', 'fr_FR', 'tr_TR', 'ms_MY', 'ar_AE', 'vi_VN', 'hi_IN']],
 }, total=False)
 
 NetShortNetshortTitleResponse = ModelNetshortTitleResponseDoc
@@ -154466,7 +155020,7 @@ SnkrdunkMarketParams = TypedDict('SnkrdunkMarketParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'department': NotRequired[Literal['sneakers', 'streetwear']],
+    'department': NotRequired[Literal['sneakers', 'streetwear', 'trading-cards']],
     'type': NotRequired[Literal['hottest', 'underRetail', 'newDrop', 'priceDown', 'releaseCalendar', 'all']],
     'currency': NotRequired[Literal['USD', 'JPY', 'SGD', 'AUD', 'NZD', 'HKD', 'KRW', 'THB', 'CAD']],
     'country': NotRequired[str],
@@ -161906,6 +162460,24 @@ UberEatsUbereatsStoreReviewsParams = TypedDict('UberEatsUbereatsStoreReviewsPara
     'store_id': Required[str],
 }, total=False)
 
+UfcAthletesResponse = ModelAppResponse
+UfcAthletesParams = TypedDict('UfcAthletesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'page': NotRequired[int],
+    'search': NotRequired[str],
+}, total=False)
+
+UfcAthleteResponse = ModelAppResponse
+UfcAthleteParams = TypedDict('UfcAthleteParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'slug': Required[str],
+    'page': NotRequired[int],
+}, total=False)
+
 UfcEventsResponse = ModelAppResponse
 UfcEventsParams = TypedDict('UfcEventsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -166800,7 +167372,6 @@ class ChessComGroup:
     def chesscom_player_game_month(self, **params: Unpack[ChessComChesscomPlayerGameMonthParams]) -> ChessComChesscomPlayerGameMonthResponse: ...
     def chesscom_player_game_month_pgn(self, **params: Unpack[ChessComChesscomPlayerGameMonthPgnParams]) -> ChessComChesscomPlayerGameMonthPgnResponse: ...
     def chesscom_player_game_archives(self, **params: Unpack[ChessComChesscomPlayerGameArchivesParams]) -> ChessComChesscomPlayerGameArchivesResponse: ...
-    def chesscom_player_live_games_base_time(self, **params: Unpack[ChessComChesscomPlayerLiveGamesBaseTimeParams]) -> ChessComChesscomPlayerLiveGamesBaseTimeResponse: ...
     def chesscom_player_live_games(self, **params: Unpack[ChessComChesscomPlayerLiveGamesParams]) -> ChessComChesscomPlayerLiveGamesResponse: ...
     def chesscom_player_games_to_move(self, **params: Unpack[ChessComChesscomPlayerGamesToMoveParams]) -> ChessComChesscomPlayerGamesToMoveResponse: ...
     def chesscom_player_is_online(self, **params: Unpack[ChessComChesscomPlayerIsOnlineParams]) -> ChessComChesscomPlayerIsOnlineResponse: ...
@@ -167042,8 +167613,10 @@ class CraigslistGroup:
     def categories(self, **params: Unpack[CraigslistCategoriesParams]) -> CraigslistCategoriesResponse: ...
     def category_counts(self, **params: Unpack[CraigslistCategoryCountsParams]) -> CraigslistCategoryCountsResponse: ...
     def category_filters(self, **params: Unpack[CraigslistCategoryFiltersParams]) -> CraigslistCategoryFiltersResponse: ...
+    def hubs(self, **params: Unpack[CraigslistHubsParams]) -> CraigslistHubsResponse: ...
     def likely_categories(self, **params: Unpack[CraigslistLikelyCategoriesParams]) -> CraigslistLikelyCategoriesResponse: ...
     def locations(self, **params: Unpack[CraigslistLocationsParams]) -> CraigslistLocationsResponse: ...
+    def nearby_postal(self, **params: Unpack[CraigslistNearbyPostalParams]) -> CraigslistNearbyPostalResponse: ...
     def new_postings(self, **params: Unpack[CraigslistNewPostingsParams]) -> CraigslistNewPostingsResponse: ...
     def new_postings_index(self, **params: Unpack[CraigslistNewPostingsIndexParams]) -> CraigslistNewPostingsIndexResponse: ...
     def posting(self, **params: Unpack[CraigslistPostingParams]) -> CraigslistPostingResponse: ...
@@ -169192,18 +169765,27 @@ class LevelsFyiGroup:
 
 class LichessGroup:
     def broadcast(self, **params: Unpack[LichessBroadcastParams]) -> LichessBroadcastResponse: ...
+    def broadcast_pgn(self, **params: Unpack[LichessBroadcastPgnParams]) -> LichessBroadcastPgnResponse: ...
+    def broadcast_player(self, **params: Unpack[LichessBroadcastPlayerParams]) -> LichessBroadcastPlayerResponse: ...
+    def broadcast_players(self, **params: Unpack[LichessBroadcastPlayersParams]) -> LichessBroadcastPlayersResponse: ...
     def broadcast_round(self, **params: Unpack[LichessBroadcastRoundParams]) -> LichessBroadcastRoundResponse: ...
     def broadcast_round_pgn(self, **params: Unpack[LichessBroadcastRoundPgnParams]) -> LichessBroadcastRoundPgnResponse: ...
+    def broadcast_teams(self, **params: Unpack[LichessBroadcastTeamsParams]) -> LichessBroadcastTeamsResponse: ...
+    def broadcasts(self, **params: Unpack[LichessBroadcastsParams]) -> LichessBroadcastsResponse: ...
+    def broadcasts_by_user(self, **params: Unpack[LichessBroadcastsByUserParams]) -> LichessBroadcastsByUserResponse: ...
     def broadcasts_search(self, **params: Unpack[LichessBroadcastsSearchParams]) -> LichessBroadcastsSearchResponse: ...
     def broadcasts_top(self, **params: Unpack[LichessBroadcastsTopParams]) -> LichessBroadcastsTopResponse: ...
     def cloud_eval(self, **params: Unpack[LichessCloudEvalParams]) -> LichessCloudEvalResponse: ...
     def crosstable(self, **params: Unpack[LichessCrosstableParams]) -> LichessCrosstableResponse: ...
     def enums(self, **params: Unpack[LichessEnumsParams]) -> LichessEnumsResponse: ...
     def fide_player(self, **params: Unpack[LichessFidePlayerParams]) -> LichessFidePlayerResponse: ...
+    def fide_ratings(self, **params: Unpack[LichessFideRatingsParams]) -> LichessFideRatingsResponse: ...
     def fide_search(self, **params: Unpack[LichessFideSearchParams]) -> LichessFideSearchResponse: ...
+    def game(self, **params: Unpack[LichessGameParams]) -> LichessGameResponse: ...
     def leaderboard(self, **params: Unpack[LichessLeaderboardParams]) -> LichessLeaderboardResponse: ...
     def leaderboards(self, **params: Unpack[LichessLeaderboardsParams]) -> LichessLeaderboardsResponse: ...
     def opening_masters(self, **params: Unpack[LichessOpeningMastersParams]) -> LichessOpeningMastersResponse: ...
+    def player_autocomplete(self, **params: Unpack[LichessPlayerAutocompleteParams]) -> LichessPlayerAutocompleteResponse: ...
     def puzzle(self, **params: Unpack[LichessPuzzleParams]) -> LichessPuzzleResponse: ...
     def puzzle_batch(self, **params: Unpack[LichessPuzzleBatchParams]) -> LichessPuzzleBatchResponse: ...
     def puzzle_daily(self, **params: Unpack[LichessPuzzleDailyParams]) -> LichessPuzzleDailyResponse: ...
@@ -169211,18 +169793,36 @@ class LichessGroup:
     def puzzle_next(self, **params: Unpack[LichessPuzzleNextParams]) -> LichessPuzzleNextResponse: ...
     def puzzle_themes(self, **params: Unpack[LichessPuzzleThemesParams]) -> LichessPuzzleThemesResponse: ...
     def simuls(self, **params: Unpack[LichessSimulsParams]) -> LichessSimulsResponse: ...
+    def streamers(self, **params: Unpack[LichessStreamersParams]) -> LichessStreamersResponse: ...
+    def studies(self, **params: Unpack[LichessStudiesParams]) -> LichessStudiesResponse: ...
+    def study_chapter_pgn(self, **params: Unpack[LichessStudyChapterPgnParams]) -> LichessStudyChapterPgnResponse: ...
+    def study_pgn(self, **params: Unpack[LichessStudyPgnParams]) -> LichessStudyPgnResponse: ...
     def swiss(self, **params: Unpack[LichessSwissParams]) -> LichessSwissResponse: ...
+    def swiss_games(self, **params: Unpack[LichessSwissGamesParams]) -> LichessSwissGamesResponse: ...
+    def swiss_results(self, **params: Unpack[LichessSwissResultsParams]) -> LichessSwissResultsResponse: ...
+    def swiss_trf(self, **params: Unpack[LichessSwissTrfParams]) -> LichessSwissTrfResponse: ...
     def tablebase(self, **params: Unpack[LichessTablebaseParams]) -> LichessTablebaseResponse: ...
+    def team(self, **params: Unpack[LichessTeamParams]) -> LichessTeamResponse: ...
+    def team_arena(self, **params: Unpack[LichessTeamArenaParams]) -> LichessTeamArenaResponse: ...
     def team_swiss(self, **params: Unpack[LichessTeamSwissParams]) -> LichessTeamSwissResponse: ...
     def teams(self, **params: Unpack[LichessTeamsParams]) -> LichessTeamsResponse: ...
     def teams_search(self, **params: Unpack[LichessTeamsSearchParams]) -> LichessTeamsSearchResponse: ...
     def tournament(self, **params: Unpack[LichessTournamentParams]) -> LichessTournamentResponse: ...
+    def tournament_games(self, **params: Unpack[LichessTournamentGamesParams]) -> LichessTournamentGamesResponse: ...
     def tournament_results(self, **params: Unpack[LichessTournamentResultsParams]) -> LichessTournamentResultsResponse: ...
+    def tournament_teams(self, **params: Unpack[LichessTournamentTeamsParams]) -> LichessTournamentTeamsResponse: ...
     def tournaments(self, **params: Unpack[LichessTournamentsParams]) -> LichessTournamentsResponse: ...
     def tv_channels(self, **params: Unpack[LichessTvChannelsParams]) -> LichessTvChannelsResponse: ...
+    def tv_games(self, **params: Unpack[LichessTvGamesParams]) -> LichessTvGamesResponse: ...
     def user(self, **params: Unpack[LichessUserParams]) -> LichessUserResponse: ...
+    def user_activity(self, **params: Unpack[LichessUserActivityParams]) -> LichessUserActivityResponse: ...
+    def user_current_game(self, **params: Unpack[LichessUserCurrentGameParams]) -> LichessUserCurrentGameResponse: ...
+    def user_games(self, **params: Unpack[LichessUserGamesParams]) -> LichessUserGamesResponse: ...
     def user_perf(self, **params: Unpack[LichessUserPerfParams]) -> LichessUserPerfResponse: ...
     def user_rating_history(self, **params: Unpack[LichessUserRatingHistoryParams]) -> LichessUserRatingHistoryResponse: ...
+    def user_tournaments_created(self, **params: Unpack[LichessUserTournamentsCreatedParams]) -> LichessUserTournamentsCreatedResponse: ...
+    def user_tournaments_played(self, **params: Unpack[LichessUserTournamentsPlayedParams]) -> LichessUserTournamentsPlayedResponse: ...
+    def users_status(self, **params: Unpack[LichessUsersStatusParams]) -> LichessUsersStatusResponse: ...
     def version(self, **params: Unpack[LichessVersionParams]) -> LichessVersionResponse: ...
 
 class LimitlessTcgGroup:
@@ -169698,6 +170298,7 @@ class MtggoldfishGroup:
     def price_history(self, **params: Unpack[MtggoldfishPriceHistoryParams]) -> MtggoldfishPriceHistoryResponse: ...
     def price_index(self, **params: Unpack[MtggoldfishPriceIndexParams]) -> MtggoldfishPriceIndexResponse: ...
     def price_list(self, **params: Unpack[MtggoldfishPriceListParams]) -> MtggoldfishPriceListResponse: ...
+    def search(self, **params: Unpack[MtggoldfishSearchParams]) -> MtggoldfishSearchResponse: ...
     def set(self, **params: Unpack[MtggoldfishSetParams]) -> MtggoldfishSetResponse: ...
     def sets(self, **params: Unpack[MtggoldfishSetsParams]) -> MtggoldfishSetsResponse: ...
     def staples(self, **params: Unpack[MtggoldfishStaplesParams]) -> MtggoldfishStaplesResponse: ...
@@ -172172,6 +172773,8 @@ class UberEatsGroup:
     def ubereats_store_reviews(self, **params: Unpack[UberEatsUbereatsStoreReviewsParams]) -> UberEatsUbereatsStoreReviewsResponse: ...
 
 class UfcGroup:
+    def athletes(self, **params: Unpack[UfcAthletesParams]) -> UfcAthletesResponse: ...
+    def athlete(self, **params: Unpack[UfcAthleteParams]) -> UfcAthleteResponse: ...
     def events(self, **params: Unpack[UfcEventsParams]) -> UfcEventsResponse: ...
     def event(self, **params: Unpack[UfcEventParams]) -> UfcEventResponse: ...
     def fight(self, **params: Unpack[UfcFightParams]) -> UfcFightResponse: ...
@@ -173325,7 +173928,6 @@ OperationId = Literal[
     'chesscom-player-game-month',
     'chesscom-player-game-month-pgn',
     'chesscom-player-game-archives',
-    'chesscom-player-live-games-base-time',
     'chesscom-player-live-games',
     'chesscom-player-games-to-move',
     'chesscom-player-is-online',
@@ -173516,8 +174118,10 @@ OperationId = Literal[
     'craigslist-categories',
     'craigslist-category-counts',
     'craigslist-category-filters',
+    'craigslist-hubs',
     'craigslist-likely-categories',
     'craigslist-locations',
+    'craigslist-nearby-postal',
     'craigslist-new-postings',
     'craigslist-new-postings-index',
     'craigslist-posting',
@@ -175318,18 +175922,27 @@ OperationId = Literal[
     'levelsfyi-sitemap',
     'levelsfyi-top-companies',
     'lichess-broadcast',
+    'lichess-broadcast-pgn',
+    'lichess-broadcast-player',
+    'lichess-broadcast-players',
     'lichess-broadcast-round',
     'lichess-broadcast-round-pgn',
+    'lichess-broadcast-teams',
+    'lichess-broadcasts',
+    'lichess-broadcasts-by-user',
     'lichess-broadcasts-search',
     'lichess-broadcasts-top',
     'lichess-cloud-eval',
     'lichess-crosstable',
     'lichess-enums',
     'lichess-fide-player',
+    'lichess-fide-ratings',
     'lichess-fide-search',
+    'lichess-game',
     'lichess-leaderboard',
     'lichess-leaderboards',
     'lichess-opening-masters',
+    'lichess-player-autocomplete',
     'lichess-puzzle',
     'lichess-puzzle-batch',
     'lichess-puzzle-daily',
@@ -175337,18 +175950,36 @@ OperationId = Literal[
     'lichess-puzzle-next',
     'lichess-puzzle-themes',
     'lichess-simuls',
+    'lichess-streamers',
+    'lichess-studies',
+    'lichess-study-chapter-pgn',
+    'lichess-study-pgn',
     'lichess-swiss',
+    'lichess-swiss-games',
+    'lichess-swiss-results',
+    'lichess-swiss-trf',
     'lichess-tablebase',
+    'lichess-team',
+    'lichess-team-arena',
     'lichess-team-swiss',
     'lichess-teams',
     'lichess-teams-search',
     'lichess-tournament',
+    'lichess-tournament-games',
     'lichess-tournament-results',
+    'lichess-tournament-teams',
     'lichess-tournaments',
     'lichess-tv-channels',
+    'lichess-tv-games',
     'lichess-user',
+    'lichess-user-activity',
+    'lichess-user-current-game',
+    'lichess-user-games',
     'lichess-user-perf',
     'lichess-user-rating-history',
+    'lichess-user-tournaments-created',
+    'lichess-user-tournaments-played',
+    'lichess-users-status',
     'lichess-version',
     'limitless-card',
     'limitless-cards',
@@ -175746,6 +176377,7 @@ OperationId = Literal[
     'mtggoldfish-price-history',
     'mtggoldfish-price-index',
     'mtggoldfish-price-list',
+    'mtggoldfish-search',
     'mtggoldfish-set',
     'mtggoldfish-sets',
     'mtggoldfish-staples',
@@ -177808,6 +178440,8 @@ OperationId = Literal[
     'ubereats-store',
     'ubereats-store-menu',
     'ubereats-store-reviews',
+    'ufc-athletes',
+    'ufc-athlete',
     'ufc-events',
     'ufc-event',
     'ufc-fight',
@@ -185713,18 +186347,6 @@ class CrawloraClient:
     @overload
     def operation(
         self,
-        operation_id: Literal['chesscom-player-live-games-base-time'],
-        params: ChessComChesscomPlayerLiveGamesBaseTimeParams,
-        *,
-        response_type: ResponseType = ...,
-        timeout: float | None = ...,
-        headers: Mapping[str, str] | None = ...,
-        retries: int | None = ...,
-        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
-    ) -> ChessComChesscomPlayerLiveGamesBaseTimeResponse: ...
-    @overload
-    def operation(
-        self,
         operation_id: Literal['chesscom-player-live-games'],
         params: ChessComChesscomPlayerLiveGamesParams,
         *,
@@ -188005,6 +188627,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['craigslist-hubs'],
+        params: CraigslistHubsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistHubsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['craigslist-likely-categories'],
         params: CraigslistLikelyCategoriesParams,
         *,
@@ -188026,6 +188660,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> CraigslistLocationsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['craigslist-nearby-postal'],
+        params: CraigslistNearbyPostalParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNearbyPostalResponse: ...
     @overload
     def operation(
         self,
@@ -209629,6 +210275,42 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-broadcast-pgn'],
+        params: LichessBroadcastPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPgnResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-broadcast-player'],
+        params: LichessBroadcastPlayerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPlayerResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-broadcast-players'],
+        params: LichessBroadcastPlayersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPlayersResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-broadcast-round'],
         params: LichessBroadcastRoundParams,
         *,
@@ -209650,6 +210332,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessBroadcastRoundPgnResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-broadcast-teams'],
+        params: LichessBroadcastTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastTeamsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-broadcasts'],
+        params: LichessBroadcastsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-broadcasts-by-user'],
+        params: LichessBroadcastsByUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastsByUserResponse: ...
     @overload
     def operation(
         self,
@@ -209725,6 +210443,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-fide-ratings'],
+        params: LichessFideRatingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessFideRatingsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-fide-search'],
         params: LichessFideSearchParams,
         *,
@@ -209734,6 +210464,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessFideSearchResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-game'],
+        params: LichessGameParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessGameResponse: ...
     @overload
     def operation(
         self,
@@ -209770,6 +210512,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessOpeningMastersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-player-autocomplete'],
+        params: LichessPlayerAutocompleteParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessPlayerAutocompleteResponse: ...
     @overload
     def operation(
         self,
@@ -209857,6 +210611,54 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-streamers'],
+        params: LichessStreamersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStreamersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-studies'],
+        params: LichessStudiesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudiesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-study-chapter-pgn'],
+        params: LichessStudyChapterPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudyChapterPgnResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-study-pgn'],
+        params: LichessStudyPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudyPgnResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-swiss'],
         params: LichessSwissParams,
         *,
@@ -209869,6 +210671,42 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-swiss-games'],
+        params: LichessSwissGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissGamesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-swiss-results'],
+        params: LichessSwissResultsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissResultsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-swiss-trf'],
+        params: LichessSwissTrfParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissTrfResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-tablebase'],
         params: LichessTablebaseParams,
         *,
@@ -209878,6 +210716,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessTablebaseResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-team'],
+        params: LichessTeamParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTeamResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-team-arena'],
+        params: LichessTeamArenaParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTeamArenaResponse: ...
     @overload
     def operation(
         self,
@@ -209929,6 +210791,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-tournament-games'],
+        params: LichessTournamentGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTournamentGamesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-tournament-results'],
         params: LichessTournamentResultsParams,
         *,
@@ -209938,6 +210812,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessTournamentResultsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-tournament-teams'],
+        params: LichessTournamentTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTournamentTeamsResponse: ...
     @overload
     def operation(
         self,
@@ -209965,6 +210851,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['lichess-tv-games'],
+        params: LichessTvGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTvGamesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['lichess-user'],
         params: LichessUserParams,
         *,
@@ -209974,6 +210872,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessUserResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-user-activity'],
+        params: LichessUserActivityParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserActivityResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-user-current-game'],
+        params: LichessUserCurrentGameParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserCurrentGameResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-user-games'],
+        params: LichessUserGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserGamesResponse: ...
     @overload
     def operation(
         self,
@@ -209998,6 +210932,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessUserRatingHistoryResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-user-tournaments-created'],
+        params: LichessUserTournamentsCreatedParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserTournamentsCreatedResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-user-tournaments-played'],
+        params: LichessUserTournamentsPlayedParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserTournamentsPlayedResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['lichess-users-status'],
+        params: LichessUsersStatusParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUsersStatusResponse: ...
     @overload
     def operation(
         self,
@@ -214762,6 +215732,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> MtggoldfishPriceListResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['mtggoldfish-search'],
+        params: MtggoldfishSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MtggoldfishSearchResponse: ...
     @overload
     def operation(
         self,
@@ -239506,6 +240488,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> UberEatsUbereatsStoreReviewsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['ufc-athletes'],
+        params: UfcAthletesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> UfcAthletesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['ufc-athlete'],
+        params: UfcAthleteParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> UfcAthleteResponse: ...
     @overload
     def operation(
         self,
@@ -251929,18 +252935,6 @@ class CrawloraClient:
     @overload
     def request(
         self,
-        operation_id: Literal['chesscom-player-live-games-base-time'],
-        params: ChessComChesscomPlayerLiveGamesBaseTimeParams,
-        *,
-        response_type: ResponseType = ...,
-        timeout: float | None = ...,
-        headers: Mapping[str, str] | None = ...,
-        retries: int | None = ...,
-        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
-    ) -> ChessComChesscomPlayerLiveGamesBaseTimeResponse: ...
-    @overload
-    def request(
-        self,
         operation_id: Literal['chesscom-player-live-games'],
         params: ChessComChesscomPlayerLiveGamesParams,
         *,
@@ -254221,6 +255215,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['craigslist-hubs'],
+        params: CraigslistHubsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistHubsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['craigslist-likely-categories'],
         params: CraigslistLikelyCategoriesParams,
         *,
@@ -254242,6 +255248,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> CraigslistLocationsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['craigslist-nearby-postal'],
+        params: CraigslistNearbyPostalParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNearbyPostalResponse: ...
     @overload
     def request(
         self,
@@ -275845,6 +276863,42 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-broadcast-pgn'],
+        params: LichessBroadcastPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPgnResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-broadcast-player'],
+        params: LichessBroadcastPlayerParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPlayerResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-broadcast-players'],
+        params: LichessBroadcastPlayersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastPlayersResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-broadcast-round'],
         params: LichessBroadcastRoundParams,
         *,
@@ -275866,6 +276920,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessBroadcastRoundPgnResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-broadcast-teams'],
+        params: LichessBroadcastTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastTeamsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-broadcasts'],
+        params: LichessBroadcastsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-broadcasts-by-user'],
+        params: LichessBroadcastsByUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessBroadcastsByUserResponse: ...
     @overload
     def request(
         self,
@@ -275941,6 +277031,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-fide-ratings'],
+        params: LichessFideRatingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessFideRatingsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-fide-search'],
         params: LichessFideSearchParams,
         *,
@@ -275950,6 +277052,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessFideSearchResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-game'],
+        params: LichessGameParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessGameResponse: ...
     @overload
     def request(
         self,
@@ -275986,6 +277100,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessOpeningMastersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-player-autocomplete'],
+        params: LichessPlayerAutocompleteParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessPlayerAutocompleteResponse: ...
     @overload
     def request(
         self,
@@ -276073,6 +277199,54 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-streamers'],
+        params: LichessStreamersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStreamersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-studies'],
+        params: LichessStudiesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudiesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-study-chapter-pgn'],
+        params: LichessStudyChapterPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudyChapterPgnResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-study-pgn'],
+        params: LichessStudyPgnParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessStudyPgnResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-swiss'],
         params: LichessSwissParams,
         *,
@@ -276085,6 +277259,42 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-swiss-games'],
+        params: LichessSwissGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissGamesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-swiss-results'],
+        params: LichessSwissResultsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissResultsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-swiss-trf'],
+        params: LichessSwissTrfParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessSwissTrfResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-tablebase'],
         params: LichessTablebaseParams,
         *,
@@ -276094,6 +277304,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessTablebaseResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-team'],
+        params: LichessTeamParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTeamResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-team-arena'],
+        params: LichessTeamArenaParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTeamArenaResponse: ...
     @overload
     def request(
         self,
@@ -276145,6 +277379,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-tournament-games'],
+        params: LichessTournamentGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTournamentGamesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-tournament-results'],
         params: LichessTournamentResultsParams,
         *,
@@ -276154,6 +277400,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessTournamentResultsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-tournament-teams'],
+        params: LichessTournamentTeamsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTournamentTeamsResponse: ...
     @overload
     def request(
         self,
@@ -276181,6 +277439,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['lichess-tv-games'],
+        params: LichessTvGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessTvGamesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['lichess-user'],
         params: LichessUserParams,
         *,
@@ -276190,6 +277460,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessUserResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-user-activity'],
+        params: LichessUserActivityParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserActivityResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-user-current-game'],
+        params: LichessUserCurrentGameParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserCurrentGameResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-user-games'],
+        params: LichessUserGamesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserGamesResponse: ...
     @overload
     def request(
         self,
@@ -276214,6 +277520,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> LichessUserRatingHistoryResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-user-tournaments-created'],
+        params: LichessUserTournamentsCreatedParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserTournamentsCreatedResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-user-tournaments-played'],
+        params: LichessUserTournamentsPlayedParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUserTournamentsPlayedResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['lichess-users-status'],
+        params: LichessUsersStatusParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> LichessUsersStatusResponse: ...
     @overload
     def request(
         self,
@@ -280978,6 +282320,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> MtggoldfishPriceListResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['mtggoldfish-search'],
+        params: MtggoldfishSearchParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MtggoldfishSearchResponse: ...
     @overload
     def request(
         self,
@@ -305722,6 +307076,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> UberEatsUbereatsStoreReviewsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['ufc-athletes'],
+        params: UfcAthletesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> UfcAthletesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['ufc-athlete'],
+        params: UfcAthleteParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> UfcAthleteResponse: ...
     @overload
     def request(
         self,
