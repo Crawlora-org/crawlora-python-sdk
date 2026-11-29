@@ -13466,6 +13466,17 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                     'produces': ['application/json'],
                     'queryParams': [{'in': 'query', 'name': 'query', 'required': True, 'type': 'string'}],
                     'security': ['ApiKeyAuth']},
+ 'copart-todays-auctions': {'bodyParam': None,
+                            'bodyRequired': False,
+                            'consumes': [],
+                            'formParams': [],
+                            'id': 'copart-todays-auctions',
+                            'method': 'GET',
+                            'path': '/copart/todays-auctions',
+                            'pathParams': [],
+                            'produces': ['application/json'],
+                            'queryParams': [],
+                            'security': ['ApiKeyAuth']},
  'costco-categories': {'bodyParam': None,
                        'bodyRequired': False,
                        'consumes': ['application/json'],
@@ -13940,6 +13951,24 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                            'produces': ['application/json'],
                            'queryParams': [{'in': 'query', 'name': 'tx_hash', 'required': True, 'type': 'string'}],
                            'security': ['ApiKeyAuth']},
+ 'courtyard-user': {'bodyParam': None,
+                    'bodyRequired': False,
+                    'consumes': [],
+                    'formParams': [],
+                    'id': 'courtyard-user',
+                    'method': 'GET',
+                    'paginatable': True,
+                    'path': '/courtyard/user',
+                    'pathParams': [],
+                    'produces': ['application/json'],
+                    'queryParams': [{'in': 'query', 'name': 'user', 'required': True, 'type': 'string'},
+                                    {'enum': ['internal', 'external', 'both'],
+                                     'in': 'query',
+                                     'name': 'wallet_type',
+                                     'type': 'string'},
+                                    {'in': 'query', 'name': 'offset', 'type': 'integer'},
+                                    {'in': 'query', 'name': 'limit', 'type': 'integer'}],
+                    'security': ['ApiKeyAuth']},
  'craigslist-areas': {'bodyParam': None,
                       'bodyRequired': False,
                       'consumes': [],
@@ -14029,6 +14058,43 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                           'queryParams': [{'in': 'query', 'name': 'lat', 'required': True, 'type': 'number'},
                                           {'in': 'query', 'name': 'lon', 'required': True, 'type': 'number'}],
                           'security': ['ApiKeyAuth']},
+ 'craigslist-new-postings': {'bodyParam': None,
+                             'bodyRequired': False,
+                             'consumes': [],
+                             'formParams': [],
+                             'id': 'craigslist-new-postings',
+                             'method': 'GET',
+                             'paginatable': True,
+                             'path': '/craigslist/new-postings',
+                             'pathParams': [],
+                             'produces': ['application/json'],
+                             'queryParams': [{'in': 'query', 'name': 'area', 'required': True, 'type': 'string'},
+                                             {'enum': ['bbb', 'ccc', 'eee', 'ggg', 'hhh', 'jjj', 'rrr', 'sss'],
+                                              'in': 'query',
+                                              'name': 'section',
+                                              'required': True,
+                                              'type': 'string'},
+                                             {'in': 'query', 'name': 'date', 'type': 'string'},
+                                             {'in': 'query', 'name': 'days_ago', 'type': 'integer'},
+                                             {'in': 'query', 'name': 'limit', 'type': 'integer'},
+                                             {'in': 'query', 'name': 'offset', 'type': 'integer'}],
+                             'security': ['ApiKeyAuth']},
+ 'craigslist-new-postings-index': {'bodyParam': None,
+                                   'bodyRequired': False,
+                                   'consumes': [],
+                                   'formParams': [],
+                                   'id': 'craigslist-new-postings-index',
+                                   'method': 'GET',
+                                   'path': '/craigslist/new-postings/index',
+                                   'pathParams': [],
+                                   'produces': ['application/json'],
+                                   'queryParams': [{'in': 'query', 'name': 'days_ago', 'type': 'integer'},
+                                                   {'in': 'query', 'name': 'area', 'type': 'string'},
+                                                   {'enum': ['bbb', 'ccc', 'eee', 'ggg', 'hhh', 'jjj', 'rrr', 'sss'],
+                                                    'in': 'query',
+                                                    'name': 'section',
+                                                    'type': 'string'}],
+                                   'security': ['ApiKeyAuth']},
  'craigslist-posting': {'bodyParam': None,
                         'bodyRequired': False,
                         'consumes': [],
@@ -60613,6 +60679,18 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                       'produces': ['application/json'],
                       'queryParams': [{'in': 'query', 'name': 'path', 'required': True, 'type': 'string'}],
                       'security': ['ApiKeyAuth']},
+ 'mtggoldfish-card-decks': {'bodyParam': None,
+                            'bodyRequired': False,
+                            'consumes': [],
+                            'formParams': [],
+                            'id': 'mtggoldfish-card-decks',
+                            'method': 'GET',
+                            'path': '/mtggoldfish/card-decks',
+                            'pathParams': [],
+                            'produces': ['application/json'],
+                            'queryParams': [{'in': 'query', 'name': 'card_id', 'required': True, 'type': 'string'},
+                                            {'in': 'query', 'name': 'formats', 'type': 'string'}],
+                            'security': ['ApiKeyAuth']},
  'mtggoldfish-deck': {'bodyParam': None,
                       'bodyRequired': False,
                       'consumes': [],
@@ -82189,6 +82267,36 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                       'produces': ['application/json'],
                       'queryParams': [],
                       'security': ['ApiKeyAuth']},
+ 'snkrdunk-market': {'bodyParam': None,
+                     'bodyRequired': False,
+                     'consumes': [],
+                     'formParams': [],
+                     'id': 'snkrdunk-market',
+                     'method': 'GET',
+                     'paginatable': True,
+                     'path': '/snkrdunk/market',
+                     'pathParams': [],
+                     'produces': ['application/json'],
+                     'queryParams': [{'enum': ['sneakers', 'streetwear'],
+                                      'in': 'query',
+                                      'name': 'department',
+                                      'type': 'string'},
+                                     {'enum': ['hottest',
+                                               'underRetail',
+                                               'newDrop',
+                                               'priceDown',
+                                               'releaseCalendar',
+                                               'all'],
+                                      'in': 'query',
+                                      'name': 'type',
+                                      'type': 'string'},
+                                     {'enum': ['USD', 'JPY', 'SGD', 'AUD', 'NZD', 'HKD', 'KRW', 'THB', 'CAD'],
+                                      'in': 'query',
+                                      'name': 'currency',
+                                      'type': 'string'},
+                                     {'in': 'query', 'name': 'country', 'type': 'string'},
+                                     {'in': 'query', 'name': 'page', 'type': 'integer'}],
+                     'security': ['ApiKeyAuth']},
  'snkrdunk-price-chart': {'bodyParam': None,
                           'bodyRequired': False,
                           'consumes': [],
@@ -103812,7 +103920,8 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
             'lot': 'copart-lot',
             'lot_images': 'copart-lot-images',
             'search': 'copart-search',
-            'suggest': 'copart-suggest'},
+            'suggest': 'copart-suggest',
+            'todays_auctions': 'copart-todays-auctions'},
  'costco': {'categories': 'costco-categories',
             'product': 'costco-product',
             'product_availability': 'costco-product-availability',
@@ -103848,13 +103957,16 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
                'price_sets': 'courtyard-price-sets',
                'recent_pulls': 'courtyard-recent-pulls',
                'recently_listed': 'courtyard-recently-listed',
-               'transaction': 'courtyard-transaction'},
+               'transaction': 'courtyard-transaction',
+               'user': 'courtyard-user'},
  'craigslist': {'areas': 'craigslist-areas',
                 'categories': 'craigslist-categories',
                 'category_counts': 'craigslist-category-counts',
                 'category_filters': 'craigslist-category-filters',
                 'likely_categories': 'craigslist-likely-categories',
                 'locations': 'craigslist-locations',
+                'new_postings': 'craigslist-new-postings',
+                'new_postings_index': 'craigslist-new-postings-index',
                 'posting': 'craigslist-posting',
                 'search': 'craigslist-search',
                 'suggest': 'craigslist-suggest'},
@@ -106026,6 +106138,7 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
  'mtggoldfish': {'archetype': 'mtggoldfish-archetype',
                  'autocomplete': 'mtggoldfish-autocomplete',
                  'card': 'mtggoldfish-card',
+                 'card_decks': 'mtggoldfish-card-decks',
                  'deck': 'mtggoldfish-deck',
                  'deck_search': 'mtggoldfish-deck-search',
                  'filters': 'mtggoldfish-filters',
@@ -107296,6 +107409,7 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
  'snkrdunk': {'brands': 'snkrdunk-brands',
               'categories': 'snkrdunk-categories',
               'filters': 'snkrdunk-filters',
+              'market': 'snkrdunk-market',
               'price_chart': 'snkrdunk-price-chart',
               'product': 'snkrdunk-product',
               'product_listings': 'snkrdunk-product-listings',
@@ -108573,7 +108687,7 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
             'restaurant_menu': 'zomato-restaurant-menu',
             'search': 'zomato-search'}}
 
-OPERATION_COUNT = 5511
+OPERATION_COUNT = 5517
 
 class OperationId:
     ABC_NEWS_ABCNEWS_ARTICLE = 'abcnews-article'
@@ -109266,6 +109380,7 @@ class OperationId:
     COPART_LOT_IMAGES = 'copart-lot-images'
     COPART_SEARCH = 'copart-search'
     COPART_SUGGEST = 'copart-suggest'
+    COPART_TODAYS_AUCTIONS = 'copart-todays-auctions'
     COSTCO_CATEGORIES = 'costco-categories'
     COSTCO_PRODUCT = 'costco-product'
     COSTCO_PRODUCT_AVAILABILITY = 'costco-product-availability'
@@ -109302,12 +109417,15 @@ class OperationId:
     COURTYARD_RECENT_PULLS = 'courtyard-recent-pulls'
     COURTYARD_RECENTLY_LISTED = 'courtyard-recently-listed'
     COURTYARD_TRANSACTION = 'courtyard-transaction'
+    COURTYARD_USER = 'courtyard-user'
     CRAIGSLIST_AREAS = 'craigslist-areas'
     CRAIGSLIST_CATEGORIES = 'craigslist-categories'
     CRAIGSLIST_CATEGORY_COUNTS = 'craigslist-category-counts'
     CRAIGSLIST_CATEGORY_FILTERS = 'craigslist-category-filters'
     CRAIGSLIST_LIKELY_CATEGORIES = 'craigslist-likely-categories'
     CRAIGSLIST_LOCATIONS = 'craigslist-locations'
+    CRAIGSLIST_NEW_POSTINGS = 'craigslist-new-postings'
+    CRAIGSLIST_NEW_POSTINGS_INDEX = 'craigslist-new-postings-index'
     CRAIGSLIST_POSTING = 'craigslist-posting'
     CRAIGSLIST_SEARCH = 'craigslist-search'
     CRAIGSLIST_SUGGEST = 'craigslist-suggest'
@@ -111497,6 +111615,7 @@ class OperationId:
     MTGGOLDFISH_ARCHETYPE = 'mtggoldfish-archetype'
     MTGGOLDFISH_AUTOCOMPLETE = 'mtggoldfish-autocomplete'
     MTGGOLDFISH_CARD = 'mtggoldfish-card'
+    MTGGOLDFISH_CARD_DECKS = 'mtggoldfish-card-decks'
     MTGGOLDFISH_DECK = 'mtggoldfish-deck'
     MTGGOLDFISH_DECK_SEARCH = 'mtggoldfish-deck-search'
     MTGGOLDFISH_FILTERS = 'mtggoldfish-filters'
@@ -112785,6 +112904,7 @@ class OperationId:
     SNKRDUNK_BRANDS = 'snkrdunk-brands'
     SNKRDUNK_CATEGORIES = 'snkrdunk-categories'
     SNKRDUNK_FILTERS = 'snkrdunk-filters'
+    SNKRDUNK_MARKET = 'snkrdunk-market'
     SNKRDUNK_PRICE_CHART = 'snkrdunk-price-chart'
     SNKRDUNK_PRODUCT = 'snkrdunk-product'
     SNKRDUNK_PRODUCT_LISTINGS = 'snkrdunk-product-listings'

@@ -16208,6 +16208,7 @@ ModelContactVerifyResponseDoc = TypedDict('ModelContactVerifyResponseDoc', {
 
 ModelCopartAuctionsResponse = TypedDict('ModelCopartAuctionsResponse', {
     'sales': NotRequired[list[ModelCopartSale]],
+    'todays_auction_date': NotRequired[str],
 }, total=False)
 
 ModelCopartFilterGroup = TypedDict('ModelCopartFilterGroup', {
@@ -16303,23 +16304,36 @@ ModelCopartLotResponse = TypedDict('ModelCopartLotResponse', {
 }, total=False)
 
 ModelCopartSale = TypedDict('ModelCopartSale', {
+    'auction_host_id': NotRequired[int],
     'auction_id': NotRequired[int],
     'brand': NotRequired[str],
+    'closed_flag': NotRequired[str],
     'date': NotRequired[str],
     'display_time': NotRequired[str],
+    'end_of_pre_bid': NotRequired[str],
     'highlights': NotRequired[str],
+    'is_live': NotRequired[bool],
+    'lanes': NotRequired[list[dict[str, Any]]],
     'live': NotRequired[bool],
+    'live_bid': NotRequired[bool],
+    'locations': NotRequired[list[dict[str, Any]]],
     'name': NotRequired[str],
+    'next_starts_at': NotRequired[str],
     'platform': NotRequired[str],
+    'region_name': NotRequired[str],
+    'sale_type': NotRequired[str],
     'start_time': NotRequired[str],
+    'starts_at': NotRequired[str],
     'time_zone_code': NotRequired[str],
     'virtual': NotRequired[bool],
+    'yard_number': NotRequired[int],
     'yards': NotRequired[list[ModelCopartSaleYard]],
 }, total=False)
 
 ModelCopartSaleYard = TypedDict('ModelCopartSaleYard', {
     'name': NotRequired[str],
     'number': NotRequired[int],
+    'sale_type': NotRequired[str],
 }, total=False)
 
 ModelCopartSearchResponse = TypedDict('ModelCopartSearchResponse', {
@@ -16333,6 +16347,12 @@ ModelCopartSearchResponse = TypedDict('ModelCopartSearchResponse', {
 ModelCopartSuggestResponse = TypedDict('ModelCopartSuggestResponse', {
     'query': NotRequired[str],
     'suggestions': NotRequired[list[str]],
+}, total=False)
+
+ModelCopartTodaysAuctionsResponse = TypedDict('ModelCopartTodaysAuctionsResponse', {
+    'later_sales': NotRequired[list[ModelCopartSale]],
+    'live_sales': NotRequired[list[ModelCopartSale]],
+    'total': NotRequired[int],
 }, total=False)
 
 ModelCopartYard = TypedDict('ModelCopartYard', {
@@ -16872,6 +16892,15 @@ ModelCourtyardPriceSetPage = TypedDict('ModelCourtyardPriceSetPage', {
     'total_value': NotRequired[str],
 }, total=False)
 
+ModelCourtyardUserResponse = TypedDict('ModelCourtyardUserResponse', {
+    'holdings': NotRequired[dict[str, Any]],
+    'lookup': NotRequired[str],
+    'profile': NotRequired[dict[str, Any]],
+    'user_id': NotRequired[str],
+    'username': NotRequired[str],
+    'wallet_record': NotRequired[dict[str, Any]],
+}, total=False)
+
 ModelCourtyardSourceObject = dict[str, Any]
 
 ModelCraigslistAppliedArea = TypedDict('ModelCraigslistAppliedArea', {
@@ -17027,6 +17056,50 @@ ModelCraigslistLocationsResponse = TypedDict('ModelCraigslistLocationsResponse',
     'locations': NotRequired[list[ModelCraigslistLocation]],
 }, total=False)
 
+ModelCraigslistNewPosting = TypedDict('ModelCraigslistNewPosting', {
+    'id': NotRequired[str],
+    'slug': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNewPostingsFile = TypedDict('ModelCraigslistNewPostingsFile', {
+    'area': NotRequired[str],
+    'area_abbreviation': NotRequired[str],
+    'date': NotRequired[str],
+    'last_modified': NotRequired[str],
+    'section': NotRequired[str],
+    'section_name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNewPostingsIndexResponse = TypedDict('ModelCraigslistNewPostingsIndexResponse', {
+    'date': NotRequired[str],
+    'days_ago': NotRequired[int],
+    'files': NotRequired[list[ModelCraigslistNewPostingsFile]],
+    'sections': NotRequired[list[str]],
+    'source_url': NotRequired[str],
+    'total': NotRequired[int],
+    'window_end': NotRequired[str],
+    'window_start': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNewPostingsResponse = TypedDict('ModelCraigslistNewPostingsResponse', {
+    'area': NotRequired[str],
+    'area_abbreviation': NotRequired[str],
+    'area_id': NotRequired[int],
+    'date': NotRequired[str],
+    'has_more': NotRequired[bool],
+    'limit': NotRequired[int],
+    'next_offset': NotRequired[int],
+    'offset': NotRequired[int],
+    'postings': NotRequired[list[ModelCraigslistNewPosting]],
+    'section': NotRequired[str],
+    'section_name': NotRequired[str],
+    'source_url': NotRequired[str],
+    'total': NotRequired[int],
+    'upstream_cap_reached': NotRequired[bool],
+}, total=False)
+
 ModelCraigslistPostingResponse = TypedDict('ModelCraigslistPostingResponse', {
     'address': NotRequired[str],
     'attributes': NotRequired[list[ModelCraigslistAttribute]],
@@ -17106,6 +17179,18 @@ ModelCraigslistLikelyCategoriesResponseDoc = TypedDict('ModelCraigslistLikelyCat
 ModelCraigslistLocationsResponseDoc = TypedDict('ModelCraigslistLocationsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelCraigslistLocationsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNewPostingsIndexResponseDoc = TypedDict('ModelCraigslistNewPostingsIndexResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelCraigslistNewPostingsIndexResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelCraigslistNewPostingsResponseDoc = TypedDict('ModelCraigslistNewPostingsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelCraigslistNewPostingsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -26046,7 +26131,7 @@ ModelEbaySearchItem = TypedDict('ModelEbaySearchItem', {
 ModelEbaySearchOption = TypedDict('ModelEbaySearchOption', {
     'keyword': Required[str],
     'limit': NotRequired[Literal['60', '120', '240']],
-    'listing_type': NotRequired[Literal['active', 'sold', 'completed', 'sold_completed']],
+    'listing_type': NotRequired[Literal['active']],
     'page': NotRequired[int],
 }, total=False)
 
@@ -62385,6 +62470,25 @@ ModelMtggoldfishBreakdownCard = TypedDict('ModelMtggoldfishBreakdownCard', {
     'section': NotRequired[str],
 }, total=False)
 
+ModelMtggoldfishCardDeck = TypedDict('ModelMtggoldfishCardDeck', {
+    'archetype': NotRequired[str],
+    'archetype_slug': NotRequired[str],
+    'colors': NotRequired[str],
+    'deck_count': NotRequired[int],
+    'format': NotRequired[str],
+    'price_paper': NotRequired[float],
+    'rank': NotRequired[int],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelMtggoldfishCardDecksResponse = TypedDict('ModelMtggoldfishCardDecksResponse', {
+    'card_id': NotRequired[str],
+    'card_name': NotRequired[str],
+    'decks': NotRequired[list[ModelMtggoldfishCardDeck]],
+    'fetched_at': NotRequired[str],
+    'formats': NotRequired[list[str]],
+}, total=False)
+
 ModelMtggoldfishCardRef = TypedDict('ModelMtggoldfishCardRef', {
     'card_id': NotRequired[str],
     'card_path': NotRequired[str],
@@ -62495,6 +62599,7 @@ ModelMtggoldfishEventDecks = TypedDict('ModelMtggoldfishEventDecks', {
 }, total=False)
 
 ModelMtggoldfishFiltersResponse = TypedDict('ModelMtggoldfishFiltersResponse', {
+    'card_deck_formats': NotRequired[list[str]],
     'deck_boards': NotRequired[list[str]],
     'deck_search_formats': NotRequired[list[str]],
     'deck_search_types': NotRequired[list[str]],
@@ -62793,6 +62898,12 @@ ModelMtggoldfishArchetypeResponseDoc = TypedDict('ModelMtggoldfishArchetypeRespo
 ModelMtggoldfishAutocompleteResponseDoc = TypedDict('ModelMtggoldfishAutocompleteResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelMtggoldfishAutocompleteResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelMtggoldfishCardDecksResponseDoc = TypedDict('ModelMtggoldfishCardDecksResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelMtggoldfishCardDecksResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -86809,6 +86920,9 @@ ModelSnkrdunkFiltersResponse = TypedDict('ModelSnkrdunkFiltersResponse', {
     'graded_conditions': NotRequired[list[str]],
     'list_max_per_page': NotRequired[int],
     'listing_types': NotRequired[list[str]],
+    'market_currencies': NotRequired[list[str]],
+    'market_departments': NotRequired[list[ModelSnkrdunkMarketDepartment]],
+    'market_per_page': NotRequired[int],
     'related_types': NotRequired[list[str]],
     'search_max_per_page': NotRequired[int],
     'search_sorts': NotRequired[list[str]],
@@ -86844,6 +86958,41 @@ ModelSnkrdunkListingsResponse = TypedDict('ModelSnkrdunkListingsResponse', {
     'page_info': NotRequired[ModelSnkrdunkPageInfo],
     'product_code': NotRequired[str],
     'product_name': NotRequired[str],
+}, total=False)
+
+ModelSnkrdunkMarketDepartment = TypedDict('ModelSnkrdunkMarketDepartment', {
+    'department': NotRequired[str],
+    'types': NotRequired[list[str]],
+}, total=False)
+
+ModelSnkrdunkMarketItem = TypedDict('ModelSnkrdunkMarketItem', {
+    'below_regular_price': NotRequired[bool],
+    'code': NotRequired[str],
+    'id': NotRequired[str],
+    'is_new_release': NotRequired[bool],
+    'listing_count': NotRequired[int],
+    'listing_count_plus': NotRequired[bool],
+    'min_price': NotRequired[ModelSnkrdunkPrice],
+    'min_price_format': NotRequired[str],
+    'name': NotRequired[str],
+    'offer_count': NotRequired[int],
+    'offer_count_plus': NotRequired[bool],
+    'product_number': NotRequired[str],
+    'released_at': NotRequired[str],
+    'thumbnail_url': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelSnkrdunkMarketResponse = TypedDict('ModelSnkrdunkMarketResponse', {
+    'country': NotRequired[str],
+    'currency': NotRequired[str],
+    'department': NotRequired[str],
+    'fetched_at': NotRequired[str],
+    'has_more': NotRequired[bool],
+    'items': NotRequired[list[ModelSnkrdunkMarketItem]],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+    'type': NotRequired[str],
 }, total=False)
 
 ModelSnkrdunkPageInfo = TypedDict('ModelSnkrdunkPageInfo', {
@@ -87089,6 +87238,12 @@ ModelSnkrdunkFiltersResponseDoc = TypedDict('ModelSnkrdunkFiltersResponseDoc', {
 ModelSnkrdunkListingsResponseDoc = TypedDict('ModelSnkrdunkListingsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelSnkrdunkListingsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelSnkrdunkMarketResponseDoc = TypedDict('ModelSnkrdunkMarketResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelSnkrdunkMarketResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -119623,6 +119778,13 @@ CopartSuggestParams = TypedDict('CopartSuggestParams', {
     'query': Required[str],
 }, total=False)
 
+CopartTodaysAuctionsResponse = ModelCopartTodaysAuctionsResponse
+CopartTodaysAuctionsParams = TypedDict('CopartTodaysAuctionsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
 CostcoCategoriesResponse = ModelCostcoCategoriesResponseDoc
 CostcoCategoriesParams = TypedDict('CostcoCategoriesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -119946,6 +120108,17 @@ CourtyardRecentPullsParams = TypedDict('CourtyardRecentPullsParams', {
     'vending_machine_ids': NotRequired[list[str]],
 }, total=False)
 
+CourtyardUserResponse = Any
+CourtyardUserParams = TypedDict('CourtyardUserParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'user': Required[str],
+    'wallet_type': NotRequired[Literal['internal', 'external', 'both']],
+    'offset': NotRequired[int],
+    'limit': NotRequired[int],
+}, total=False)
+
 CraigslistAreasResponse = ModelCraigslistAreasResponseDoc
 CraigslistAreasParams = TypedDict('CraigslistAreasParams', {
     '_response_type': NotRequired[ResponseType],
@@ -120003,6 +120176,29 @@ CraigslistLocationsParams = TypedDict('CraigslistLocationsParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'lat': Required[float],
     'lon': Required[float],
+}, total=False)
+
+CraigslistNewPostingsResponse = ModelCraigslistNewPostingsResponseDoc
+CraigslistNewPostingsParams = TypedDict('CraigslistNewPostingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'area': Required[str],
+    'section': Required[Literal['bbb', 'ccc', 'eee', 'ggg', 'hhh', 'jjj', 'rrr', 'sss']],
+    'date': NotRequired[str],
+    'days_ago': NotRequired[int],
+    'limit': NotRequired[int],
+    'offset': NotRequired[int],
+}, total=False)
+
+CraigslistNewPostingsIndexResponse = ModelCraigslistNewPostingsIndexResponseDoc
+CraigslistNewPostingsIndexParams = TypedDict('CraigslistNewPostingsIndexParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'days_ago': NotRequired[int],
+    'area': NotRequired[str],
+    'section': NotRequired[Literal['bbb', 'ccc', 'eee', 'ggg', 'hhh', 'jjj', 'rrr', 'sss']],
 }, total=False)
 
 CraigslistPostingResponse = ModelCraigslistPostingResponseDoc
@@ -142280,6 +142476,15 @@ MtggoldfishCardParams = TypedDict('MtggoldfishCardParams', {
     'path': Required[str],
 }, total=False)
 
+MtggoldfishCardDecksResponse = ModelMtggoldfishCardDecksResponseDoc
+MtggoldfishCardDecksParams = TypedDict('MtggoldfishCardDecksParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'card_id': Required[str],
+    'formats': NotRequired[str],
+}, total=False)
+
 MtggoldfishDeckResponse = ModelMtggoldfishDeckResponseDoc
 MtggoldfishDeckParams = TypedDict('MtggoldfishDeckParams', {
     '_response_type': NotRequired[ResponseType],
@@ -154254,6 +154459,18 @@ SnkrdunkFiltersParams = TypedDict('SnkrdunkFiltersParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+SnkrdunkMarketResponse = ModelSnkrdunkMarketResponseDoc
+SnkrdunkMarketParams = TypedDict('SnkrdunkMarketParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'department': NotRequired[Literal['sneakers', 'streetwear']],
+    'type': NotRequired[Literal['hottest', 'underRetail', 'newDrop', 'priceDown', 'releaseCalendar', 'all']],
+    'currency': NotRequired[Literal['USD', 'JPY', 'SGD', 'AUD', 'NZD', 'HKD', 'KRW', 'THB', 'CAD']],
+    'country': NotRequired[str],
+    'page': NotRequired[int],
 }, total=False)
 
 SnkrdunkProductResponse = ModelSnkrdunkProductResponseDoc
@@ -166775,6 +166992,7 @@ class CopartGroup:
     def lot_images(self, **params: Unpack[CopartLotImagesParams]) -> CopartLotImagesResponse: ...
     def search(self, **params: Unpack[CopartSearchParams]) -> CopartSearchResponse: ...
     def suggest(self, **params: Unpack[CopartSuggestParams]) -> CopartSuggestResponse: ...
+    def todays_auctions(self, **params: Unpack[CopartTodaysAuctionsParams]) -> CopartTodaysAuctionsResponse: ...
 
 class CostcoGroup:
     def categories(self, **params: Unpack[CostcoCategoriesParams]) -> CostcoCategoriesResponse: ...
@@ -166817,6 +167035,7 @@ class CourtyardGroup:
     def price_set(self, **params: Unpack[CourtyardPriceSetParams]) -> CourtyardPriceSetResponse: ...
     def price_sets(self, **params: Unpack[CourtyardPriceSetsParams]) -> CourtyardPriceSetsResponse: ...
     def recent_pulls(self, **params: Unpack[CourtyardRecentPullsParams]) -> CourtyardRecentPullsResponse: ...
+    def user(self, **params: Unpack[CourtyardUserParams]) -> CourtyardUserResponse: ...
 
 class CraigslistGroup:
     def areas(self, **params: Unpack[CraigslistAreasParams]) -> CraigslistAreasResponse: ...
@@ -166825,6 +167044,8 @@ class CraigslistGroup:
     def category_filters(self, **params: Unpack[CraigslistCategoryFiltersParams]) -> CraigslistCategoryFiltersResponse: ...
     def likely_categories(self, **params: Unpack[CraigslistLikelyCategoriesParams]) -> CraigslistLikelyCategoriesResponse: ...
     def locations(self, **params: Unpack[CraigslistLocationsParams]) -> CraigslistLocationsResponse: ...
+    def new_postings(self, **params: Unpack[CraigslistNewPostingsParams]) -> CraigslistNewPostingsResponse: ...
+    def new_postings_index(self, **params: Unpack[CraigslistNewPostingsIndexParams]) -> CraigslistNewPostingsIndexResponse: ...
     def posting(self, **params: Unpack[CraigslistPostingParams]) -> CraigslistPostingResponse: ...
     def search(self, **params: Unpack[CraigslistSearchParams]) -> CraigslistSearchResponse: ...
     def suggest(self, **params: Unpack[CraigslistSuggestParams]) -> CraigslistSuggestResponse: ...
@@ -169468,6 +169689,7 @@ class MtggoldfishGroup:
     def archetype(self, **params: Unpack[MtggoldfishArchetypeParams]) -> MtggoldfishArchetypeResponse: ...
     def autocomplete(self, **params: Unpack[MtggoldfishAutocompleteParams]) -> MtggoldfishAutocompleteResponse: ...
     def card(self, **params: Unpack[MtggoldfishCardParams]) -> MtggoldfishCardResponse: ...
+    def card_decks(self, **params: Unpack[MtggoldfishCardDecksParams]) -> MtggoldfishCardDecksResponse: ...
     def deck(self, **params: Unpack[MtggoldfishDeckParams]) -> MtggoldfishDeckResponse: ...
     def deck_search(self, **params: Unpack[MtggoldfishDeckSearchParams]) -> MtggoldfishDeckSearchResponse: ...
     def filters(self, **params: Unpack[MtggoldfishFiltersParams]) -> MtggoldfishFiltersResponse: ...
@@ -171003,6 +171225,7 @@ class SnkrdunkGroup:
     def brands(self, **params: Unpack[SnkrdunkBrandsParams]) -> SnkrdunkBrandsResponse: ...
     def categories(self, **params: Unpack[SnkrdunkCategoriesParams]) -> SnkrdunkCategoriesResponse: ...
     def filters(self, **params: Unpack[SnkrdunkFiltersParams]) -> SnkrdunkFiltersResponse: ...
+    def market(self, **params: Unpack[SnkrdunkMarketParams]) -> SnkrdunkMarketResponse: ...
     def product(self, **params: Unpack[SnkrdunkProductParams]) -> SnkrdunkProductResponse: ...
     def product_listings(self, **params: Unpack[SnkrdunkProductListingsParams]) -> SnkrdunkProductListingsResponse: ...
     def price_chart(self, **params: Unpack[SnkrdunkPriceChartParams]) -> SnkrdunkPriceChartResponse: ...
@@ -173251,6 +173474,7 @@ OperationId = Literal[
     'copart-lot-images',
     'copart-search',
     'copart-suggest',
+    'copart-todays-auctions',
     'costco-categories',
     'costco-product',
     'costco-product-availability',
@@ -173287,12 +173511,15 @@ OperationId = Literal[
     'courtyard-price-set',
     'courtyard-price-sets',
     'courtyard-recent-pulls',
+    'courtyard-user',
     'craigslist-areas',
     'craigslist-categories',
     'craigslist-category-counts',
     'craigslist-category-filters',
     'craigslist-likely-categories',
     'craigslist-locations',
+    'craigslist-new-postings',
+    'craigslist-new-postings-index',
     'craigslist-posting',
     'craigslist-search',
     'craigslist-suggest',
@@ -175510,6 +175737,7 @@ OperationId = Literal[
     'mtggoldfish-archetype',
     'mtggoldfish-autocomplete',
     'mtggoldfish-card',
+    'mtggoldfish-card-decks',
     'mtggoldfish-deck',
     'mtggoldfish-deck-search',
     'mtggoldfish-filters',
@@ -176785,6 +177013,7 @@ OperationId = Literal[
     'snkrdunk-brands',
     'snkrdunk-categories',
     'snkrdunk-filters',
+    'snkrdunk-market',
     'snkrdunk-product',
     'snkrdunk-product-listings',
     'snkrdunk-price-chart',
@@ -187272,6 +187501,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['copart-todays-auctions'],
+        params: CopartTodaysAuctionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CopartTodaysAuctionsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['costco-categories'],
         params: CostcoCategoriesParams = ...,
         *,
@@ -187704,6 +187945,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['courtyard-user'],
+        params: CourtyardUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CourtyardUserResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['craigslist-areas'],
         params: CraigslistAreasParams = ...,
         *,
@@ -187773,6 +188026,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> CraigslistLocationsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['craigslist-new-postings'],
+        params: CraigslistNewPostingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNewPostingsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['craigslist-new-postings-index'],
+        params: CraigslistNewPostingsIndexParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNewPostingsIndexResponse: ...
     @overload
     def operation(
         self,
@@ -214380,6 +214657,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['mtggoldfish-card-decks'],
+        params: MtggoldfishCardDecksParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MtggoldfishCardDecksResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['mtggoldfish-deck'],
         params: MtggoldfishDeckParams,
         *,
@@ -229677,6 +229966,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SnkrdunkFiltersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['snkrdunk-market'],
+        params: SnkrdunkMarketParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SnkrdunkMarketResponse: ...
     @overload
     def operation(
         self,
@@ -253416,6 +253717,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['copart-todays-auctions'],
+        params: CopartTodaysAuctionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CopartTodaysAuctionsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['costco-categories'],
         params: CostcoCategoriesParams = ...,
         *,
@@ -253848,6 +254161,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['courtyard-user'],
+        params: CourtyardUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CourtyardUserResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['craigslist-areas'],
         params: CraigslistAreasParams = ...,
         *,
@@ -253917,6 +254242,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> CraigslistLocationsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['craigslist-new-postings'],
+        params: CraigslistNewPostingsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNewPostingsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['craigslist-new-postings-index'],
+        params: CraigslistNewPostingsIndexParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> CraigslistNewPostingsIndexResponse: ...
     @overload
     def request(
         self,
@@ -280524,6 +280873,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['mtggoldfish-card-decks'],
+        params: MtggoldfishCardDecksParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> MtggoldfishCardDecksResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['mtggoldfish-deck'],
         params: MtggoldfishDeckParams,
         *,
@@ -295821,6 +296182,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> SnkrdunkFiltersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['snkrdunk-market'],
+        params: SnkrdunkMarketParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> SnkrdunkMarketResponse: ...
     @overload
     def request(
         self,
