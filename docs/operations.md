@@ -2,7 +2,7 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `5590`
+Total operations: `5591`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -438,6 +438,7 @@ Total operations: `5590`
 | booksy | `booksy.businesses` | `booksy-businesses` | `GET /booksy/businesses` | `country` (query Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za'])<br>`page` (query int)<br>`page_size` (query int)<br>`category` (query int)<br>`treatment` (query int)<br>`query` (query str)<br>`location_id` (query int)<br>`location_name` (query str)<br>`sort_order` (query Literal['distance', 'score', 'top_rated', 'by_ids'])<br>`gender` (query Literal['M', 'F', 'R'])<br>`open_now` (query bool)<br>`has_special_offers` (query bool)<br>`has_online_services` (query bool)<br>`accept_booksy_pay` (query bool)<br>`accept_booksy_gift_cards` (query bool)<br>`has_traveling_services` (query bool)<br>`business_ids` (query str) | `ApiKeyAuth` | `BooksyBusinessesResponse` |  |
 | booksy | `booksy.categories` | `booksy-categories` | `GET /booksy/categories` | `country` (query Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za']) | `ApiKeyAuth` | `BooksyCategoriesResponse` |  |
 | booksy | `booksy.treatment_hints` | `booksy-treatment-hints` | `GET /booksy/treatment-hints` | `query` (query str required)<br>`country` (query Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za']) | `ApiKeyAuth` | `BooksyTreatmentHintsResponse` |  |
+| booksy | `booksy.treatments` | `booksy-treatments` | `GET /booksy/treatments` | `category` (query int)<br>`limit` (query int)<br>`country` (query Literal['ar', 'au', 'br', 'ca', 'cl', 'co', 'de', 'es', 'fr', 'gb', 'ie', 'it', 'mx', 'nl', 'pl', 'pt', 'us', 'za']) | `ApiKeyAuth` | `BooksyTreatmentsResponse` |  |
 | boots | `boots.search` | `boots-search` | `GET /boots/search` | `q` (query str)<br>`category` (query list[str])<br>`filter` (query list[str])<br>`price_min` (query float)<br>`price_max` (query float)<br>`in_stock` (query bool)<br>`page` (query int)<br>`page_size` (query int)<br>`sort` (query Literal['relevance', 'price_low_to_high', 'price_high_to_low', 'top_rated', 'best_seller', 'newest']) | `ApiKeyAuth` | `BootsSearchResponse` |  |
 | boots | `boots.suggest` | `boots-suggest` | `GET /boots/suggest` | `q` (query str required) | `ApiKeyAuth` | `BootsSuggestResponse` |  |
 | boston_globe | `boston_globe.bostonglobe_news` | `bostonglobe-news` | `GET /bostonglobe/news` | none | `ApiKeyAuth` | `BostonGlobeBostonglobeNewsResponse` |  |

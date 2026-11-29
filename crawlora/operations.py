@@ -7331,6 +7331,39 @@ OPERATIONS = {'7brew-categories': {'bodyParam': None,
                                              'name': 'country',
                                              'type': 'string'}],
                             'security': ['ApiKeyAuth']},
+ 'booksy-treatments': {'bodyParam': None,
+                       'bodyRequired': False,
+                       'consumes': ['application/json'],
+                       'formParams': [],
+                       'id': 'booksy-treatments',
+                       'method': 'GET',
+                       'path': '/booksy/treatments',
+                       'pathParams': [],
+                       'produces': ['application/json'],
+                       'queryParams': [{'in': 'query', 'name': 'category', 'type': 'integer'},
+                                       {'in': 'query', 'name': 'limit', 'type': 'integer'},
+                                       {'enum': ['ar',
+                                                 'au',
+                                                 'br',
+                                                 'ca',
+                                                 'cl',
+                                                 'co',
+                                                 'de',
+                                                 'es',
+                                                 'fr',
+                                                 'gb',
+                                                 'ie',
+                                                 'it',
+                                                 'mx',
+                                                 'nl',
+                                                 'pl',
+                                                 'pt',
+                                                 'us',
+                                                 'za'],
+                                        'in': 'query',
+                                        'name': 'country',
+                                        'type': 'string'}],
+                       'security': ['ApiKeyAuth']},
  'boots-search': {'bodyParam': None,
                   'bodyRequired': False,
                   'consumes': [],
@@ -105226,7 +105259,8 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
             'business_reviews': 'booksy-business-reviews',
             'businesses': 'booksy-businesses',
             'categories': 'booksy-categories',
-            'treatment_hints': 'booksy-treatment-hints'},
+            'treatment_hints': 'booksy-treatment-hints',
+            'treatments': 'booksy-treatments'},
  'boots': {'search': 'boots-search', 'suggest': 'boots-suggest'},
  'boston_globe': {'bostonglobe_news': 'bostonglobe-news'},
  'box_office_mojo': {'boxofficemojo_brand': 'boxofficemojo-brand',
@@ -110342,7 +110376,7 @@ GROUPS = {'Platform7_brew': {'categories': '7brew-categories',
             'restaurant_menu': 'zomato-restaurant-menu',
             'search': 'zomato-search'}}
 
-OPERATION_COUNT = 5590
+OPERATION_COUNT = 5591
 
 class OperationId:
     ABC_NEWS_ABCNEWS_ARTICLE = 'abcnews-article'
@@ -110755,6 +110789,7 @@ class OperationId:
     BOOKSY_BUSINESSES = 'booksy-businesses'
     BOOKSY_CATEGORIES = 'booksy-categories'
     BOOKSY_TREATMENT_HINTS = 'booksy-treatment-hints'
+    BOOKSY_TREATMENTS = 'booksy-treatments'
     BOOTS_SEARCH = 'boots-search'
     BOOTS_SUGGEST = 'boots-suggest'
     BOSTON_GLOBE_BOSTONGLOBE_NEWS = 'bostonglobe-news'
