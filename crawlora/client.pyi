@@ -4054,6 +4054,12 @@ ModelAptoideHardware = TypedDict('ModelAptoideHardware', {
     'screen': NotRequired[str],
 }, total=False)
 
+ModelAptoideInstalledApp = TypedDict('ModelAptoideInstalledApp', {
+    'package': Required[str],
+    'signature': Required[str],
+    'version_code': Required[int],
+}, total=False)
+
 ModelAptoideListResponse = TypedDict('ModelAptoideListResponse', {
     'apps': NotRequired[list[ModelAptoideApp]],
     'category': NotRequired[str],
@@ -4188,6 +4194,28 @@ ModelAptoideStoreResponse = TypedDict('ModelAptoideStoreResponse', {
     'sort': NotRequired[str],
     'store': NotRequired[ModelAptoideStore],
     'total': NotRequired[int],
+}, total=False)
+
+ModelAptoideStoresResponse = TypedDict('ModelAptoideStoresResponse', {
+    'featured': NotRequired[bool],
+    'limit': NotRequired[int],
+    'next_offset': NotRequired[int],
+    'offset': NotRequired[int],
+    'order': NotRequired[str],
+    'stores': NotRequired[list[ModelAptoideStore]],
+    'total': NotRequired[int],
+}, total=False)
+
+ModelAptoideUpdatesOption = TypedDict('ModelAptoideUpdatesOption', {
+    'apps': Required[list[ModelAptoideInstalledApp]],
+    'store': NotRequired[str],
+}, total=False)
+
+ModelAptoideUpdatesResponse = TypedDict('ModelAptoideUpdatesResponse', {
+    'count': NotRequired[int],
+    'requested': NotRequired[int],
+    'store': NotRequired[str],
+    'updates': NotRequired[list[ModelAptoideApp]],
 }, total=False)
 
 ModelAptoideVersionsResponse = TypedDict('ModelAptoideVersionsResponse', {
@@ -46492,6 +46520,47 @@ ModelHemmingsCatalogPage = TypedDict('ModelHemmingsCatalogPage', {
     'source_url': NotRequired[str],
 }, total=False)
 
+ModelHemmingsClub = TypedDict('ModelHemmingsClub', {
+    'address': NotRequired[str],
+    'city': NotRequired[str],
+    'club_id': NotRequired[int],
+    'contact': NotRequired[str],
+    'country': NotRequired[str],
+    'email': NotRequired[str],
+    'fax': NotRequired[str],
+    'fields': NotRequired[list[ModelHemmingsLabeledField]],
+    'make': NotRequired[str],
+    'members': NotRequired[int],
+    'model': NotRequired[str],
+    'name': NotRequired[str],
+    'phone': NotRequired[str],
+    'state': NotRequired[str],
+    'type': NotRequired[str],
+    'url': NotRequired[str],
+    'website': NotRequired[str],
+    'zip': NotRequired[str],
+}, total=False)
+
+ModelHemmingsClubSummary = TypedDict('ModelHemmingsClubSummary', {
+    'city': NotRequired[str],
+    'club_id': NotRequired[int],
+    'location': NotRequired[str],
+    'name': NotRequired[str],
+    'national': NotRequired[bool],
+    'state': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelHemmingsClubsPage = TypedDict('ModelHemmingsClubsPage', {
+    'clubs': NotRequired[list[ModelHemmingsClubSummary]],
+    'has_more': NotRequired[bool],
+    'order_by': NotRequired[str],
+    'page': NotRequired[int],
+    'sorts': NotRequired[list[ModelHemmingsSortOption]],
+    'total': NotRequired[int],
+    'total_pages': NotRequired[int],
+}, total=False)
+
 ModelHemmingsDealerDirectory = TypedDict('ModelHemmingsDealerDirectory', {
     'dealers': NotRequired[list[dict[str, Any]]],
     'next_page': NotRequired[int],
@@ -46516,6 +46585,67 @@ ModelHemmingsDealerSpotlight = TypedDict('ModelHemmingsDealerSpotlight', {
     'listings': NotRequired[list[dict[str, Any]]],
 }, total=False)
 
+ModelHemmingsEvent = TypedDict('ModelHemmingsEvent', {
+    'auction_id': NotRequired[int],
+    'auction_url': NotRequired[str],
+    'cost': NotRequired[str],
+    'day': NotRequired[str],
+    'description': NotRequired[str],
+    'fields': NotRequired[list[ModelHemmingsLabeledField]],
+    'listing_id': NotRequired[int],
+    'location': NotRequired[str],
+    'location_lines': NotRequired[list[str]],
+    'month': NotRequired[str],
+    'registration': NotRequired[ModelHemmingsEventRegistration],
+    'schedule': NotRequired[str],
+    'title': NotRequired[str],
+    'url': NotRequired[str],
+    'weekday': NotRequired[str],
+    'when': NotRequired[str],
+}, total=False)
+
+ModelHemmingsEventFilters = TypedDict('ModelHemmingsEventFilters', {
+    'categories': NotRequired[list[ModelHemmingsFacet]],
+    'category_values': NotRequired[list[ModelHemmingsSortOption]],
+    'default_sort': NotRequired[str],
+    'region_values': NotRequired[list[str]],
+    'regions': NotRequired[list[ModelHemmingsFacet]],
+    'sorts': NotRequired[list[ModelHemmingsSortOption]],
+    'states': NotRequired[list[ModelHemmingsFacet]],
+}, total=False)
+
+ModelHemmingsEventRegistration = TypedDict('ModelHemmingsEventRegistration', {
+    'links': NotRequired[list[ModelHemmingsLink]],
+    'text': NotRequired[str],
+}, total=False)
+
+ModelHemmingsEventSummary = TypedDict('ModelHemmingsEventSummary', {
+    'category': NotRequired[str],
+    'dates': NotRequired[str],
+    'description': NotRequired[str],
+    'group': NotRequired[str],
+    'listing_id': NotRequired[int],
+    'location': NotRequired[str],
+    'start_date': NotRequired[str],
+    'title': NotRequired[str],
+    'url': NotRequired[str],
+    'weekday': NotRequired[str],
+}, total=False)
+
+ModelHemmingsEventsPage = TypedDict('ModelHemmingsEventsPage', {
+    'events': NotRequired[list[ModelHemmingsEventSummary]],
+    'has_more': NotRequired[bool],
+    'page': NotRequired[int],
+    'sort': NotRequired[str],
+    'total_pages': NotRequired[int],
+}, total=False)
+
+ModelHemmingsFacet = TypedDict('ModelHemmingsFacet', {
+    'count': NotRequired[int],
+    'name': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
 ModelHemmingsFilters = TypedDict('ModelHemmingsFilters', {
     'browse_scopes': NotRequired[list[ModelHemmingsBrowseLink]],
     'categories': NotRequired[list[str]],
@@ -46532,8 +46662,60 @@ ModelHemmingsFilters = TypedDict('ModelHemmingsFilters', {
     'years': NotRequired[list[int]],
 }, total=False)
 
+ModelHemmingsLabeledField = TypedDict('ModelHemmingsLabeledField', {
+    'label': NotRequired[str],
+    'url': NotRequired[str],
+    'value': NotRequired[str],
+}, total=False)
+
+ModelHemmingsLink = TypedDict('ModelHemmingsLink', {
+    'text': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelHemmingsMetroDirectory = TypedDict('ModelHemmingsMetroDirectory', {
     'regions': NotRequired[list[dict[str, Any]]],
+}, total=False)
+
+ModelHemmingsMuseum = TypedDict('ModelHemmingsMuseum', {
+    'address': NotRequired[str],
+    'admission': NotRequired[str],
+    'city': NotRequired[str],
+    'country': NotRequired[str],
+    'description': NotRequired[str],
+    'email': NotRequired[str],
+    'fax': NotRequired[str],
+    'fields': NotRequired[list[ModelHemmingsLabeledField]],
+    'museum_id': NotRequired[int],
+    'name': NotRequired[str],
+    'open_hours': NotRequired[str],
+    'phone': NotRequired[str],
+    'state': NotRequired[str],
+    'url': NotRequired[str],
+    'website': NotRequired[str],
+    'zip': NotRequired[str],
+}, total=False)
+
+ModelHemmingsMuseumFilters = TypedDict('ModelHemmingsMuseumFilters', {
+    'countries': NotRequired[list[ModelHemmingsFacet]],
+    'makes': NotRequired[list[ModelHemmingsFacet]],
+    'regions': NotRequired[list[ModelHemmingsFacet]],
+    'states': NotRequired[list[ModelHemmingsFacet]],
+}, total=False)
+
+ModelHemmingsMuseumSummary = TypedDict('ModelHemmingsMuseumSummary', {
+    'description': NotRequired[str],
+    'location': NotRequired[str],
+    'museum_id': NotRequired[int],
+    'name': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelHemmingsMuseumsPage = TypedDict('ModelHemmingsMuseumsPage', {
+    'has_more': NotRequired[bool],
+    'museums': NotRequired[list[ModelHemmingsMuseumSummary]],
+    'page': NotRequired[int],
+    'total_pages': NotRequired[int],
 }, total=False)
 
 ModelHemmingsPartLink = TypedDict('ModelHemmingsPartLink', {
@@ -46602,6 +46784,11 @@ ModelHemmingsPriceGuideSummary = TypedDict('ModelHemmingsPriceGuideSummary', {
     'highest_asking_price': NotRequired[str],
     'lowest_asking_price': NotRequired[str],
     'window_years': NotRequired[int],
+}, total=False)
+
+ModelHemmingsSortOption = TypedDict('ModelHemmingsSortOption', {
+    'label': NotRequired[str],
+    'value': NotRequired[str],
 }, total=False)
 
 ModelHemmingsSourceObject = dict[str, Any]
@@ -63335,6 +63522,29 @@ ModelNetshortHomeResponse = TypedDict('ModelNetshortHomeResponse', {
     'shelves': NotRequired[list[ModelNetshortShelf]],
 }, total=False)
 
+ModelNetshortHotResponse = TypedDict('ModelNetshortHotResponse', {
+    'language': NotRequired[str],
+    'page': NotRequired[int],
+    'page_size': NotRequired[int],
+    'titles': NotRequired[list[ModelNetshortHotTitle]],
+    'total': NotRequired[int],
+}, total=False)
+
+ModelNetshortHotTitle = TypedDict('ModelNetshortHotTitle', {
+    'content_language': NotRequired[str],
+    'cover': NotRequired[str],
+    'entry_id': NotRequired[str],
+    'episode_count': NotRequired[int],
+    'hot_url': NotRequired[str],
+    'id': NotRequired[str],
+    'is_finished': NotRequired[bool],
+    'labels': NotRequired[list[ModelNetshortLabel]],
+    'library_id': NotRequired[str],
+    'name': NotRequired[str],
+    'synopsis': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
 ModelNetshortLabel = TypedDict('ModelNetshortLabel', {
     'id': NotRequired[str],
     'name': NotRequired[str],
@@ -63347,6 +63557,18 @@ ModelNetshortListingResponse = TypedDict('ModelNetshortListingResponse', {
     'page_size': NotRequired[int],
     'titles': NotRequired[list[ModelNetshortCard]],
     'total': NotRequired[int],
+}, total=False)
+
+ModelNetshortPopularLabel = TypedDict('ModelNetshortPopularLabel', {
+    'id': NotRequired[str],
+    'name': NotRequired[str],
+    'path': NotRequired[str],
+    'play_count': NotRequired[int],
+}, total=False)
+
+ModelNetshortPopularLabelsResponse = TypedDict('ModelNetshortPopularLabelsResponse', {
+    'labels': NotRequired[list[ModelNetshortPopularLabel]],
+    'language': NotRequired[str],
 }, total=False)
 
 ModelNetshortSearchResponse = TypedDict('ModelNetshortSearchResponse', {
@@ -63406,6 +63628,12 @@ ModelNetshortHomeResponseDoc = TypedDict('ModelNetshortHomeResponseDoc', {
     'msg': NotRequired[str],
 }, total=False)
 
+ModelNetshortHotResponseDoc = TypedDict('ModelNetshortHotResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelNetshortHotResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelNetshortLabelResponseDoc = TypedDict('ModelNetshortLabelResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelNetshortListingResponse],
@@ -63415,6 +63643,12 @@ ModelNetshortLabelResponseDoc = TypedDict('ModelNetshortLabelResponseDoc', {
 ModelNetshortPlotsResponseDoc = TypedDict('ModelNetshortPlotsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelNetshortListingResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelNetshortPopularLabelsResponseDoc = TypedDict('ModelNetshortPopularLabelsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelNetshortPopularLabelsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -69111,6 +69345,125 @@ ModelPeacockSeasonResponse = TypedDict('ModelPeacockSeasonResponse', {
     'title': NotRequired[str],
 }, total=False)
 
+ModelPeacockSitemapAlternate = TypedDict('ModelPeacockSitemapAlternate', {
+    'href': NotRequired[str],
+    'hreflang': NotRequired[str],
+}, total=False)
+
+ModelPeacockSitemapRef = TypedDict('ModelPeacockSitemapRef', {
+    'name': NotRequired[str],
+    'scope': NotRequired[str],
+    'shard': NotRequired[int],
+    'territory': NotRequired[str],
+    'type': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelPeacockSitemapUrl = TypedDict('ModelPeacockSitemapUrl', {
+    'alternates': NotRequired[list[ModelPeacockSitemapAlternate]],
+    'changefreq': NotRequired[str],
+    'kind': NotRequired[str],
+    'lastmod': NotRequired[str],
+    'loc': NotRequired[str],
+    'path': NotRequired[str],
+    'priority': NotRequired[str],
+    'season': NotRequired[int],
+    'series_slug': NotRequired[str],
+    'slug': NotRequired[str],
+}, total=False)
+
+ModelPeacockSitemapUrlsResponse = TypedDict('ModelPeacockSitemapUrlsResponse', {
+    'has_next_page': NotRequired[bool],
+    'kinds': NotRequired[dict[str, int]],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+    'sitemap': NotRequired[str],
+    'total': NotRequired[int],
+    'url': NotRequired[str],
+    'urls': NotRequired[list[ModelPeacockSitemapUrl]],
+}, total=False)
+
+ModelPeacockSitemapsResponse = TypedDict('ModelPeacockSitemapsResponse', {
+    'sitemaps': NotRequired[list[ModelPeacockSitemapRef]],
+    'total': NotRequired[int],
+    'types': NotRequired[dict[str, int]],
+}, total=False)
+
+ModelPeacockSportsEvent = TypedDict('ModelPeacockSportsEvent', {
+    'available': NotRequired[bool],
+    'channel': NotRequired[ModelPeacockSportsEventChannel],
+    'classification': NotRequired[str],
+    'content_id': NotRequired[str],
+    'display_end_ms': NotRequired[int],
+    'display_start_ms': NotRequired[int],
+    'duration_minutes': NotRequired[int],
+    'duration_seconds': NotRequired[int],
+    'extended_offer_end_ms': NotRequired[int],
+    'formats': NotRequired[dict[str, Any]],
+    'genre': NotRequired[str],
+    'genre_list': NotRequired[list[ModelPeacockSportsEventGenre]],
+    'genres': NotRequired[list[str]],
+    'hide_channel_logo': NotRequired[bool],
+    'images': NotRequired[dict[str, str]],
+    'media_type': NotRequired[str],
+    'offer_end_ms': NotRequired[int],
+    'offer_start_ms': NotRequired[int],
+    'playable_end_ms': NotRequired[int],
+    'playable_start_ms': NotRequired[int],
+    'segments': NotRequired[list[str]],
+    'slug': NotRequired[str],
+    'stage': NotRequired[str],
+    'synopsis': NotRequired[str],
+    'synopsis_brief': NotRequired[str],
+    'synopsis_short': NotRequired[str],
+    'title': NotRequired[str],
+    'title_medium': NotRequired[str],
+    'type': NotRequired[str],
+    'upcoming': NotRequired[bool],
+    'url': NotRequired[str],
+    'visibility_start_ms': NotRequired[int],
+}, total=False)
+
+ModelPeacockSportsEventChannel = TypedDict('ModelPeacockSportsEventChannel', {
+    'id': NotRequired[str],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelPeacockSportsEventGenre = TypedDict('ModelPeacockSportsEventGenre', {
+    'genre': NotRequired[list[str]],
+    'subgenre': NotRequired[list[str]],
+}, total=False)
+
+ModelPeacockSportsLeague = TypedDict('ModelPeacockSportsLeague', {
+    'key': NotRequired[str],
+    'language': NotRequired[str],
+    'league': NotRequired[str],
+    'url': NotRequired[str],
+}, total=False)
+
+ModelPeacockSportsLeaguesResponse = TypedDict('ModelPeacockSportsLeaguesResponse', {
+    'leagues': NotRequired[list[ModelPeacockSportsLeague]],
+    'total': NotRequired[int],
+}, total=False)
+
+ModelPeacockSportsRail = TypedDict('ModelPeacockSportsRail', {
+    'collection': NotRequired[str],
+    'header': NotRequired[str],
+    'label': NotRequired[str],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelPeacockSportsResponse = TypedDict('ModelPeacockSportsResponse', {
+    'events': NotRequired[list[ModelPeacockSportsEvent]],
+    'has_next_page': NotRequired[bool],
+    'league': NotRequired[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+    'rail': NotRequired[str],
+    'rails': NotRequired[list[ModelPeacockSportsRail]],
+    'title': NotRequired[str],
+}, total=False)
+
 ModelPeacockTitleRef = TypedDict('ModelPeacockTitleRef', {
     'available': NotRequired[bool],
     'certificate': NotRequired[str],
@@ -69155,6 +69508,43 @@ ModelPeacockTitleResponse = TypedDict('ModelPeacockTitleResponse', {
     'url': NotRequired[str],
 }, total=False)
 
+ModelPeacockVodchannel = TypedDict('ModelPeacockVodchannel', {
+    'access_channel': NotRequired[str],
+    'analytics_key': NotRequired[str],
+    'classification': NotRequired[list[str]],
+    'color': NotRequired[str],
+    'id': NotRequired[str],
+    'logo_height_percentage': NotRequired[int],
+    'logo_hidden': NotRequired[str],
+    'logo_style': NotRequired[str],
+    'logos': NotRequired[list[ModelPeacockVodchannelLogo]],
+    'name': NotRequired[str],
+    'neighbors': NotRequired[list[ModelPeacockVodchannelNeighbor]],
+    'order': NotRequired[int],
+    'provider_id': NotRequired[str],
+    'section_navigation': NotRequired[str],
+    'sections': NotRequired[list[str]],
+    'type': NotRequired[str],
+    'url_name': NotRequired[str],
+}, total=False)
+
+ModelPeacockVodchannelLogo = TypedDict('ModelPeacockVodchannelLogo', {
+    'key': NotRequired[str],
+    'template': NotRequired[str],
+    'type': NotRequired[str],
+}, total=False)
+
+ModelPeacockVodchannelNeighbor = TypedDict('ModelPeacockVodchannelNeighbor', {
+    'code': NotRequired[str],
+    'name': NotRequired[str],
+}, total=False)
+
+ModelPeacockVodchannelsResponse = TypedDict('ModelPeacockVodchannelsResponse', {
+    'channels': NotRequired[list[ModelPeacockVodchannel]],
+    'sections': NotRequired[dict[str, int]],
+    'total': NotRequired[int],
+}, total=False)
+
 ModelPeacockChannelsResponseDoc = TypedDict('ModelPeacockChannelsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelPeacockChannelsResponse],
@@ -69185,9 +69575,39 @@ ModelPeacockSeasonResponseDoc = TypedDict('ModelPeacockSeasonResponseDoc', {
     'msg': NotRequired[str],
 }, total=False)
 
+ModelPeacockSitemapUrlsResponseDoc = TypedDict('ModelPeacockSitemapUrlsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelPeacockSitemapUrlsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelPeacockSitemapsResponseDoc = TypedDict('ModelPeacockSitemapsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelPeacockSitemapsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelPeacockSportsLeaguesResponseDoc = TypedDict('ModelPeacockSportsLeaguesResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelPeacockSportsLeaguesResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelPeacockSportsResponseDoc = TypedDict('ModelPeacockSportsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelPeacockSportsResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
 ModelPeacockTitleResponseDoc = TypedDict('ModelPeacockTitleResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[ModelPeacockTitleResponse],
+    'msg': NotRequired[str],
+}, total=False)
+
+ModelPeacockVodChannelsResponseDoc = TypedDict('ModelPeacockVodChannelsResponseDoc', {
+    'code': NotRequired[int],
+    'data': NotRequired[ModelPeacockVodchannelsResponse],
     'msg': NotRequired[str],
 }, total=False)
 
@@ -111710,6 +112130,35 @@ ModelZedgeCreator = TypedDict('ModelZedgeCreator', {
     'verified': NotRequired[bool],
 }, total=False)
 
+ModelZedgeCreatorItemsResponse = TypedDict('ModelZedgeCreatorItemsResponse', {
+    'content_type': NotRequired[str],
+    'creator_id': NotRequired[str],
+    'has_more': NotRequired[bool],
+    'items': NotRequired[list[ModelZedgeItem]],
+    'next': NotRequired[str],
+}, total=False)
+
+ModelZedgeCreatorProfile = TypedDict('ModelZedgeCreatorProfile', {
+    'avatar_url': NotRequired[str],
+    'content_types': NotRequired[list[str]],
+    'description': NotRequired[str],
+    'id': NotRequired[str],
+    'name': NotRequired[str],
+    'page_url': NotRequired[str],
+    'profile_type': NotRequired[str],
+    'profile_url': NotRequired[str],
+    'stats': NotRequired[ModelZedgeCreatorStats],
+}, total=False)
+
+ModelZedgeCreatorResponse = TypedDict('ModelZedgeCreatorResponse', {
+    'creator': NotRequired[ModelZedgeCreatorProfile],
+}, total=False)
+
+ModelZedgeCreatorStats = TypedDict('ModelZedgeCreatorStats', {
+    'total_downloads': NotRequired[int],
+    'total_uploads': NotRequired[int],
+}, total=False)
+
 ModelZedgeCreatorsResponse = TypedDict('ModelZedgeCreatorsResponse', {
     'creators': NotRequired[list[ModelZedgeCreator]],
     'has_more': NotRequired[bool],
@@ -114314,6 +114763,26 @@ AptoideStoreParams = TypedDict('AptoideStoreParams', {
     'order': NotRequired[Literal['asc', 'desc']],
     'offset': NotRequired[int],
     'limit': NotRequired[int],
+}, total=False)
+
+AptoideStoresResponse = ModelAptoideStoresResponse
+AptoideStoresParams = TypedDict('AptoideStoresParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'order': NotRequired[Literal['desc', 'asc']],
+    'featured': NotRequired[bool],
+    'offset': NotRequired[int],
+    'limit': NotRequired[int],
+}, total=False)
+
+AptoideUpdatesBody = ModelAptoideUpdatesOption
+AptoideUpdatesResponse = ModelAptoideUpdatesResponse
+AptoideUpdatesParams = TypedDict('AptoideUpdatesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'body': Required[AptoideUpdatesBody],
 }, total=False)
 
 AptoideVersionsResponse = ModelAptoideVersionsResponse
@@ -133162,6 +133631,27 @@ HemmingsCatalogParams = TypedDict('HemmingsCatalogParams', {
     'model': NotRequired[str],
 }, total=False)
 
+HemmingsClubsResponse = Any
+HemmingsClubsParams = TypedDict('HemmingsClubsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'make': NotRequired[str],
+    'model': NotRequired[str],
+    'state': NotRequired[str],
+    'club_name': NotRequired[str],
+    'order_by': NotRequired[Literal['clubname', 'city']],
+    'page': NotRequired[int],
+}, total=False)
+
+HemmingsClubResponse = Any
+HemmingsClubParams = TypedDict('HemmingsClubParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'club_id': Required[str],
+}, total=False)
+
 HemmingsDealersResponse = Any
 HemmingsDealersParams = TypedDict('HemmingsDealersParams', {
     '_response_type': NotRequired[ResponseType],
@@ -133184,6 +133674,40 @@ HemmingsDealerShowroomParams = TypedDict('HemmingsDealerShowroomParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+HemmingsEventsResponse = Any
+HemmingsEventsParams = TypedDict('HemmingsEventsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'start_date': NotRequired[str],
+    'end_date': NotRequired[str],
+    'category': NotRequired[Literal['auction', 'car show', 'convention', 'flea market', 'other', 'swap meet', 'toy show', 'truck show']],
+    'state': NotRequired[str],
+    'region': NotRequired[Literal['Mid-Atlantic', 'Midwest', 'New England', 'South', 'Southwest', 'West']],
+    'sort': NotRequired[Literal['date', 'state']],
+    'page': NotRequired[int],
+}, total=False)
+
+HemmingsEventsFiltersResponse = Any
+HemmingsEventsFiltersParams = TypedDict('HemmingsEventsFiltersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'start_date': NotRequired[str],
+    'end_date': NotRequired[str],
+    'category': NotRequired[Literal['auction', 'car show', 'convention', 'flea market', 'other', 'swap meet', 'toy show', 'truck show']],
+    'state': NotRequired[str],
+    'region': NotRequired[Literal['Mid-Atlantic', 'Midwest', 'New England', 'South', 'Southwest', 'West']],
+}, total=False)
+
+HemmingsEventResponse = Any
+HemmingsEventParams = TypedDict('HemmingsEventParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'listing_id': Required[str],
 }, total=False)
 
 HemmingsFiltersResponse = Any
@@ -133251,6 +133775,41 @@ HemmingsMetrosParams = TypedDict('HemmingsMetrosParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+HemmingsMuseumsResponse = Any
+HemmingsMuseumsParams = TypedDict('HemmingsMuseumsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'keyword': NotRequired[str],
+    'name': NotRequired[str],
+    'make': NotRequired[str],
+    'state': NotRequired[str],
+    'country': NotRequired[str],
+    'region': NotRequired[str],
+    'page': NotRequired[int],
+}, total=False)
+
+HemmingsMuseumsFiltersResponse = Any
+HemmingsMuseumsFiltersParams = TypedDict('HemmingsMuseumsFiltersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'keyword': NotRequired[str],
+    'name': NotRequired[str],
+    'make': NotRequired[str],
+    'state': NotRequired[str],
+    'country': NotRequired[str],
+    'region': NotRequired[str],
+}, total=False)
+
+HemmingsMuseumResponse = Any
+HemmingsMuseumParams = TypedDict('HemmingsMuseumParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'museum_id': Required[str],
 }, total=False)
 
 HemmingsPartsFiltersResponse = Any
@@ -143220,6 +143779,15 @@ NetShortNetshortHomeParams = TypedDict('NetShortNetshortHomeParams', {
     'language': NotRequired[Literal['en', 'ar', 'cn', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'ms', 'pt', 'th', 'tr', 'vi', 'zh']],
 }, total=False)
 
+NetShortNetshortHotResponse = ModelNetshortHotResponseDoc
+NetShortNetshortHotParams = TypedDict('NetShortNetshortHotParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'language': NotRequired[Literal['en', 'ar', 'cn', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'ms', 'pt', 'th', 'tr', 'vi', 'zh']],
+    'page': NotRequired[int],
+}, total=False)
+
 NetShortNetshortLabelResponse = ModelNetshortLabelResponseDoc
 NetShortNetshortLabelParams = TypedDict('NetShortNetshortLabelParams', {
     '_response_type': NotRequired[ResponseType],
@@ -143237,6 +143805,14 @@ NetShortNetshortPlotsParams = TypedDict('NetShortNetshortPlotsParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'language': NotRequired[Literal['en', 'ar', 'cn', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'ms', 'pt', 'th', 'tr', 'vi', 'zh']],
     'page': NotRequired[int],
+}, total=False)
+
+NetShortNetshortPopularLabelsResponse = ModelNetshortPopularLabelsResponseDoc
+NetShortNetshortPopularLabelsParams = TypedDict('NetShortNetshortPopularLabelsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'language': NotRequired[Literal['en_US', 'ja_JP']],
 }, total=False)
 
 NetShortNetshortSearchResponse = ModelNetshortSearchResponseDoc
@@ -146370,12 +146946,53 @@ PeacockSeasonParams = TypedDict('PeacockSeasonParams', {
     'season': Required[int],
 }, total=False)
 
+PeacockSitemapUrlsResponse = ModelPeacockSitemapUrlsResponseDoc
+PeacockSitemapUrlsParams = TypedDict('PeacockSitemapUrlsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'sitemap': Required[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[int],
+}, total=False)
+
+PeacockSitemapsResponse = ModelPeacockSitemapsResponseDoc
+PeacockSitemapsParams = TypedDict('PeacockSitemapsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+PeacockSportsResponse = ModelPeacockSportsResponseDoc
+PeacockSportsParams = TypedDict('PeacockSportsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league': NotRequired[str],
+    'page': NotRequired[int],
+    'per_page': NotRequired[Literal['24', '30', '100']],
+}, total=False)
+
+PeacockSportsLeaguesResponse = ModelPeacockSportsLeaguesResponseDoc
+PeacockSportsLeaguesParams = TypedDict('PeacockSportsLeaguesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
 PeacockTitleResponse = ModelPeacockTitleResponseDoc
 PeacockTitleParams = TypedDict('PeacockTitleParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'slug': Required[str],
+}, total=False)
+
+PeacockVodChannelsResponse = ModelPeacockVodChannelsResponseDoc
+PeacockVodChannelsParams = TypedDict('PeacockVodChannelsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
 }, total=False)
 
 PeopleArticleResponse = ModelPublicnewsArticleResponseDoc
@@ -165109,6 +165726,25 @@ ZedgeCategoriesParams = TypedDict('ZedgeCategoriesParams', {
     'item_type': NotRequired[Literal['wallpaper', 'ringtone', 'notification_sound']],
 }, total=False)
 
+ZedgeCreatorResponse = ModelZedgeCreatorResponse
+ZedgeCreatorParams = TypedDict('ZedgeCreatorParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+ZedgeCreatorItemsResponse = ModelZedgeCreatorItemsResponse
+ZedgeCreatorItemsParams = TypedDict('ZedgeCreatorItemsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+    'content_type': NotRequired[Literal['wallpaper', 'live_wallpaper', 'ringtone', 'notification_sound']],
+    'size': NotRequired[int],
+    'next': NotRequired[str],
+}, total=False)
+
 ZedgeCreatorsResponse = ModelZedgeCreatorsResponse
 ZedgeCreatorsParams = TypedDict('ZedgeCreatorsParams', {
     '_response_type': NotRequired[ResponseType],
@@ -165494,6 +166130,8 @@ class AptoideGroup:
     def search(self, **params: Unpack[AptoideSearchParams]) -> AptoideSearchResponse: ...
     def similar(self, **params: Unpack[AptoideSimilarParams]) -> AptoideSimilarResponse: ...
     def store(self, **params: Unpack[AptoideStoreParams]) -> AptoideStoreResponse: ...
+    def stores(self, **params: Unpack[AptoideStoresParams]) -> AptoideStoresResponse: ...
+    def updates(self, **params: Unpack[AptoideUpdatesParams]) -> AptoideUpdatesResponse: ...
     def versions(self, **params: Unpack[AptoideVersionsParams]) -> AptoideVersionsResponse: ...
 
 class ArbysGroup:
@@ -167764,14 +168402,22 @@ class HemmingsGroup:
     def partner_auctions(self, **params: Unpack[HemmingsPartnerAuctionsParams]) -> HemmingsPartnerAuctionsResponse: ...
     def sold_auctions(self, **params: Unpack[HemmingsSoldAuctionsParams]) -> HemmingsSoldAuctionsResponse: ...
     def catalog(self, **params: Unpack[HemmingsCatalogParams]) -> HemmingsCatalogResponse: ...
+    def clubs(self, **params: Unpack[HemmingsClubsParams]) -> HemmingsClubsResponse: ...
+    def club(self, **params: Unpack[HemmingsClubParams]) -> HemmingsClubResponse: ...
     def dealers(self, **params: Unpack[HemmingsDealersParams]) -> HemmingsDealersResponse: ...
     def dealers_by_location(self, **params: Unpack[HemmingsDealersByLocationParams]) -> HemmingsDealersByLocationResponse: ...
     def dealer_showroom(self, **params: Unpack[HemmingsDealerShowroomParams]) -> HemmingsDealerShowroomResponse: ...
+    def events(self, **params: Unpack[HemmingsEventsParams]) -> HemmingsEventsResponse: ...
+    def events_filters(self, **params: Unpack[HemmingsEventsFiltersParams]) -> HemmingsEventsFiltersResponse: ...
+    def event(self, **params: Unpack[HemmingsEventParams]) -> HemmingsEventResponse: ...
     def filters(self, **params: Unpack[HemmingsFiltersParams]) -> HemmingsFiltersResponse: ...
     def listing(self, **params: Unpack[HemmingsListingParams]) -> HemmingsListingResponse: ...
     def search(self, **params: Unpack[HemmingsSearchParams]) -> HemmingsSearchResponse: ...
     def sold_classifieds(self, **params: Unpack[HemmingsSoldClassifiedsParams]) -> HemmingsSoldClassifiedsResponse: ...
     def metros(self, **params: Unpack[HemmingsMetrosParams]) -> HemmingsMetrosResponse: ...
+    def museums(self, **params: Unpack[HemmingsMuseumsParams]) -> HemmingsMuseumsResponse: ...
+    def museums_filters(self, **params: Unpack[HemmingsMuseumsFiltersParams]) -> HemmingsMuseumsFiltersResponse: ...
+    def museum(self, **params: Unpack[HemmingsMuseumParams]) -> HemmingsMuseumResponse: ...
     def parts_filters(self, **params: Unpack[HemmingsPartsFiltersParams]) -> HemmingsPartsFiltersResponse: ...
     def part(self, **params: Unpack[HemmingsPartParams]) -> HemmingsPartResponse: ...
     def parts(self, **params: Unpack[HemmingsPartsParams]) -> HemmingsPartsResponse: ...
@@ -168982,8 +169628,10 @@ class NetShortGroup:
     def netshort_browse(self, **params: Unpack[NetShortNetshortBrowseParams]) -> NetShortNetshortBrowseResponse: ...
     def netshort_genres(self, **params: Unpack[NetShortNetshortGenresParams]) -> NetShortNetshortGenresResponse: ...
     def netshort_home(self, **params: Unpack[NetShortNetshortHomeParams]) -> NetShortNetshortHomeResponse: ...
+    def netshort_hot(self, **params: Unpack[NetShortNetshortHotParams]) -> NetShortNetshortHotResponse: ...
     def netshort_label(self, **params: Unpack[NetShortNetshortLabelParams]) -> NetShortNetshortLabelResponse: ...
     def netshort_plots(self, **params: Unpack[NetShortNetshortPlotsParams]) -> NetShortNetshortPlotsResponse: ...
+    def netshort_popular_labels(self, **params: Unpack[NetShortNetshortPopularLabelsParams]) -> NetShortNetshortPopularLabelsResponse: ...
     def netshort_search(self, **params: Unpack[NetShortNetshortSearchParams]) -> NetShortNetshortSearchResponse: ...
     def netshort_title(self, **params: Unpack[NetShortNetshortTitleParams]) -> NetShortNetshortTitleResponse: ...
     def netshort_toplist(self, **params: Unpack[NetShortNetshortToplistParams]) -> NetShortNetshortToplistResponse: ...
@@ -169397,7 +170045,12 @@ class PeacockGroup:
     def genres(self, **params: Unpack[PeacockGenresParams]) -> PeacockGenresResponse: ...
     def page(self, **params: Unpack[PeacockPageParams]) -> PeacockPageResponse: ...
     def season(self, **params: Unpack[PeacockSeasonParams]) -> PeacockSeasonResponse: ...
+    def sitemap_urls(self, **params: Unpack[PeacockSitemapUrlsParams]) -> PeacockSitemapUrlsResponse: ...
+    def sitemaps(self, **params: Unpack[PeacockSitemapsParams]) -> PeacockSitemapsResponse: ...
+    def sports(self, **params: Unpack[PeacockSportsParams]) -> PeacockSportsResponse: ...
+    def sports_leagues(self, **params: Unpack[PeacockSportsLeaguesParams]) -> PeacockSportsLeaguesResponse: ...
     def title(self, **params: Unpack[PeacockTitleParams]) -> PeacockTitleResponse: ...
+    def vod_channels(self, **params: Unpack[PeacockVodChannelsParams]) -> PeacockVodChannelsResponse: ...
 
 class PeopleGroup:
     def article(self, **params: Unpack[PeopleArticleParams]) -> PeopleArticleResponse: ...
@@ -171864,6 +172517,8 @@ class ZdnetGroup:
 class ZedgeGroup:
     def browse(self, **params: Unpack[ZedgeBrowseParams]) -> ZedgeBrowseResponse: ...
     def categories(self, **params: Unpack[ZedgeCategoriesParams]) -> ZedgeCategoriesResponse: ...
+    def creator(self, **params: Unpack[ZedgeCreatorParams]) -> ZedgeCreatorResponse: ...
+    def creator_items(self, **params: Unpack[ZedgeCreatorItemsParams]) -> ZedgeCreatorItemsResponse: ...
     def creators(self, **params: Unpack[ZedgeCreatorsParams]) -> ZedgeCreatorsResponse: ...
     def item(self, **params: Unpack[ZedgeItemParams]) -> ZedgeItemResponse: ...
     def tags(self, **params: Unpack[ZedgeTagsParams]) -> ZedgeTagsResponse: ...
@@ -172094,6 +172749,8 @@ OperationId = Literal[
     'aptoide-search',
     'aptoide-similar',
     'aptoide-store',
+    'aptoide-stores',
+    'aptoide-updates',
     'aptoide-versions',
     'arbys-categories',
     'arbys-directory',
@@ -173975,14 +174632,22 @@ OperationId = Literal[
     'hemmings-partner-auctions',
     'hemmings-sold-auctions',
     'hemmings-catalog',
+    'hemmings-clubs',
+    'hemmings-club',
     'hemmings-dealers',
     'hemmings-dealers-by-location',
     'hemmings-dealer-showroom',
+    'hemmings-events',
+    'hemmings-events-filters',
+    'hemmings-event',
     'hemmings-filters',
     'hemmings-listing',
     'hemmings-search',
     'hemmings-sold-classifieds',
     'hemmings-metros',
+    'hemmings-museums',
+    'hemmings-museums-filters',
+    'hemmings-museum',
     'hemmings-parts-filters',
     'hemmings-part',
     'hemmings-parts',
@@ -174989,8 +175654,10 @@ OperationId = Literal[
     'netshort-browse',
     'netshort-genres',
     'netshort-home',
+    'netshort-hot',
     'netshort-label',
     'netshort-plots',
+    'netshort-popular-labels',
     'netshort-search',
     'netshort-title',
     'netshort-toplist',
@@ -175330,7 +175997,12 @@ OperationId = Literal[
     'peacock-genres',
     'peacock-page',
     'peacock-season',
+    'peacock-sitemap-urls',
+    'peacock-sitemaps',
+    'peacock-sports',
+    'peacock-sports-leagues',
     'peacock-title',
+    'peacock-vod-channels',
     'people-article',
     'people-author',
     'people-headlines',
@@ -177362,6 +178034,8 @@ OperationId = Literal[
     'zdnet-sections',
     'zedge-browse',
     'zedge-categories',
+    'zedge-creator',
+    'zedge-creator-items',
     'zedge-creators',
     'zedge-item',
     'zedge-tags',
@@ -180574,6 +181248,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['aptoide-stores'],
+        params: AptoideStoresParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AptoideStoresResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['aptoide-updates'],
+        params: AptoideUpdatesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AptoideUpdatesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['aptoide-versions'],
         params: AptoideVersionsParams = ...,
         *,
@@ -203146,6 +203844,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['hemmings-clubs'],
+        params: HemmingsClubsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsClubsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-club'],
+        params: HemmingsClubParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsClubResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['hemmings-dealers'],
         params: HemmingsDealersParams = ...,
         *,
@@ -203179,6 +203901,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> HemmingsDealerShowroomResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-events'],
+        params: HemmingsEventsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-events-filters'],
+        params: HemmingsEventsFiltersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventsFiltersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-event'],
+        params: HemmingsEventParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventResponse: ...
     @overload
     def operation(
         self,
@@ -203239,6 +203997,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> HemmingsMetrosResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-museums'],
+        params: HemmingsMuseumsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-museums-filters'],
+        params: HemmingsMuseumsFiltersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumsFiltersResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['hemmings-museum'],
+        params: HemmingsMuseumParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumResponse: ...
     @overload
     def operation(
         self,
@@ -215314,6 +216108,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['netshort-hot'],
+        params: NetShortNetshortHotParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NetShortNetshortHotResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['netshort-label'],
         params: NetShortNetshortLabelParams,
         *,
@@ -215335,6 +216141,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NetShortNetshortPlotsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['netshort-popular-labels'],
+        params: NetShortNetshortPopularLabelsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NetShortNetshortPopularLabelsResponse: ...
     @overload
     def operation(
         self,
@@ -219406,6 +220224,54 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['peacock-sitemap-urls'],
+        params: PeacockSitemapUrlsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSitemapUrlsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['peacock-sitemaps'],
+        params: PeacockSitemapsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSitemapsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['peacock-sports'],
+        params: PeacockSportsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSportsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['peacock-sports-leagues'],
+        params: PeacockSportsLeaguesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSportsLeaguesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['peacock-title'],
         params: PeacockTitleParams,
         *,
@@ -219415,6 +220281,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> PeacockTitleResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['peacock-vod-channels'],
+        params: PeacockVodChannelsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockVodChannelsResponse: ...
     @overload
     def operation(
         self,
@@ -243787,6 +244665,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> ZedgeCategoriesResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['zedge-creator'],
+        params: ZedgeCreatorParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ZedgeCreatorResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['zedge-creator-items'],
+        params: ZedgeCreatorItemsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ZedgeCreatorItemsResponse: ...
     @overload
     def operation(
         self,
@@ -246490,6 +247392,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['aptoide-stores'],
+        params: AptoideStoresParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AptoideStoresResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['aptoide-updates'],
+        params: AptoideUpdatesParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> AptoideUpdatesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['aptoide-versions'],
         params: AptoideVersionsParams = ...,
         *,
@@ -269062,6 +269988,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['hemmings-clubs'],
+        params: HemmingsClubsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsClubsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-club'],
+        params: HemmingsClubParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsClubResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['hemmings-dealers'],
         params: HemmingsDealersParams = ...,
         *,
@@ -269095,6 +270045,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> HemmingsDealerShowroomResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-events'],
+        params: HemmingsEventsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-events-filters'],
+        params: HemmingsEventsFiltersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventsFiltersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-event'],
+        params: HemmingsEventParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsEventResponse: ...
     @overload
     def request(
         self,
@@ -269155,6 +270141,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> HemmingsMetrosResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-museums'],
+        params: HemmingsMuseumsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-museums-filters'],
+        params: HemmingsMuseumsFiltersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumsFiltersResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['hemmings-museum'],
+        params: HemmingsMuseumParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> HemmingsMuseumResponse: ...
     @overload
     def request(
         self,
@@ -281230,6 +282252,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['netshort-hot'],
+        params: NetShortNetshortHotParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NetShortNetshortHotResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['netshort-label'],
         params: NetShortNetshortLabelParams,
         *,
@@ -281251,6 +282285,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NetShortNetshortPlotsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['netshort-popular-labels'],
+        params: NetShortNetshortPopularLabelsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NetShortNetshortPopularLabelsResponse: ...
     @overload
     def request(
         self,
@@ -285322,6 +286368,54 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['peacock-sitemap-urls'],
+        params: PeacockSitemapUrlsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSitemapUrlsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['peacock-sitemaps'],
+        params: PeacockSitemapsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSitemapsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['peacock-sports'],
+        params: PeacockSportsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSportsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['peacock-sports-leagues'],
+        params: PeacockSportsLeaguesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockSportsLeaguesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['peacock-title'],
         params: PeacockTitleParams,
         *,
@@ -285331,6 +286425,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> PeacockTitleResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['peacock-vod-channels'],
+        params: PeacockVodChannelsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> PeacockVodChannelsResponse: ...
     @overload
     def request(
         self,
@@ -309703,6 +310809,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> ZedgeCategoriesResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['zedge-creator'],
+        params: ZedgeCreatorParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ZedgeCreatorResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['zedge-creator-items'],
+        params: ZedgeCreatorItemsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> ZedgeCreatorItemsResponse: ...
     @overload
     def request(
         self,
