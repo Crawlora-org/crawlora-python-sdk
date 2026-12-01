@@ -10,6 +10,8 @@ type-checker support.
 - Default API base URL: `https://api.crawlora.net/api/v1`
 - Reference: [operations](docs/operations.md) and [recipes](docs/recipes.md)
 
+[Try in Playground](https://crawlora.net/playground/bing-search?utm_source=pypi&utm_medium=referral&utm_campaign=crawlora-python-sdk&utm_content=playground) · [Sign up](https://crawlora.net/signup?utm_source=pypi&utm_medium=referral&utm_campaign=crawlora-python-sdk&utm_content=signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=pypi&utm_medium=referral&utm_campaign=crawlora-python-sdk&utm_content=api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=pypi&utm_medium=referral&utm_campaign=crawlora-python-sdk&utm_content=pricing)
+
 ## Install
 Published on [PyPI](https://pypi.org/project/crawlora/). Install the stable release:
 
