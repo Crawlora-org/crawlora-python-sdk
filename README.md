@@ -22,7 +22,7 @@ pip install crawlora
 For a reproducible source install, use the matching release tag:
 
 ```sh
-pip install "git+https://github.com/Crawlora-org/crawlora-python-sdk.git@v1.53.7"
+pip install "git+https://github.com/Crawlora-org/crawlora-python-sdk.git@v1.54.0"
 ```
 
 ## API Key
