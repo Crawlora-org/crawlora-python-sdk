@@ -345,3 +345,28 @@ The current contract includes NASCAR race schedules, PGA Tour player records, Mo
 tracks = crawlora.request("nascar-tracks", {})
 players = crawlora.request("wta-player-search", {"q": "Iga Swiatek"})
 ```
+
+
+## Additional Platform Catalogs
+
+Yahoo Flea catalog relation lookup:
+
+```python
+related = crawlora.request("yahooflea-catalog-related-catalogs", {"catalog_id": "catalog-id"})
+```
+
+
+```python
+arena_club = crawlora.request("arenaclub-auction-wins", {})
+refurbished = crawlora.request("backmarket-categories", {"market": "us"})
+beckett = crawlora.request("beckett-pop-report-card", {"master_item_id": 12345, "grade_value": "10"})
+bunjang = crawlora.request("bunjang-categories", {})
+card_trader = crawlora.request("cardtrader-blueprint", {"id": 123, "game": "magic"})
+collectr = crawlora.request("collectr-filters", {"kind": "categories"})
+dlsite = crawlora.request("dlsite-genres", {"site": "maniax"})
+kream = crawlora.request("kream-brand-products", {"slug": "brand-slug"})
+vivid_seats = crawlora.request("vividseats-categories", {"category_id": "2"})
+auctions = crawlora.request("yahooauctions-categories", {})
+flea = crawlora.request("yahooflea-barter-fan-favorites", {"q": "cards"})
+yuyutei = crawlora.request("yuyutei-card", {"game": "ws", "set": "set-id", "card_id": "card-id"})
+```
