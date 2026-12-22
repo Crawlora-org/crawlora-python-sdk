@@ -268,11 +268,11 @@ class CrawloraClientTest(unittest.TestCase):
 
     def test_operation_metadata_count(self) -> None:
         self.assertEqual(len(OPERATIONS), OPERATION_COUNT)
-        self.assertEqual(OPERATION_COUNT, 6410)
+        self.assertEqual(OPERATION_COUNT, 6666)
 
     def test_deprecated_endpoints_are_not_generated(self) -> None:
         self.assertFalse(hasattr(CrawloraClient(api_key="api_test", base_url=self.base_url).google, "lens"))
-        self.assertNotIn("google-lens", OPERATIONS)
+        self.assertIn("google-lens-ai-mode", OPERATIONS)
 
     def test_generated_stub_includes_typed_endpoint_groups(self):
         stub = Path(__file__).resolve().parents[1].joinpath("crawlora", "client.pyi").read_text()
@@ -301,7 +301,7 @@ class CrawloraClientTest(unittest.TestCase):
         recipes_doc = root.joinpath("docs", "recipes.md").read_text()
 
         for expected in [
-            "Total operations: `6410`",
+            "Total operations: `6666`",
             "`bing-search`",
             "`GET /bing/search`",
             "`bing.search`",
@@ -311,7 +311,7 @@ class CrawloraClientTest(unittest.TestCase):
             "`shopify.store`",
         ]:
             self.assertIn(expected, operations_doc)
-        self.assertNotIn("google-lens", operations_doc)
+        self.assertIn("google-lens-ai-mode", operations_doc)
 
         for expected in ["Typed Dynamic Operations", 'crawlora.request("bing-search"', '_response_type="text"', "Retry-After", "error.headers"]:
             self.assertIn(expected, recipes_doc)
