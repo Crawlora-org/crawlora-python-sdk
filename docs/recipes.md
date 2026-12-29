@@ -370,3 +370,15 @@ auctions = crawlora.request("yahooauctions-categories", {})
 flea = crawlora.request("yahooflea-barter-fan-favorites", {"q": "cards"})
 yuyutei = crawlora.request("yuyutei-card", {"game": "ws", "set": "set-id", "card_id": "card-id"})
 ```
+
+```python
+crunchbase = crawlora.request("crunchbase-filters", {})
+hackernews = crawlora.request("hackernews-maxitem", {})
+kworb = crawlora.request("kworb-radio", {})
+linkme = crawlora.request("linkme-page", {})
+pillar = crawlora.request("pillar-page", {})
+stan = crawlora.request("stan-page", {})
+steamcharts = crawlora.request("steamcharts-search", {"q": "dota 2"})
+taplink = crawlora.request("taplink-page", {})
+tcdb = crawlora.request("tcdb-card-of-the-day", {})
+```
